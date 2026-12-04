@@ -86,9 +86,7 @@ a{color:inherit}
   height:64px;
   padding:0 20px;
   border-bottom:1px solid var(--line);
-  background:rgba(9,13,22,.82);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
+  background:#0B111C;
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .brand__sigil{
@@ -129,7 +127,7 @@ a{color:inherit}
   min-height:0;overflow-y:auto;
   display:flex;flex-direction:column;
   padding:22px 16px 18px;
-  background:linear-gradient(180deg,rgba(11,17,28,.96),rgba(9,13,22,.98));
+  background:#0D1320;
   border-right:1px solid var(--line);
 }
 .panel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 4px}
@@ -318,7 +316,7 @@ a{color:inherit}
 .studio{
   min-height:0;overflow-y:auto;
   padding:22px 18px 24px;
-  background:linear-gradient(180deg,rgba(11,17,28,.96),rgba(8,12,20,.99));
+  background:#0D1320;
   border-left:1px solid var(--line);
   display:flex;flex-direction:column;gap:12px;
 }
@@ -329,24 +327,26 @@ a{color:inherit}
 .card__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .card__head h3{margin-bottom:9px}
 .card p.hint{margin:8px 0 0}
-.dot{width:7px;height:7px;border-radius:50%;background:#4B5263;box-shadow:0 0 0 3px rgba(255,255,255,.03);flex:none}
-.dot.is-on{background:var(--ok);box-shadow:0 0 10px rgba(124,198,164,.6)}
-.field{
-  display:flex;align-items:center;gap:4px;
-  background:rgba(7,11,19,.72);border:1px solid var(--line);border-radius:10px;
-  padding:3px 3px 3px 11px;transition:border-color .16s;
+.key-state{
+  display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+  border:1px solid rgba(124,198,164,.35);background:rgba(124,198,164,.08);
+  font:700 8.5px var(--sans);letter-spacing:.04em;color:#BFE6D2;white-space:nowrap;
 }
-.field:focus-within{border-color:rgba(201,164,92,.42)}
-.field input{flex:1;min-width:0;height:31px;background:none;border:0;outline:none;font:500 11.5px var(--sans);color:var(--ink);letter-spacing:.02em}
-.field input::placeholder{color:#555D6F}
-.field__btn{
-  height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);
-  background:rgba(255,255,255,.03);color:var(--muted);font:600 9px var(--sans);letter-spacing:.06em;
+.key-state.is-off{color:#8A92A2;border-color:var(--line);background:rgba(255,255,255,.03)}
+.key-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.key-row input,.sync-id{
+  width:100%;height:38px;min-width:0;padding:0 11px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(7,11,19,.72);
+  color:var(--ink);font:500 12px var(--sans);letter-spacing:.02em;outline:none;
+  transition:border-color .16s,box-shadow .16s;
 }
-.field__btn:hover{color:var(--gold-2);border-color:var(--line-gold)}
-.model-chain{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
-.model-chain span{font:600 7.8px var(--sans);letter-spacing:.03em;color:#7E8697;border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:rgba(255,255,255,.02)}
-.model-chain b{color:var(--gold);font-weight:700;margin:0 2px}
+.key-row input:focus,.sync-id:focus{border-color:rgba(201,164,92,.45);box-shadow:0 0 0 3px rgba(201,164,92,.07)}
+.key-row input::placeholder,.sync-id::placeholder{color:#555D6F}
+.key-save{height:38px;padding:0 11px;white-space:nowrap;font-size:10px;letter-spacing:.02em}
+.sync-id{height:38px}
+.sync-actions{margin-top:6px}
+.sync-actions .btn{height:36px;padding:0 8px;font-size:10px;white-space:nowrap}
+.sync-status.is-inline{min-height:0;padding:8px 10px;font-size:9.5px;line-height:1.5}
 .studio .btn{height:38px;font-size:10.5px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .memory{display:flex;flex-direction:column;gap:7px;max-height:238px;overflow-y:auto;padding:1px 3px 2px 0;margin-top:2px}
@@ -367,9 +367,7 @@ a{color:inherit}
   padding:0 18px var(--safe-b);
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;
   border-top:1px solid var(--line);
-  background:rgba(10,15,25,.94);
-  -webkit-backdrop-filter:blur(20px);
-  backdrop-filter:blur(20px);
+  background:#0A0F19;
 }
 .player__now{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
 .cover{
@@ -426,16 +424,15 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
 
 /* ===== SCRIM / DRAWERS ===== */
 .scrim{
-  position:fixed;inset:0;z-index:55;background:rgba(2,4,8,.62);
-  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-  opacity:0;pointer-events:none;transition:opacity .26s;
+  position:fixed;inset:0;z-index:55;background:rgba(2,4,8,.72);
+  opacity:0;pointer-events:none;transition:opacity .2s;
 }
 .scrim.is-on{opacity:1;pointer-events:auto}
 
 /* ===== MODALS ===== */
 .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
-.modal__scrim{position:absolute;inset:0;background:rgba(2,4,9,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal__scrim{position:absolute;inset:0;background:rgba(2,4,9,.84)}
 .modal__card{
   position:relative;z-index:1;width:min(620px,100%);max-height:88vh;
   display:flex;flex-direction:column;
@@ -463,13 +460,6 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
   padding:11px 12px;color:var(--ink);font:500 12px/1.55 var(--sans);letter-spacing:.01em;
 }
 .lbl input:focus,.lbl textarea:focus{outline:none;border-color:rgba(201,164,92,.45);box-shadow:0 0 0 3px rgba(201,164,92,.07)}
-.switch-row{display:flex;align-items:center;gap:10px;cursor:pointer;font:600 10.5px/1.45 var(--sans);color:var(--ink-dim);letter-spacing:.015em}
-.switch-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.switch{position:relative;width:38px;height:22px;flex:none;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:background .18s,border-color .18s}
-.switch i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#6E7687;transition:transform .18s,background .18s}
-.switch-row input:checked + .switch{border-color:rgba(201,164,92,.6);background:rgba(201,164,92,.18)}
-.switch-row input:checked + .switch i{transform:translateX(16px);background:var(--gold-2)}
-.switch-row input:focus-visible + .switch{outline:2px solid var(--gold);outline-offset:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .setting-block{display:flex;flex-direction:column;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .setting-block:last-child{border-bottom:0;padding-bottom:2px}
@@ -492,10 +482,6 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
 }
 .sync-status.is-ok{color:#BFE6D2;border-color:rgba(124,198,164,.35);background:rgba(124,198,164,.05)}
 .sync-status.is-err{color:#F0B4A9;border-color:rgba(226,121,107,.4);background:rgba(226,121,107,.05)}
-details.sync-help{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:rgba(255,255,255,.015)}
-details.sync-help summary{cursor:pointer;font:600 10px var(--sans);letter-spacing:.08em;color:var(--gold-2);text-transform:uppercase}
-details.sync-help ol{margin:9px 0 0;padding-left:18px;font:500 10.5px/1.7 var(--sans);color:var(--muted)}
-details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:#BFC6D4;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
 
 /* typography sheet */
 .type-preview{
@@ -682,7 +668,7 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
   .toasts{bottom:calc(78px + var(--safe-b))}
   .type-preview{padding:16px 14px}
   /* 16px prevents iOS Safari auto-zoom on focus */
-  .field input,.director textarea,.lbl input,.lbl textarea{font-size:16px}
+  .key-row input,.sync-id,.director textarea,.lbl input,.lbl textarea{font-size:16px}
   .mono{font-size:15px}
 }
 @media (max-width:390px){
@@ -785,7 +771,7 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
         <button class="btn" id="btnExportTxt"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .txt</button>
         <button class="btn" id="btnExportJson"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .json</button>
       </div>
-      <p class="rail__note">Tự động lưu trên thiết bị · Đồng bộ ID tùy chọn</p>
+      <p class="rail__note">Tự động lưu trên thiết bị · Đồng bộ khi mở trang</p>
     </aside>
 
     <main class="reader" id="reader" tabindex="-1">
@@ -853,25 +839,31 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
       <section class="card">
         <div class="card__head">
           <h3>Gemini API Key</h3>
-          <span class="dot" id="keyDot" title="Chưa có key"></span>
+          <span class="key-state is-off" id="keyState">Chưa lưu</span>
         </div>
-        <div class="field">
-          <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="Gemini API Key">
-          <button class="field__btn" id="btnToggleKey" type="button">HIỆN</button>
+        <div class="key-row">
+          <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-label="Gemini API Key">
+          <button class="btn btn--gold key-save" id="btnSaveKey" type="button">💾 Lưu Key</button>
         </div>
-        <p class="hint" id="keyStatus">Key chỉ lưu trên thiết bị của bạn.</p>
-        <div class="model-chain" title="Chuỗi model dự phòng">
-          <span>3.5-flash-lite</span><b>→</b><span>2.5-flash</span><b>→</b><span>3-flash-preview</span>
-        </div>
+        <p class="hint" id="keyStatus">Dán key Gemini rồi nhấn 💾 Lưu Key.</p>
       </section>
 
-      <section class="card">
-        <h3>Kinh Thánh Cốt Truyện</h3>
-        <p class="hint">SS2 · 4 thế lực · 3 vị Thần · quy tắc xưng hô bắt buộc.</p>
-        <button class="btn btn--ghost btn--block" id="btnBible" style="margin-top:9px">
-          <svg class="i i--sm"><use href="#i-pen"></use></svg>⚙️ Sửa Story Bible
-        </button>
+      <section class="card" id="syncCard">
+        <div class="card__head">
+          <h3>Đồng bộ PC ↔ iPhone</h3>
+          <span class="key-state" id="syncState">Tự động</span>
+        </div>
+        <input class="sync-id" id="syncId" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Baodang1706" aria-label="Mã ID đồng bộ">
+        <div class="row2 sync-actions">
+          <button class="btn btn--gold" id="btnCloudPush">⬆️ Lưu lên mây</button>
+          <button class="btn btn--ghost" id="btnCloudPull">⬇️ Tải về máy</button>
+        </div>
+        <div class="sync-status is-inline" id="syncStatus">Tự động đồng bộ khi mở trang và sau mỗi chương mới.</div>
       </section>
+
+      <button class="btn btn--ghost btn--block" id="btnBible">
+        <svg class="i i--sm"><use href="#i-pen"></use></svg>⚙️ Sửa Story Bible
+      </button>
 
       <section class="card">
         <div class="card__head">
@@ -883,13 +875,10 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
       </section>
 
       <section class="card">
-        <h3>Đồng bộ &amp; Sao lưu</h3>
-        <button class="btn btn--ghost btn--block" id="btnSync">
-          <svg class="i i--sm"><use href="#i-cloud"></use></svg>Đồng bộ PC ↔ Mobile
-        </button>
+        <h3>Tải truyện</h3>
         <div class="row2">
-          <button class="btn" id="btnExportTxt2"><svg class="i i--sm"><use href="#i-download"></use></svg>.txt</button>
-          <button class="btn" id="btnExportJson2"><svg class="i i--sm"><use href="#i-download"></use></svg>.json</button>
+          <button class="btn" id="btnExportTxt2">⬇️ .txt</button>
+          <button class="btn" id="btnExportJson2">⬇️ .json</button>
         </div>
       </section>
       <p class="studio__foot">Three Gods &amp; The God's Heart · SS2 · v1.0<br>Dữ liệu lưu cục bộ trên thiết bị.</p>
@@ -1009,40 +998,6 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
   </div>
 </div>
 
-<!-- SYNC MODAL -->
-<div class="modal" id="syncModal" hidden>
-  <div class="modal__scrim" data-close></div>
-  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-    <div class="modal__head">
-      <div>
-        <p class="eyebrow">ID Sync</p>
-        <h2 id="syncTitle">Đồng bộ PC ↔ Mobile</h2>
-        <p>Chỉ cần cùng một mã ID trên mọi thiết bị.</p>
-      </div>
-      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
-    </div>
-    <div class="modal__body">
-      <label class="lbl" for="syncId">Mã ID liên kết
-        <input id="syncId" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Baodang1706" aria-describedby="syncIdHint">
-      </label>
-      <label class="switch-row" for="autoSync">
-        <input type="checkbox" id="autoSync">
-        <span class="switch" aria-hidden="true"><i></i></span>
-        <span>Tự động đồng bộ sau mỗi chương mới</span>
-      </label>
-      <div class="btn-row">
-        <button class="btn btn--gold" id="btnCloudPush">⬆️ Lưu lên đám mây</button>
-        <button class="btn btn--ghost" id="btnCloudPull">⬇️ Tải về thiết bị này</button>
-      </div>
-      <div class="sync-status" id="syncStatus">Chưa kết nối. Nhập mã ID và nhấn “Lưu lên đám mây”.</div>
-      <p class="hint" id="syncIdHint">Dùng cùng một ID trên PC và iPhone để đồng bộ toàn bộ tủ chương, trí nhớ, Story Bible và cài đặt đọc. ID chính là khoá dữ liệu — hãy giữ kín.</p>
-    </div>
-    <div class="modal__foot">
-      <button class="btn" data-close>Đóng</button>
-    </div>
-  </div>
-</div>
-
 <!-- SETTINGS MODAL -->
 <div class="modal" id="settingsModal" hidden>
   <div class="modal__scrim" data-close></div>
@@ -1066,10 +1021,10 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
         </div>
       </section>
       <section class="setting-block">
-        <h3>Đồng bộ PC ↔ Mobile</h3>
-        <p>Chỉ cần một mã ID duy nhất. ID mặc định: <b style="color:var(--gold-2)">Baodang1706</b>.</p>
+        <h3>Đồng bộ PC ↔ iPhone</h3>
+        <p>ID và hai nút đồng bộ nằm trực tiếp trong AI Studio. ID mặc định: <b style="color:var(--gold-2)">Baodang1706</b>.</p>
         <div class="btn-row">
-          <button class="btn btn--gold" id="btnSync2"><svg class="i i--sm"><use href="#i-cloud"></use></svg>Mở Đồng bộ ID</button>
+          <button class="btn btn--gold" id="btnSync2"><svg class="i i--sm"><use href="#i-cloud"></use></svg>Mở AI Studio</button>
         </div>
       </section>
       <section class="setting-block">
@@ -1378,7 +1333,6 @@ const DEFAULT_SETTINGS = {
   apiKey: '',
   bible: DEFAULT_BIBLE,
   syncId: DEFAULT_SYNC_ID,
-  autoSync: false,
   lastSyncAt: 0,
   fontSize: 19,
   lineHeight: 1.85,
@@ -1456,6 +1410,7 @@ function sanitizeMemory(arr) {
       title: String(m.title || ''),
       summary: String(m.summary),
       createdAt: Number(m.createdAt) || 0,
+      updatedAt: Number(m.updatedAt) || 0,
       pending: !!m.pending
     }));
 }
@@ -1473,8 +1428,8 @@ function loadState() {
   settings.apiKey = String(settings.apiKey || '');
   if (!settings.syncId && settings.pin) settings.syncId = settings.pin;
   settings.syncId = String(settings.syncId || DEFAULT_SYNC_ID);
-  settings.autoSync = !!settings.autoSync;
   settings.lastSyncAt = Number(settings.lastSyncAt) || 0;
+  delete settings.autoSync;
   delete settings.pin;
   delete settings.fbProject;
   delete settings.fbKey;
@@ -1522,19 +1477,19 @@ function cacheEls() {
     'reader', 'readingProgress', 'chapterKicker', 'chapterTitle', 'chapterMeta', 'article',
     'navIndex', 'btnPrev', 'btnNext', 'chapterList', 'chapterCount', 'railHint',
     'directorNote', 'btnGenerate', 'btnRewrite', 'nextChapterPill', 'directorHint',
-    'apiKey', 'keyDot', 'keyStatus', 'btnToggleKey', 'memoryList', 'memoryCount',
+    'apiKey', 'keyState', 'keyStatus', 'btnSaveKey', 'memoryList', 'memoryCount',
     'btnClearMemory', 'player', 'playerNow', 'playerTitle', 'playerSub', 'playerTime',
     'btnPlay', 'btnPlaylist', 'btnNextTrack', 'btnPrevTrack', 'btnShuffle', 'btnRepeat',
     'btnVol', 'volume', 'volLabel', 'sheetNow', 'sheetTitle', 'sheetSub', 'trackList',
     'volume2', 'volLabel2', 'btnVol2', 'btnShuffle2', 'btnRepeat2', 'repeatLabel', 'btnSheetPlay',
     'typeSize', 'typeSizeLabel', 'segLh', 'segFont', 'typePreview', 'typeLhLabel', 'typeFontLabel',
-    'bibleText', 'bibleCount', 'btnBibleSave', 'btnBibleReset', 'syncId', 'autoSync',
+    'bibleText', 'bibleCount', 'btnBibleSave', 'btnBibleReset', 'syncId', 'syncCard', 'syncState',
     'syncStatus', 'btnCloudPush', 'btnCloudPull', 'genOverlay', 'genTitle', 'genStage',
     'genModel', 'btnCancelGen', 'toasts', 'scrim', 'libraryPanel', 'studioPanel',
     'importFile', 'btnExportTxt', 'btnExportTxt2', 'btnExportTxt3', 'btnExportJson',
     'btnExportJson2', 'btnExportJson3', 'btnImport', 'btnResetData', 'brandHome',
-    'btnLibrary', 'btnStudio', 'btnSettings', 'btnType', 'btnBible', 'btnSync', 'btnSync2',
-    'btnNewChapter', 'directorChips', 'settingsModal', 'typeModal', 'musicModal', 'syncModal',
+    'btnLibrary', 'btnStudio', 'btnSettings', 'btnType', 'btnBible', 'btnSync2',
+    'btnNewChapter', 'directorChips', 'settingsModal', 'typeModal', 'musicModal',
     'bibleModal'
   ];
   ids.forEach(id => { el[id] = document.getElementById(id); });
@@ -1702,10 +1657,27 @@ function renderReader() {
    RENDER: STUDIO / MEMORY
    ========================================================= */
 function renderKeyStatus() {
-  const has = !!state.settings.apiKey.trim();
-  el.keyDot.classList.toggle('is-on', has);
-  el.keyDot.title = has ? 'Đã lưu key' : 'Chưa có key';
-  el.keyStatus.textContent = has ? 'Key đã lưu trên thiết bị này.' : 'Chưa có key. Tạo key miễn phí tại Google AI Studio.';
+  const saved = state.settings.apiKey.trim();
+  const typed = el.apiKey ? el.apiKey.value.trim() : '';
+  const ok = !!saved && typed === saved;
+  el.keyState.textContent = ok ? '✅ Đã lưu' : 'Chưa lưu';
+  el.keyState.classList.toggle('is-off', !ok);
+  el.keyStatus.textContent = ok
+    ? '✅ Đã lưu trên thiết bị này. Key không được tải lên đám mây.'
+    : (typed ? 'Nhấn 💾 Lưu Key để lưu key này.' : 'Dán key Gemini rồi nhấn 💾 Lưu Key.');
+}
+function saveApiKey() {
+  const key = el.apiKey.value.trim();
+  if (!key) {
+    toast('Dán Gemini API Key trước khi lưu.', 'err');
+    el.apiKey.focus();
+    return;
+  }
+  state.settings.apiKey = key;
+  el.apiKey.value = key;
+  saveSettings();
+  renderKeyStatus();
+  toast('Đã lưu Gemini API Key trên thiết bị này.', 'ok');
 }
 function memoryLabel(m) {
   if (m.chapter > 0) return 'Chương ' + m.chapter + (m.title ? ' · ' + m.title : '');
@@ -1727,6 +1699,7 @@ function renderMemory() {
 }
 function renderStudio() {
   renderKeyStatus();
+  renderSyncFields();
   renderMemory();
 }
 
@@ -2580,7 +2553,7 @@ let autoSyncTimer = 0;
 function setSync(message, type) {
   if (!el.syncStatus) return;
   el.syncStatus.textContent = message;
-  el.syncStatus.className = 'sync-status' + (type ? ' is-' + type : '');
+  el.syncStatus.className = 'sync-status is-inline' + (type ? ' is-' + type : '');
 }
 function cleanSyncId(raw) {
   return String(raw || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
@@ -2623,19 +2596,24 @@ function rememberSync(id, when) {
   state.settings.lastSyncAt = when || Date.now();
   saveSettings();
 }
-function fillSyncFields() {
+function renderSyncFields() {
   const stored = savedSyncId();
   const id = stored.length >= 4 ? stored : DEFAULT_SYNC_ID;
-  el.syncId.value = id;
-  el.autoSync.checked = !!state.settings.autoSync;
+  if (document.activeElement !== el.syncId) el.syncId.value = id;
   const last = Number(state.settings.lastSyncAt) || 0;
   setSync(last
-    ? 'ID ' + id + ' · lần đồng bộ gần nhất ' + fmtDateTime(last) + '.'
-    : 'ID gợi ý: ' + DEFAULT_SYNC_ID + '. Nhập ID của bạn rồi lưu lên đám mây.');
+    ? 'Tự động · lần cuối ' + fmtDateTime(last) + '.'
+    : 'Tự động đồng bộ khi mở trang và sau mỗi chương mới.');
 }
-function openSyncModal() {
-  fillSyncFields();
-  openModal('syncModal');
+function focusSyncInline() {
+  const mobile = window.matchMedia('(max-width:1319px)').matches;
+  if (mobile) openDrawer('studio');
+  else closeDrawers();
+  setTimeout(() => {
+    if (!el.syncCard) return;
+    el.studioPanel.scrollTo({ top: Math.max(0, el.syncCard.offsetTop - 14), behavior: 'smooth' });
+    try { el.syncId.focus({ preventScroll: true }); el.syncId.select(); } catch (e) {}
+  }, mobile ? 340 : 40);
 }
 async function pushCloud(silent, idOverride) {
   if (syncBusy) return false;
@@ -2652,7 +2630,7 @@ async function pushCloud(silent, idOverride) {
   if (!silent) {
     el.btnCloudPush.disabled = true;
     el.btnCloudPull.disabled = true;
-    setSync('Đang lưu tủ chuyện lên đám mây với ID ' + id + '…');
+    setSync('Đang lưu tủ chuyện lên mây với ID ' + id + '…');
   }
   try {
     const payload = syncPayload();
@@ -2664,12 +2642,12 @@ async function pushCloud(silent, idOverride) {
     if (!res.ok) throw new Error(await syncError(res));
     rememberSync(id, payload.updatedAt);
     if (el.syncId) el.syncId.value = id;
-    setSync('Đã lưu ' + payload.chapters.length + ' chương lúc ' + fmtDateTime(payload.updatedAt) + ' · ID: ' + id, 'ok');
-    if (!silent) toast('Đã lưu lên đám mây.', 'ok');
+    setSync('Đã lưu ' + payload.chapters.length + ' chương lúc ' + fmtDateTime(payload.updatedAt) + '.', 'ok');
+    if (!silent) toast('Đã lưu lên mây.', 'ok');
     return true;
   } catch (err) {
     setSync('Không lưu được: ' + (err.message || 'lỗi mạng.'), 'err');
-    if (!silent) toast('Không lưu được lên đám mây.', 'err');
+    if (!silent) toast('Không lưu được lên mây.', 'err');
     return false;
   } finally {
     syncBusy = false;
@@ -2682,6 +2660,29 @@ function applyReadingSettings(reading) {
   if (r.fontSize != null) state.settings.fontSize = clamp(Math.round(Number(r.fontSize) || 19), 16, 22);
   if (r.lineHeight != null) state.settings.lineHeight = clamp(Number(r.lineHeight) || 1.85, 1.6, 2.05);
   if (r.font === 'sans' || r.font === 'serif') state.settings.font = r.font;
+}
+function applyCloudData(data, id, silent) {
+  const chapters = sanitizeChapters(data.chapters);
+  if (!chapters.length) throw new Error('Bản lưu không có chương hợp lệ.');
+  const previousId = state.ui.currentId;
+  const when = Number(data.updatedAt) || Date.now();
+  state.chapters = chapters;
+  state.memory = sanitizeMemory(data.memory);
+  if (typeof data.bible === 'string' && data.bible.trim()) state.settings.bible = data.bible;
+  applyReadingSettings(data.reading);
+  state.ui.currentId = chapters.some(c => c.id === previousId) ? previousId : chapters[chapters.length - 1].id;
+  rememberSync(id, when);
+  saveChapters();
+  saveMemory();
+  saveSettings();
+  saveUi();
+  applyType();
+  syncTypeUI();
+  renderChapters();
+  renderReader();
+  renderStudio();
+  if (!silent) toast('Đã tải bản lưu từ mây.', 'ok');
+  return chapters.length;
 }
 async function pullCloud() {
   if (syncBusy) return false;
@@ -2700,34 +2701,17 @@ async function pullCloud() {
     if (!res.ok) throw new Error(await syncError(res));
     const data = await res.json().catch(() => null);
     if (!data || typeof data !== 'object' || !Array.isArray(data.chapters)) {
-      throw new Error('Chưa có dữ liệu cho ID này. Hãy lưu lên đám mây từ thiết bị kia trước.');
+      throw new Error('Chưa có dữ liệu cho ID này. Hãy lưu lên mây từ thiết bị kia trước.');
     }
     const chapters = sanitizeChapters(data.chapters);
     if (!chapters.length) throw new Error('Bản lưu không có chương hợp lệ.');
-    const memory = sanitizeMemory(data.memory);
     const when = Number(data.updatedAt) || Date.now();
     if (!window.confirm('Tải bản lưu ' + chapters.length + ' chương (' + fmtDateTime(when) + ') và thay thế dữ liệu trên thiết bị?')) {
       setSync('Đã huỷ tải bản lưu.');
       return false;
     }
-    state.chapters = chapters;
-    state.memory = memory;
-    if (typeof data.bible === 'string' && data.bible.trim()) state.settings.bible = data.bible;
-    applyReadingSettings(data.reading);
-    state.ui.currentId = chapters[chapters.length - 1].id;
-    state.ui.scrolls = {};
-    rememberSync(id, Date.now());
-    saveChapters();
-    saveMemory();
-    saveSettings();
-    saveUi();
-    applyType();
-    syncTypeUI();
-    renderChapters();
-    renderReader();
-    renderStudio();
-    setSync('Đã tải ' + chapters.length + ' chương từ ID ' + id + ' lúc ' + fmtDateTime(Date.now()) + '.', 'ok');
-    toast('Đã đồng bộ từ đám mây.', 'ok');
+    const count = applyCloudData(data, id, false);
+    setSync('Đã tải ' + count + ' chương từ ID ' + id + ' lúc ' + fmtDateTime(Date.now()) + '.', 'ok');
     return true;
   } catch (err) {
     setSync('Không tải được: ' + (err.message || 'lỗi mạng.'), 'err');
@@ -2739,8 +2723,59 @@ async function pullCloud() {
     el.btnCloudPull.disabled = false;
   }
 }
+function localSyncStamp() {
+  let stamp = Number(state.settings.lastSyncAt) || 0;
+  state.chapters.forEach(c => {
+    stamp = Math.max(stamp, Number(c.updatedAt) || 0, Number(c.createdAt) || 0);
+  });
+  state.memory.forEach(m => {
+    stamp = Math.max(stamp, Number(m.updatedAt) || 0, Number(m.createdAt) || 0);
+  });
+  return stamp;
+}
+async function runAutoSync() {
+  if (syncBusy) return;
+  const id = savedSyncId();
+  if (id.length < 4) return;
+  syncBusy = true;
+  setSync('Đang tự động kiểm tra bản trên mây…');
+  try {
+    const res = await fetch(syncUrl(id) + '?ts=' + Date.now(), { method: 'GET', cache: 'no-store' });
+    if (!res.ok) throw new Error(await syncError(res));
+    const data = await res.json().catch(() => null);
+    const remoteChapters = data && Array.isArray(data.chapters) ? sanitizeChapters(data.chapters) : [];
+    if (!remoteChapters.length) {
+      const hasStory = state.chapters.length > 1;
+      syncBusy = false;
+      if (hasStory) await pushCloud(true, id);
+      else setSync('Tự động · chưa có bản trên mây. Nhấn ⬆️ Lưu lên mây lần đầu.');
+      return;
+    }
+    const remote = Number(data.updatedAt) || 0;
+    const local = localSyncStamp();
+    if (remote > local + 2000) {
+      const count = applyCloudData(data, id, true);
+      setSync('Tự động tải ' + count + ' chương mới lúc ' + fmtDateTime(remote) + '.', 'ok');
+    } else if (local > remote + 2000 && state.chapters.length > 1) {
+      syncBusy = false;
+      await pushCloud(true, id);
+    } else {
+      rememberSync(id, remote || Date.now());
+      setSync('Đã đồng bộ · ' + fmtDateTime(remote || Date.now()) + '.', 'ok');
+    }
+  } catch (err) {
+    setSync('Tự động đồng bộ lỗi: ' + (err.message || 'lỗi mạng.'), 'err');
+  } finally {
+    syncBusy = false;
+  }
+}
+function autoSyncOnOpen() {
+  const id = savedSyncId();
+  if (id.length < 4) return;
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer = setTimeout(runAutoSync, 900);
+}
 function autoSyncCloud() {
-  if (!state.settings.autoSync) return;
   const id = savedSyncId();
   if (!id || id.length < 4) return;
   clearTimeout(autoSyncTimer);
@@ -2952,24 +2987,20 @@ function bindEvents() {
   }, { passive: true });
 
   /* studio */
-  el.apiKey.addEventListener('input', () => {
-    state.settings.apiKey = el.apiKey.value;
-    renderKeyStatus();
-    scheduleSettingsSave();
+  el.apiKey.addEventListener('input', renderKeyStatus);
+  el.apiKey.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    saveApiKey();
   });
-  el.btnToggleKey.addEventListener('click', () => {
-    const show = el.apiKey.type === 'password';
-    el.apiKey.type = show ? 'text' : 'password';
-    el.btnToggleKey.textContent = show ? 'ẨN' : 'HIỆN';
-  });
+  el.btnSaveKey.addEventListener('click', saveApiKey);
   el.btnBible.addEventListener('click', openBible);
   el.btnClearMemory.addEventListener('click', clearMemory);
   el.memoryList.addEventListener('click', e => {
     const mem = e.target.closest('.mem');
     if (mem) mem.classList.toggle('is-open');
   });
-  el.btnSync.addEventListener('click', openSyncModal);
-  el.btnSync2.addEventListener('click', () => { closeModal('settingsModal'); openSyncModal(); });
+  el.btnSync2.addEventListener('click', () => { closeModal('settingsModal'); focusSyncInline(); });
 
   /* typography */
   el.typeSize.addEventListener('input', () => {
@@ -3017,20 +3048,17 @@ function bindEvents() {
     toast('Đã khôi phục Story Bible mặc định.', 'ok');
   });
 
-  /* sync modal */
+  /* inline ID sync */
   el.syncId.addEventListener('change', () => {
-    const id = cleanSyncId(el.syncId.value) || DEFAULT_SYNC_ID;
+    const id = cleanSyncId(el.syncId.value);
     el.syncId.value = id;
     state.settings.syncId = id;
     saveSettings();
-    setSync('ID đã lưu trên thiết bị. Nhấn “Lưu lên đám mây” hoặc “Tải về thiết bị này”.');
-  });
-  el.autoSync.addEventListener('change', () => {
-    state.settings.autoSync = el.autoSync.checked;
-    saveSettings();
-    toast(el.autoSync.checked
-      ? 'Tự động đồng bộ sau mỗi chương mới.'
-      : 'Đã tắt tự động đồng bộ.', 'ok');
+    if (id.length < 4) {
+      setSync('Mã ID cần ít nhất 4 ký tự (chữ, số, - hoặc _).', 'err');
+      return;
+    }
+    setSync('Đã lưu ID ' + id + '. Tự động đồng bộ khi mở trang và sau chương mới.', 'ok');
   });
   el.btnCloudPush.addEventListener('click', () => pushCloud(false));
   el.btnCloudPull.addEventListener('click', pullCloud);
@@ -3116,6 +3144,7 @@ function bindEvents() {
 function init() {
   cacheEls();
   loadState();
+  el.apiKey.value = state.settings.apiKey || '';
   bindEvents();
   applyType();
   syncTypeUI();
@@ -3128,12 +3157,14 @@ function init() {
   window.addEventListener('load', () => { setVH(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { updateProgress(); saveUi(); }
+    else autoSyncOnOpen();
   });
   window.addEventListener('pagehide', () => { updateProgress(); saveUi(); });
+  autoSyncOnOpen();
 }
 function renderLibStatus() {
   const note = $('.rail__note');
-  if (note) note.innerHTML = 'Tự động lưu trên thiết bị · Đồng bộ ID tùy chọn';
+  if (note) note.innerHTML = 'Tự động lưu trên thiết bị · Đồng bộ khi mở trang';
 }
 function setVH() {
   document.documentElement.style.setProperty('--vh', window.innerHeight + 'px');

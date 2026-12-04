@@ -8,7 +8,7 @@
 - **Nhấn mạnh thẻ cảnh**: `[CINEMA – MỞ ĐẦU]`, `[CHUYỂN CẢNH]`, `[CINEMA – KẾT THÚC CHƯƠNG]` được render thành dải vàng có nhịp phim.
 - **Nhạc nền 8 bài** trong `./file_mp3/`: chọn bài, phát/tạm dừng, bài kế, lặp, ngẫu nhiên, âm lượng 0–100%.
 - **Tủ chương cá nhân**: lưu bằng `localStorage`, tự lưu khi gõ, xuất `.txt` / `.json`, nhập `.json`.
-- **Đồng bộ PC ↔ Mobile bằng ID**: nhập một mã ID duy nhất (mặc định `Baodang1706`), lưu/kéo toàn bộ tủ chương, trí nhớ, Story Bible và cài đặt đọc qua Firebase Realtime Database REST; có tùy chọn tự động đồng bộ sau mỗi chương mới.
+- **Đồng bộ PC ↔ iPhone bằng ID**: ô ID duy nhất (mặc định `Baodang1706`) nằm ngay trong AI Studio, kèm hai nút **⬆️ Lưu lên mây** / **⬇️ Tải về máy**; app tự đồng bộ khi mở trang và sau mỗi chương mới qua Firebase Realtime Database REST.
 - **Gemini AI co-writer**: dùng API key của bạn, viết tiếp 1.500–2.500 từ tiếng Việt, có Story Bible và trí nhớ cốt truyện.
 - **Bảng đạo diễn**: nhập chỉ đạo tình tiết, chọn gợi ý nhanh, viết tiếp chương mới hoặc viết lại chương hiện tại.
 - **Trí nhớ tự động**: sau mỗi chương mới, app lưu tóm tắt 4–5 dòng và đưa vào ngữ cảnh các chương sau.
@@ -55,7 +55,7 @@ Khi deploy lên Vercel, chỉ cần mở URL HTTPS trên iPhone. Có thể **Add
 ## Gemini AI
 
 1. Vào [Google AI Studio](https://aistudio.google.com/apikey) và tạo API key.
-2. Mở **AI Studio** trong app (biểu tượng lấp lánh), dán key, nhấn **Lưu**.
+2. Mở **AI Studio** trong app (biểu tượng lấp lánh), dán key vào ô `AIza...` rồi nhấn **💾 Lưu Key**. Khi đã lưu, chip trạng thái chuyển xanh **✅ Đã lưu** và key vẫn còn sau khi tải lại trang.
 3. Key chỉ lưu trong `localStorage` của trình duyệt và **không** được đưa vào file xuất `.json` hay bản sao đồng bộ đám mây.
 
 Chuỗi model dự phòng:
@@ -98,11 +98,11 @@ Có thể sửa toàn bộ trong **⚙️ Sửa Story Bible**. Nút **Khôi ph�
 
 ### Cách dùng
 
-1. Mở **Đồng bộ PC ↔ Mobile** (biểu tượng đám mây hoặc trong **Cài đặt**).
-2. Nhập **Mã ID liên kết** giống nhau trên PC và iPhone.
-3. Trên thiết bị có dữ liệu mới nhất, nhấn **⬆️ Lưu lên đám mây**.
-4. Trên thiết bị còn lại, nhấn **⬇️ Tải về thiết bị này** và xác nhận thay thế.
-5. Bật **Tự động đồng bộ sau mỗi chương mới** để app tự đẩy bản lưu sau khi AI viết xong chương và sau khi trí nhớ cốt truyện được cập nhật.
+1. Mở **AI Studio** (biểu tượng lấp lánh). Ô **Đồng bộ PC ↔ iPhone** và hai nút nằm ngay trong bảng, không có cửa sổ phụ.
+2. Nhập **Mã ID** giống nhau trên PC và iPhone (mặc định `Baodang1706`).
+3. Lần đầu, trên thiết bị có dữ liệu đầy đủ, nhấn **⬆️ Lưu lên mây**.
+4. Từ đó app **tự đồng bộ mỗi khi mở trang**: bản nào mới hơn (theo thời điểm cập nhật) sẽ thắng và được áp dụng/đẩy lên mà không hỏi lại. Sau khi AI viết xong chương mới, app cũng tự đẩy bản lưu.
+5. Cần thao tác thủ công thì dùng **⬆️ Lưu lên mây** hoặc **⬇️ Tải về máy** (tải về có xác nhận thay thế).
 
 ### Dữ liệu được đồng bộ
 
@@ -188,6 +188,7 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 ## Ghi chú kỹ thuật
 
 - Một file HTML/CSS/JS thuần, không dependency runtime.
+- **Không dùng `backdrop-filter: blur`**: ngăn kéo AI Studio và thư viện dùng nền đặc `#0D1320`, chỉ trượt bằng `transform` nên mở tức thì và giữ 60fps trên iPhone 7 Plus (Safari iOS 15).
 - Âm thanh đi qua Web Audio `GainNode` sau thao tác đầu tiên để âm lượng hoạt động trên Safari; có fallback `audio.volume`.
 - Ô nhập trên mobile dùng `font-size: 16px` để tránh Safari tự zoom.
 - Chiều cao app dùng biến `--vh` cập nhật theo kích thước viewport, tôn trọng `safe-area-inset`.
