@@ -112,8 +112,8 @@ a{color:inherit}
 .iconbtn:hover{color:var(--gold-2);background:rgba(201,164,92,.08);border-color:rgba(201,164,92,.16)}
 .iconbtn .aa{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:0;color:inherit}
 #btnLibrary,#btnStudio{display:none}
-.reading-progress{position:absolute;left:0;right:0;bottom:-1px;height:1.5px;overflow:hidden;pointer-events:none}
-.reading-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(201,164,92,.1),var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left center;opacity:.85}
+.reading-progress{position:absolute;left:0;right:0;top:0;height:2px;overflow:hidden;pointer-events:none;z-index:2}
+.reading-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(201,164,92,.18),var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left center;box-shadow:0 0 10px rgba(201,164,92,.45)}
 
 .workspace{
   flex:1;min-height:0;
@@ -421,6 +421,50 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.15)}
 input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--gold)}
 input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--gold-2)}
+
+/* ===== SCENE ILLUSTRATION / MOOD / RESUME ===== */
+.scene-bar{display:flex;align-items:center;gap:8px;margin-top:15px}
+.scene-btn{
+  height:30px;padding:0 13px;border-radius:999px;
+  border:1px solid rgba(201,164,92,.34);background:rgba(201,164,92,.08);
+  color:#E4D2A6;font:700 9.5px/1 var(--sans);letter-spacing:.05em;
+  display:inline-flex;align-items:center;gap:6px;transition:background .18s,color .18s,border-color .18s;
+}
+.scene-btn:hover{background:rgba(201,164,92,.16);border-color:rgba(232,206,147,.55);color:var(--gold-2)}
+.scene-btn:disabled{opacity:.6;cursor:progress}
+.scene-art{margin:2px 0 24px}
+.scene-art[hidden]{display:none}
+.scene-figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.26);background:#0B111C;box-shadow:0 20px 54px -26px rgba(0,0,0,.85)}
+.scene-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0B111C}
+.scene-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid var(--line);font:600 9px/1.4 var(--sans);letter-spacing:.05em;color:var(--muted)}
+.scene-links{display:flex;gap:4px;flex:0 0 auto}
+.scene-link{border:0;background:transparent;color:var(--gold-2);font:700 9px/1 var(--sans);letter-spacing:.04em;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.scene-link:hover{background:rgba(201,164,92,.12)}
+.scene-loading{aspect-ratio:16/9;display:grid;place-items:center;color:#6C7486;font:600 9.5px/1.6 var(--sans);letter-spacing:.1em;text-align:center;padding:0 18px;background:linear-gradient(110deg,#0B111C 20%,#101828 50%,#0B111C 80%);background-size:220% 100%;animation:sceneShimmer 1.5s linear infinite}
+@keyframes sceneShimmer{to{background-position:-220% 0}}
+.mood-toggle{
+  position:fixed;right:14px;bottom:calc(88px + var(--safe-b));z-index:44;
+  height:28px;padding:0 11px;border-radius:999px;
+  border:1px solid rgba(201,164,92,.3);background:rgba(11,17,28,.97);
+  color:#8E96A6;font:700 9px/1 var(--sans);letter-spacing:.04em;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s,border-color .2s;
+}
+.mood-toggle.is-on{color:#F1DCA9;border-color:rgba(232,206,147,.62);background:rgba(201,164,92,.15);box-shadow:0 8px 24px -14px rgba(201,164,92,.8)}
+.resume-chip{
+  position:fixed;left:14px;bottom:calc(88px + var(--safe-b));z-index:46;
+  height:30px;max-width:calc(100vw - 190px);padding:0 12px;border-radius:999px;
+  border:1px solid rgba(232,206,147,.55);background:rgba(13,19,32,.98);
+  color:#F3E7C8;font:700 9.5px/1 var(--sans);letter-spacing:.03em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.95);
+}
+.resume-chip[hidden]{display:none}
+@media (max-width:760px){
+  .mood-toggle{bottom:calc(74px + var(--safe-b));right:10px;height:26px;font-size:8.5px;padding:0 9px}
+  .resume-chip{bottom:calc(74px + var(--safe-b));left:10px;height:28px;font-size:9px;padding:0 10px;max-width:calc(100vw - 158px)}
+  .scene-bar{margin-top:12px}
+  .scene-figure figcaption{padding:8px 10px}
+}
 
 /* ===== SCRIM / DRAWERS ===== */
 .scrim{
@@ -780,8 +824,12 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
           <p class="chapter-kicker" id="chapterKicker">Chương 24 · Hồi tưởng</p>
           <h1 class="chapter-title" id="chapterTitle">Điểm Khởi Đầu</h1>
           <div class="chapter-meta" id="chapterMeta"></div>
+          <div class="scene-bar">
+            <button class="scene-btn" id="btnScene" type="button">🎨 Minh họa cảnh này</button>
+          </div>
         </header>
         <div class="head-rule"></div>
+        <div class="scene-art" id="sceneArt" hidden></div>
         <article class="article" id="article" aria-live="polite"></article>
 
         <nav class="chapter-nav" aria-label="Chuyển chương">
@@ -928,6 +976,8 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
       </button>
     </div>
   </footer>
+  <button class="mood-toggle" id="btnMood" type="button" aria-pressed="false" title="Bật nhạc tự đổi theo cảnh">🎭 Nhạc tự theo cảnh</button>
+  <button class="resume-chip" id="resumeChip" type="button" hidden>📍 Tiếp tục đọc chỗ cũ</button>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -1172,14 +1222,14 @@ const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash',
 const RETRY_DELAY_MS = 1200;
 const MAX_OVERLOAD_RETRIES = 2;
 const TRACKS = [
-  { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed' },
-  { file: './file_mp3/MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk' },
-  { file: './file_mp3/judas-phonk.mp3', title: 'Judas Phonk', tag: 'Phonk' },
-  { file: './file_mp3/tap-yeu-di.mp3', title: 'Tạp Yêu Đi', tag: 'Việt' },
-  { file: './file_mp3/mashup-khong-dau-nua-roi.mp3', title: 'Không Đâu Nữa Rồi', tag: 'Mashup' },
-  { file: './file_mp3/trang-non.mp3', title: 'Trăng Nôn', tag: 'Việt' },
-  { file: './file_mp3/thanh-do.mp3', title: 'Thánh Đồ', tag: 'Việt' },
-  { file: './file_mp3/lac-troi.mp3', title: 'Lạc Trôi', tag: 'Việt' }
+  { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed', mood: 'action' },
+  { file: './file_mp3/MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk', mood: 'action' },
+  { file: './file_mp3/judas-phonk.mp3', title: 'Judas Phonk', tag: 'Phonk', mood: 'action' },
+  { file: './file_mp3/tap-yeu-di.mp3', title: 'Tạp Yêu Đi', tag: 'Việt', mood: 'chill' },
+  { file: './file_mp3/mashup-khong-dau-nua-roi.mp3', title: 'Không Đâu Nữa Rồi', tag: 'Mashup', mood: 'chill' },
+  { file: './file_mp3/trang-non.mp3', title: 'Trăng Nôn', tag: 'Việt', mood: 'chill' },
+  { file: './file_mp3/thanh-do.mp3', title: 'Thánh Đồ', tag: 'Việt', mood: 'chill' },
+  { file: './file_mp3/lac-troi.mp3', title: 'Lạc Trôi', tag: 'Việt', mood: 'chill' }
 ];
 
 const DEFAULT_BIBLE = `KINH THÁNH CỐT TRUYỆN — THREE GODS & THE GOD'S HEART (SEASON 2)
@@ -1342,7 +1392,8 @@ const DEFAULT_SETTINGS = {
   volume: 0.7,
   track: 0,
   shuffle: false,
-  repeat: 'off'
+  repeat: 'off',
+  moodAuto: false
 };
 
 /* =========================================================
@@ -1391,12 +1442,18 @@ function sanitizeChapters(arr) {
   return arr.filter(c => c && typeof c === 'object' && typeof c.content === 'string' && Number.isFinite(Number(c.number)))
     .map(c => {
       const n = Math.max(1, Math.floor(Number(c.number)));
+      const rawImage = typeof c.image === 'string' ? c.image : '';
+      let image = '';
+      if (/^https:\/\//.test(rawImage)) image = rawImage.slice(0, 4096);
+      else if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(rawImage)) image = rawImage.slice(0, 1200000);
       return {
         id: String(c.id || ('ch-' + n + '-' + Math.random().toString(36).slice(2, 7))),
         number: n,
         title: String(c.title || ('Chương ' + n)).slice(0, 140),
         content: String(c.content),
         recap: !!c.recap,
+        image,
+        imageAt: Number(c.imageAt) || 0,
         createdAt: Number(c.createdAt) || 0,
         updatedAt: Number(c.updatedAt) || 0
       };
@@ -1427,6 +1484,7 @@ function loadState() {
   settings.font = settings.font === 'sans' ? 'sans' : 'serif';
   settings.repeat = ['off', 'all', 'one'].includes(settings.repeat) ? settings.repeat : 'off';
   settings.shuffle = !!settings.shuffle;
+  settings.moodAuto = !!settings.moodAuto;
   settings.apiKey = String(settings.apiKey || '');
   if (!settings.syncId && settings.pin) settings.syncId = settings.pin;
   settings.syncId = String(settings.syncId || DEFAULT_SYNC_ID);
@@ -1450,7 +1508,8 @@ function loadState() {
   const storedUi = store.get(LS.ui, {}) || {};
   const uiState = {
     currentId: typeof storedUi.currentId === 'string' ? storedUi.currentId : null,
-    scrolls: storedUi.scrolls && typeof storedUi.scrolls === 'object' ? storedUi.scrolls : {}
+    scrolls: storedUi.scrolls && typeof storedUi.scrolls === 'object' ? storedUi.scrolls : {},
+    bookmarkAt: Number(storedUi.bookmarkAt) || 0
   };
   if (!chapters.some(c => c.id === uiState.currentId)) uiState.currentId = chapters[chapters.length - 1].id;
 
@@ -1477,6 +1536,7 @@ function scheduleSettingsSave() {
 function cacheEls() {
   const ids = [
     'reader', 'readingProgress', 'chapterKicker', 'chapterTitle', 'chapterMeta', 'article',
+    'btnScene', 'sceneArt', 'btnMood', 'resumeChip',
     'navIndex', 'btnPrev', 'btnNext', 'chapterList', 'chapterCount', 'railHint',
     'directorNote', 'btnGenerate', 'btnRewrite', 'nextChapterPill', 'directorHint',
     'apiKey', 'keyState', 'keyStatus', 'btnSaveKey', 'memoryList', 'memoryCount',
@@ -1628,6 +1688,10 @@ function renderReader() {
 
   el.article.classList.toggle('font-sans', state.settings.font === 'sans');
   el.article.innerHTML = renderContent(ch.content);
+  el.btnScene.textContent = ch.image ? '🎨 Vẽ lại minh họa' : '🎨 Minh họa cảnh này';
+  renderSceneArt(ch);
+  moodHold = false;
+  applyMoodForChapter(ch);
 
   const idx = chapterIndex(ch.id);
   el.btnPrev.disabled = idx <= 0;
@@ -1651,8 +1715,225 @@ function renderReader() {
     const max = el.reader.scrollHeight - el.reader.clientHeight;
     el.reader.scrollTop = max > 0 ? clamp(ratio, 0, 1) * max : 0;
     el.reader.style.scrollBehavior = previousBehavior;
-    updateProgress();
+    updateProgress(false);
   });
+}
+
+/* =========================================================
+   LIGHT NOVEL SCENE ILLUSTRATION (keyless Pollinations)
+   ========================================================= */
+const SCENE_STYLE = 'dark fantasy anime light novel style, cinematic lighting, volumetric mist, intricate detail, epic wide 16:9 composition, no text, no watermark';
+const SCENE_CHARACTERS = [
+  { re: /Bảo|Đấu Sĩ Mặt Nạ/gi, phrase: 'Bảo, a calm young warrior in a black robe holding a short god-slaying blade' },
+  { re: /Lê Hoàng/gi, phrase: 'Lê Hoàng, a young king in golden armor radiating holy golden light and storm sparks' },
+  { re: /Kaien/gi, phrase: 'Kaien, a ruthless shadow god wrapped in living darkness with glowing crimson eyes' },
+  { re: /Hạ Nhi/gi, phrase: 'Hạ Nhi, a determined young girl with silver moonlight magic' },
+  { re: /Linh\b/gi, phrase: 'Linh, a brave girl connected to an ancient glowing tree spirit' },
+  { re: /Đức\b/gi, phrase: 'Đức, a hot-blooded young spearman charging forward' }
+];
+const SCENE_SETTINGS = [
+  { re: /đấu trường|thiên không|lơ lửng|mây/gi, phrase: 'a floating stone arena above a sea of clouds with glowing ancient runes' },
+  { re: /hắc hội|bóng tối|vực thẳm|bóng đen/gi, phrase: 'an ominous dark fortress swallowed by shadows' },
+  { re: /giao chiến|quyết chiến|trận chiến|đao|kiếm|sát khí|ma lực|chém|tấn công|bùng nổ/gi, phrase: 'a fierce magical duel with clashing blades, shockwaves and golden sparks' },
+  { re: /trăng|đêm|mưa|sấm|gió/gi, phrase: 'a dramatic night sky with a huge moon and drifting storm clouds' },
+  { re: /hồi tưởng|ký ức|quá khứ|mơ/gi, phrase: 'a hazy nostalgic memory bathed in soft warm light' },
+  { re: /rừng|cây cổ thụ|linh châu/gi, phrase: 'an ancient forest with giant luminous trees and floating spirit lights' }
+];
+function sceneTextOf(ch) {
+  const raw = String(ch.content || '');
+  const parts = raw.split(/\n{2,}/).map(p => p.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()).filter(p => p.length > 40);
+  if (!parts.length) return raw.replace(/\s+/g, ' ').slice(0, 600);
+  const actionRe = /giao chiến|quyết chiến|đao|kiếm|sát khí|ma lực|chém|tấn công|bùng nổ|gầm|nổ|vỡ/gi;
+  let best = parts[0];
+  let bestScore = -1;
+  parts.forEach(p => {
+    const hits = (p.match(actionRe) || []).length;
+    if (hits > bestScore) { bestScore = hits; best = p; }
+  });
+  return best.slice(0, 700);
+}
+function buildScenePrompt(ch) {
+  const text = ch.title + '\n' + ch.content;
+  const chars = [];
+  SCENE_CHARACTERS.forEach(c => {
+    if (chars.length < 3 && c.re.test(text)) chars.push(c.phrase);
+    c.re.lastIndex = 0;
+  });
+  const scenes = [];
+  SCENE_SETTINGS.forEach(s => {
+    if (scenes.length < 2 && s.re.test(text)) scenes.push(s.phrase);
+    s.re.lastIndex = 0;
+  });
+  const subject = chars.length ? chars.join('; ') : 'a lone masked warrior in a dark fantasy world';
+  const setting = scenes.length ? scenes.join('; ') : 'a vast mystical battlefield under a broken golden sky';
+  return ('Cinematic light novel illustration of ' + subject + ', set in ' + setting + '. ' + SCENE_STYLE).slice(0, 430);
+}
+function sceneImageUrl(prompt) {
+  const seed = Math.floor(Math.random() * 900000) + 1;
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt)
+    + '?width=1024&height=576&nologo=true&seed=' + seed;
+}
+function renderSceneArt(ch, loading) {
+  const box = el.sceneArt;
+  if (!box) return;
+  if (!ch || (!loading && !ch.image)) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  box.hidden = false;
+  if (loading) {
+    box.innerHTML = '<div class="scene-figure"><div class="scene-loading">ĐANG VẼ MINH HỌA…<br>khoảng 10–25 giây</div></div>';
+    return;
+  }
+  box.innerHTML = '<figure class="scene-figure">'
+    + '<img id="sceneImg" src="' + escapeHtml(ch.image) + '" alt="' + escapeHtml('Minh họa AI cho Chương ' + ch.number + ': ' + ch.title) + '" decoding="async" referrerpolicy="no-referrer">'
+    + '<figcaption><span>🎨 Minh họa AI · Chương ' + ch.number + '</span><span class="scene-links">'
+    + '<button class="scene-link" id="btnSceneDownload" type="button">⬇️ Tải ảnh</button>'
+    + '<button class="scene-link" id="btnSceneRedraw" type="button">🔄 Vẽ lại</button>'
+    + '</span></figcaption></figure>';
+  const img = box.querySelector('#sceneImg');
+  const cap = box.querySelector('figcaption span');
+  if (img) {
+    img.addEventListener('error', () => {
+      if (cap) cap.textContent = '⚠️ Chưa tải được tranh — thử 🔄 Vẽ lại';
+    });
+  }
+  const dl = box.querySelector('#btnSceneDownload');
+  const rd = box.querySelector('#btnSceneRedraw');
+  if (dl) dl.addEventListener('click', downloadSceneImage);
+  if (rd) rd.addEventListener('click', illustrateScene);
+}
+function parseRetryAfter(value) {
+  const n = Number(value);
+  if (Number.isFinite(n) && n > 0) return Math.min(600, Math.round(n));
+  const t = Date.parse(value || '');
+  if (Number.isFinite(t)) return Math.min(600, Math.max(5, Math.round((t - Date.now()) / 1000)));
+  return 45;
+}
+function loadSceneBitmap(blob) {
+  return new Promise((resolve, reject) => {
+    const obj = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(obj); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(obj); reject(new Error('decode')); };
+    img.src = obj;
+  });
+}
+function looksLikeLimitCard(img) {
+  try {
+    const w = 96, h = 54;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    ctx.drawImage(img, 0, 0, w, h);
+    const y0 = Math.round(h * 0.59);
+    const data = ctx.getImageData(0, y0, w, h - y0).data;
+    let light = 0;
+    let total = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      if (lum >= 198 && Math.max(r, g, b) - Math.min(r, g, b) <= 55) light++;
+      total++;
+    }
+    return total > 0 && light / total > 0.6;
+  } catch (e) {
+    return false;
+  }
+}
+function sceneSnapshot(img) {
+  const w = 1024, h = 576;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+  ctx.drawImage(img, 0, 0, w, h);
+  return canvas.toDataURL('image/jpeg', 0.82);
+}
+async function verifySceneImage(url) {
+  let res;
+  try {
+    res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+  } catch (e) {
+    throw new Error('network');
+  }
+  if (res.status === 402 || res.status === 429 || res.status === 503) {
+    const err = new Error('busy');
+    err.retryAfter = parseRetryAfter(res.headers.get('Retry-After'));
+    throw err;
+  }
+  if (!res.ok) throw new Error('http ' + res.status);
+  const type = res.headers.get('content-type') || '';
+  if (!type.startsWith('image/')) throw new Error('not-image');
+  const blob = await res.blob();
+  const img = await loadSceneBitmap(blob);
+  if (looksLikeLimitCard(img)) throw new Error('limit-card');
+  const dataUrl = sceneSnapshot(img);
+  if (!/^data:image\/jpeg;base64,/.test(dataUrl)) throw new Error('not-image');
+  return dataUrl;
+}
+let illustrating = false;
+async function illustrateScene() {
+  if (illustrating) return;
+  const ch = currentChapter();
+  if (!ch) return;
+  illustrating = true;
+  el.btnScene.disabled = true;
+  el.btnScene.textContent = '🎨 Đang vẽ cảnh…';
+  renderSceneArt(ch, true);
+  const url = sceneImageUrl(buildScenePrompt(ch));
+  try {
+    const dataUrl = await verifySceneImage(url);
+    ch.image = dataUrl;
+    ch.imageAt = Date.now();
+    saveChapters();
+    renderSceneArt(ch);
+    el.btnScene.textContent = '🎨 Vẽ lại minh họa';
+    toast('Đã tạo minh họa cho Chương ' + ch.number + '.', 'ok');
+    autoSyncCloud();
+  } catch (e) {
+    renderSceneArt(ch);
+    el.btnScene.textContent = ch.image ? '🎨 Vẽ lại minh họa' : '🎨 Minh họa cảnh này';
+    if (e.message === 'busy') {
+      toast('Máy chủ ảnh miễn phí đang bận (1 ảnh mỗi 45 giây) — thử lại sau ~' + (e.retryAfter || 45) + ' giây.', 'err', 6500);
+    } else if (e.message === 'limit-card') {
+      toast('Pollinations đang giới hạn 1 ảnh/45 giây nên chưa có tranh mới. Thử lại sau ~45 giây.', 'err', 6500);
+    } else if (e.message === 'not-image') {
+      toast('Máy chủ ảnh trả về trang bận thay vì tranh. Thử lại sau ít giây.', 'err', 6500);
+    } else {
+      toast('Chưa tạo được minh họa. Kiểm tra mạng rồi thử lại.', 'err');
+    }
+  } finally {
+    illustrating = false;
+    el.btnScene.disabled = false;
+  }
+}
+async function downloadSceneImage() {
+  const ch = currentChapter();
+  if (!ch || !ch.image) return;
+  const filename = 'three-gods-chuong-' + ch.number + '-minh-hoa.jpg';
+  try {
+    const res = await fetch(ch.image, { mode: 'cors' });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    toast('Đã tải ảnh minh họa về máy.', 'ok');
+  } catch (e) {
+    window.open(ch.image, '_blank', 'noopener');
+    toast('Trình duyệt chặn tải trực tiếp — đã mở ảnh ở tab mới.', '');
+  }
 }
 
 /* =========================================================
@@ -1736,12 +2017,98 @@ function syncTypeUI() {
    PROGRESS / NAVIGATION
    ========================================================= */
 let scrollTick = false;
-function updateProgress() {
+let uiSaveTimer = 0;
+function scheduleUiSave() {
+  clearTimeout(uiSaveTimer);
+  uiSaveTimer = setTimeout(saveUi, 900);
+}
+function updateProgress(touch) {
   const max = el.reader.scrollHeight - el.reader.clientHeight;
   const ratio = max > 0 ? clamp(el.reader.scrollTop / max, 0, 1) : 0;
   el.readingProgress.style.transform = 'scaleX(' + ratio + ')';
   const ch = currentChapter();
-  if (ch) state.ui.scrolls[ch.id] = ratio;
+  if (!ch) return;
+  state.ui.scrolls[ch.id] = ratio;
+  if (touch === false) return;
+  state.ui.bookmarkAt = Date.now();
+  scheduleUiSave();
+  scheduleBookmarkSync();
+}
+function currentBookmark() {
+  const ch = currentChapter();
+  if (!ch) return null;
+  return {
+    id: ch.id,
+    ratio: clamp(Number(state.ui.scrolls[ch.id]) || 0, 0, 1),
+    at: Number(state.ui.bookmarkAt) || Date.now()
+  };
+}
+function sanitizeBookmark(bm, chapters) {
+  if (!bm || typeof bm !== 'object') return null;
+  const id = String(bm.id || '');
+  if (!chapters.some(c => c.id === id)) return null;
+  return { id, ratio: clamp(Number(bm.ratio) || 0, 0, 1), at: Number(bm.at) || 0 };
+}
+
+/* ===== Auto-bookmark cloud sync (PATCH, never bumps updatedAt) ===== */
+let bookmarkArmed = false;
+let bookmarkPushTimer = 0;
+let lastBookmarkPush = '';
+let lastResumeBm = null;
+let resumeTimer = 0;
+function scheduleBookmarkSync() {
+  if (!bookmarkArmed) return;
+  clearTimeout(bookmarkPushTimer);
+  bookmarkPushTimer = setTimeout(pushBookmarkNow, 5000);
+}
+async function pushBookmarkNow() {
+  clearTimeout(bookmarkPushTimer);
+  if (!bookmarkArmed) return;
+  const id = savedSyncId();
+  const bm = currentBookmark();
+  if (id.length < 4 || !bm) return;
+  const sig = bm.id + '|' + bm.ratio.toFixed(3);
+  if (sig === lastBookmarkPush) return;
+  lastBookmarkPush = sig;
+  try {
+    const res = await fetch(syncUrl(id), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bookmark: bm }),
+      keepalive: true
+    });
+    if (!res.ok) lastBookmarkPush = '';
+  } catch (e) {
+    lastBookmarkPush = '';
+  }
+}
+function showResumeChip(bm) {
+  if (!el.resumeChip || !bm) return;
+  const ch = state.chapters.find(c => c.id === bm.id);
+  if (!ch) return;
+  lastResumeBm = bm;
+  const pct = Math.round(bm.ratio * 100);
+  el.resumeChip.textContent = '📍 Tiếp tục đọc chỗ cũ · Chương ' + ch.number + (pct ? ' · ' + pct + '%' : '');
+  el.resumeChip.hidden = false;
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => { el.resumeChip.hidden = true; }, 14000);
+}
+function resumeToBookmark() {
+  const bm = lastResumeBm;
+  if (!bm) return;
+  el.resumeChip.hidden = true;
+  if (state.ui.currentId === bm.id) {
+    const max = el.reader.scrollHeight - el.reader.clientHeight;
+    el.reader.scrollTo({ top: max > 0 ? bm.ratio * max : 0, behavior: 'smooth' });
+    return;
+  }
+  if (state.chapters.some(c => c.id === bm.id)) {
+    switchChapter(bm.id);
+    setTimeout(() => {
+      const max = el.reader.scrollHeight - el.reader.clientHeight;
+      if (max > 0) el.reader.scrollTo({ top: bm.ratio * max, behavior: 'smooth' });
+    }, 140);
+  }
 }
 function switchChapter(id) {
   if (!state.chapters.some(c => c.id === id) || state.ui.currentId === id) {
@@ -2035,6 +2402,14 @@ function handleTrackEnded() {
     loadTrack(randomOtherTrack(), true);
     return;
   }
+  if (state.settings.moodAuto && !moodHold) {
+    const list = tracksForMood(currentTrack().mood);
+    if (list.length) {
+      const pos = list.indexOf(state.settings.track);
+      loadTrack(list[(pos + 1) % list.length], true);
+      return;
+    }
+  }
   const isLast = state.settings.track === TRACKS.length - 1;
   if (isLast && state.settings.repeat !== 'all') {
     renderPlayerState();
@@ -2056,6 +2431,93 @@ function cycleRepeat() {
 function toggleMute() {
   if (state.settings.volume > 0) applyVolume(0);
   else applyVolume(lastVolume || 0.7);
+}
+
+/* ===== Dynamic mood soundtrack ===== */
+const MOOD_KEYS = {
+  action: ['giao chiến', 'quyết chiến', 'trận chiến', 'đao', 'kiếm', 'sát khí', 'chém', 'tấn công', 'phản đòn', 'ma lực', 'bùng nổ', 'xung kích', 'gầm', 'nổ tung', 'máu', 'vết thương', 'đấu trường'],
+  chill: ['hồi tưởng', 'im lặng', 'ký ức', 'lời hứa', 'quá khứ', 'bình yên', 'dịu dàng', 'nước mắt', 'nhớ', 'thương', 'mơ', 'hơi thở', 'gió lạnh', 'ngồi xuống', 'thì thầm']
+};
+let moodHold = false;
+function tracksForMood(mood) {
+  return TRACKS.map((t, i) => (t.mood === mood ? i : -1)).filter(i => i >= 0);
+}
+function detectChapterMood(ch) {
+  if (!ch) return null;
+  const text = String(ch.content || '').toLowerCase();
+  let action = 0;
+  let chill = 0;
+  MOOD_KEYS.action.forEach(k => { action += text.split(k).length - 1; });
+  MOOD_KEYS.chill.forEach(k => { chill += text.split(k).length - 1; });
+  if (action === chill) return null;
+  if (Math.abs(action - chill) < 2) return null;
+  return action > chill ? 'action' : 'chill';
+}
+function syncMoodUI() {
+  if (!el.btnMood) return;
+  const on = !!state.settings.moodAuto;
+  el.btnMood.classList.toggle('is-on', on);
+  el.btnMood.setAttribute('aria-pressed', on ? 'true' : 'false');
+  el.btnMood.title = on ? 'Đang bật: nhạc tự đổi theo cảnh' : 'Bật nhạc tự đổi theo cảnh';
+}
+function toggleMood() {
+  state.settings.moodAuto = !state.settings.moodAuto;
+  saveSettings();
+  syncMoodUI();
+  if (state.settings.moodAuto) {
+    moodHold = false;
+    applyMoodForChapter(currentChapter());
+    toast('🎭 Nhạc sẽ tự đổi theo không khí cảnh truyện.', 'ok');
+  } else {
+    toast('Đã tắt nhạc tự theo cảnh.');
+  }
+}
+function fadeAudioTo(target, ms, done) {
+  const finish = () => { if (done) done(); };
+  if (gainNode && actx) {
+    try {
+      const now = actx.currentTime;
+      const g = gainNode.gain;
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(g.value, now);
+      g.linearRampToValueAtTime(clamp(target, 0, 1), now + ms / 1000);
+      if (done) setTimeout(finish, ms + 60);
+      return;
+    } catch (e) {}
+  }
+  const start = Number(audio.volume) || 0;
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / Math.max(1, ms));
+    try { audio.volume = start + (target - start) * k; } catch (e) {}
+    if (k < 1) requestAnimationFrame(step);
+    else finish();
+  };
+  requestAnimationFrame(step);
+}
+function switchTrackSmooth(index) {
+  if (index === state.settings.track) return;
+  const playing = !audio.paused && !audio.ended;
+  if (!playing) {
+    loadTrack(index, false);
+    return;
+  }
+  fadeAudioTo(0, 320, () => {
+    loadTrack(index, true);
+    fadeAudioTo(state.settings.volume, 800);
+  });
+}
+function applyMoodForChapter(ch) {
+  if (!state.settings.moodAuto || !ch || moodHold) return;
+  const mood = detectChapterMood(ch);
+  if (!mood) return;
+  const current = TRACKS[state.settings.track];
+  if (current && current.mood === mood) return;
+  const list = tracksForMood(mood);
+  if (!list.length) return;
+  let pick = list[0];
+  if (pick === state.settings.track && list.length > 1) pick = list[1];
+  switchTrackSmooth(pick);
 }
 
 /* =========================================================
@@ -2626,6 +3088,7 @@ function syncPayload() {
     chapters: state.chapters,
     memory: state.memory,
     bible: state.settings.bible,
+    bookmark: currentBookmark(),
     reading: {
       fontSize: state.settings.fontSize,
       lineHeight: state.settings.lineHeight,
@@ -2719,12 +3182,19 @@ function applyCloudData(data, id, silent) {
   const chapters = sanitizeChapters(data.chapters);
   if (!chapters.length) throw new Error('Bản lưu không có chương hợp lệ.');
   const previousId = state.ui.currentId;
+  const bm = sanitizeBookmark(data.bookmark, chapters);
   const when = Number(data.updatedAt) || Date.now();
   state.chapters = chapters;
   state.memory = sanitizeMemory(data.memory);
   if (typeof data.bible === 'string' && data.bible.trim()) state.settings.bible = data.bible;
   applyReadingSettings(data.reading);
-  state.ui.currentId = chapters.some(c => c.id === previousId) ? previousId : chapters[chapters.length - 1].id;
+  if (bm) {
+    state.ui.currentId = bm.id;
+    state.ui.scrolls[bm.id] = bm.ratio;
+    state.ui.bookmarkAt = bm.at || Date.now();
+  } else {
+    state.ui.currentId = chapters.some(c => c.id === previousId) ? previousId : chapters[chapters.length - 1].id;
+  }
   rememberSync(id, when);
   saveChapters();
   saveMemory();
@@ -2735,6 +3205,7 @@ function applyCloudData(data, id, silent) {
   renderChapters();
   renderReader();
   renderStudio();
+  if (bm && bm.ratio > 0.02) showResumeChip(bm);
   if (!silent) toast('Đã tải bản lưu từ mây.', 'ok');
   return chapters.length;
 }
@@ -2821,13 +3292,18 @@ async function runAutoSync() {
     setSync('Tự động đồng bộ lỗi: ' + (err.message || 'lỗi mạng.'), 'err');
   } finally {
     syncBusy = false;
+    bookmarkArmed = true;
   }
 }
 function autoSyncOnOpen() {
   const id = savedSyncId();
-  if (id.length < 4) return;
+  if (id.length < 4) {
+    bookmarkArmed = true;
+    return;
+  }
   clearTimeout(autoSyncTimer);
   autoSyncTimer = setTimeout(runAutoSync, 900);
+  setTimeout(() => { bookmarkArmed = true; }, 9000);
 }
 function autoSyncCloud() {
   const id = savedSyncId();
@@ -3130,8 +3606,8 @@ function bindEvents() {
 
   /* player */
   el.btnPlay.addEventListener('click', togglePlay);
-  el.btnNextTrack.addEventListener('click', () => nextTrack(false));
-  el.btnPrevTrack.addEventListener('click', prevTrack);
+  el.btnNextTrack.addEventListener('click', () => { moodHold = true; nextTrack(false); });
+  el.btnPrevTrack.addEventListener('click', () => { moodHold = true; prevTrack(); });
   el.btnShuffle.addEventListener('click', toggleShuffle);
   el.btnShuffle2.addEventListener('click', toggleShuffle);
   el.btnRepeat.addEventListener('click', cycleRepeat);
@@ -3150,8 +3626,12 @@ function bindEvents() {
   el.trackList.addEventListener('click', e => {
     const btn = e.target.closest('[data-track]');
     if (!btn) return;
+    moodHold = true;
     loadTrack(Number(btn.dataset.track), true);
   });
+  el.btnMood.addEventListener('click', toggleMood);
+  el.resumeChip.addEventListener('click', resumeToBookmark);
+  el.btnScene.addEventListener('click', illustrateScene);
 
   /* modals close */
   document.addEventListener('click', e => {
@@ -3189,7 +3669,7 @@ function bindEvents() {
     }
   });
   window.addEventListener('orientationchange', () => setTimeout(setVH, 260));
-  window.addEventListener('beforeunload', () => { updateProgress(); saveUi(); });
+  window.addEventListener('beforeunload', () => { updateProgress(); saveUi(); pushBookmarkNow(); });
 }
 
 /* =========================================================
@@ -3210,11 +3690,12 @@ function init() {
   setVH();
   window.addEventListener('load', () => { setVH(); });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { updateProgress(); saveUi(); }
+    if (document.visibilityState === 'hidden') { updateProgress(); saveUi(); pushBookmarkNow(); }
     else autoSyncOnOpen();
   });
-  window.addEventListener('pagehide', () => { updateProgress(); saveUi(); });
+  window.addEventListener('pagehide', () => { updateProgress(); saveUi(); pushBookmarkNow(); });
   autoSyncOnOpen();
+  syncMoodUI();
 }
 function renderLibStatus() {
   const note = $('.rail__note');

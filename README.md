@@ -12,6 +12,40 @@
 - **Gemini AI co-writer**: dùng API key của bạn, viết tiếp 1.500–2.500 từ tiếng Việt, có Story Bible và trí nhớ cốt truyện.
 - **Bảng đạo diễn**: nhập chỉ đạo tình tiết, chọn gợi ý nhanh, viết tiếp chương mới hoặc viết lại chương hiện tại.
 - **Trí nhớ tự động**: sau mỗi chương mới, app lưu tóm tắt 4–5 dòng và đưa vào ngữ cảnh các chương sau.
+- **Đánh dấu tự động + thanh tiến độ**: dải vàng 2px ở mép trên, tự lưu chương và vị trí đọc lên máy lẫn Firebase, mở lại là đọc tiếp đúng chỗ.
+- **Minh họa cảnh AI**: một nút trong chương tạo tranh light novel điện ảnh từ chính nội dung cảnh, lưu ảnh vào chương để không mất khi tải lại.
+- **Nhạc tự đổi theo cảnh**: bật `🎭 Nhạc tự theo cảnh` để app chuyển giữa nhóm nhạc hành động và nhóm nhạc cảm xúc theo từ khóa chương.
+
+## Trải nghiệm đọc Light Novel
+
+### 1. Đánh dấu tự động và thanh tiến độ
+
+- Mép trên vùng đọc có **thanh tiến độ vàng 2px** chạy mượt 0→100% theo cuộn trang.
+- App tự lưu **chương đang đọc + tỉ lệ cuộn** vào `localStorage` và đẩy lên Firebase dưới khóa `bookmark: { id, ratio, at }`.
+- Khi mở lại trang hoặc chuyển PC ↔ iPhone, app tự mở đúng chương và cuộn mượt về vị trí đã lưu.
+- Nếu vị trí vừa được kéo từ đám mây, hiện nút nhỏ **📍 Tiếp tục đọc chỗ cũ · Chương N · P%** ở góc dưới trái để quay lại đúng chỗ.
+- Việc đẩy bookmark chỉ `PATCH` riêng khóa `bookmark`, **không** làm mới `updatedAt` nên không ghi đè bản truyện mới hơn ở thiết bị khác. Bookmark được gửi sau ~5 giây ngừng cuộn và khi rời trang.
+
+### 2. Minh họa cảnh AI
+
+- Nút **🎨 Minh họa cảnh này** nằm ngay dưới tiêu đề chương, phía trên dải `[CINEMA – …]`.
+- App đọc nội dung chương, nhận diện nhân vật (Bảo áo đen – đoản đao, Lê Hoàng ánh sáng vàng, Kaien bóng tối, Hạ Nhi, Linh, Đức), bối cảnh (đấu trường trên trời, pháo đài đen, rừng cổ, hồi tưởng…) và ghép prompt **Dark Fantasy Anime Light Novel**.
+- Ảnh lấy từ Pollinations keyless: `https://image.pollinations.ai/prompt/<prompt>?width=1024&height=576&nologo=true&seed=<random>`.
+- Ảnh sau khi tải được **kiểm tra và lưu thẳng vào chương dưới dạng JPEG data URL** (khoảng 40–150 KB mỗi tranh). Nhờ vậy tranh hiện tức thì, không gọi lại máy chủ mỗi lần mở, không bị thay bằng thẻ thông báo khi hết lượt, và đi theo bản đồng bộ sang iPhone.
+- Có nút **⬇️ Tải ảnh** (`three-gods-chuong-N-minh-hoa.jpg`) và **🔄 Vẽ lại**.
+- Pollinations miễn phí giới hạn **1 ảnh / 45 giây / IP**. Khi quá lượt, máy chủ trả `402`/`503` kèm `Retry-After`, hoặc trả về ảnh thẻ “Free limit reached” với HTTP 200 — app nhận diện cả hai (kiểm tra status + dò vùng nền sáng ở đáy ảnh) nên **không bao giờ lưu nhầm thẻ thông báo** và báo thời gian chờ thân thiện.
+- Tranh cũ vẫn được giữ nguyên nếu lần vẽ lại thất bại.
+
+### 3. Nhạc tự đổi theo cảnh
+
+- Nút **🎭 Nhạc tự theo cảnh** nằm ngay trên thanh phát nhạc. Mặc định tắt.
+- Hai nhóm nhạc:
+  - **Hành động / Sử thi**: `MONTAGEM CARBONICA (Slowed).mp3`, `MONTAGEM GLORIA.mp3`, `judas-phonk.mp3`.
+  - **Cảm xúc / Chill**: `tap-yeu-di.mp3`, `mashup-khong-dau-nua-roi.mp3`, `trang-non.mp3`, `thanh-do.mp3`, `lac-troi.mp3`.
+- Khi bật, app dò từ khóa chương: *giao chiến, đao kiếm, sát khí, ma lực…* → nhóm hành động; *hồi tưởng, im lặng, ký ức, lời hứa…* → nhóm cảm xúc.
+- Chuyển bài mượt bằng fade 320ms rồi fade vào 800ms; bài hết sẽ tự sang bài kế trong cùng nhóm.
+- Chọn bài thủ công (danh sách, bài kế/trước) luôn được ưu tiên và tạm khóa tự đổi cho tới khi chuyển chương.
+
 
 ## Cấu trúc
 
@@ -107,10 +141,11 @@ Có thể sửa toàn bộ trong **⚙️ Sửa Story Bible**. Nút **Khôi ph�
 
 ### Dữ liệu được đồng bộ
 
-- Toàn bộ tủ chương: tiêu đề, nội dung, thứ tự, chương hồi tưởng.
+- Toàn bộ tủ chương: tiêu đề, nội dung, thứ tự, chương hồi tưởng, ảnh minh họa (JPEG data URL).
 - Story Memory (tóm tắt cốt truyện).
 - Story Bible.
 - Cài đặt đọc: cỡ chữ, giãn dòng, font.
+- Bookmark đọc: `{ id, ratio, at }` — gửi riêng bằng `PATCH` nên không tranh chấp `updatedAt`.
 - Không gồm: Gemini API Key, âm lượng/nhạc và trạng thái UI cục bộ.
 
 ### Lưu ý bảo mật
@@ -123,12 +158,13 @@ Các khoá `localStorage`:
 
 | Khoá | Nội dung |
 | --- | --- |
-| `tgss2.settings.v1` | API key, cỡ chữ, font, nhạc, Mã ID đồng bộ, Story Bible |
-| `tgss2.chapters.v1` | Danh sách chương |
+| `tgss2.settings.v1` | API key, cỡ chữ, font, nhạc, Mã ID đồng bộ, Story Bible, `moodAuto` |
+| `tgss2.chapters.v1` | Danh sách chương, kèm ảnh minh họa (data URL) nếu có |
 | `tgss2.memory.v1` | Tóm tắt cốt truyện |
-| `tgss2.ui.v1` | Chương đang đọc, vị trí cuộn |
+| `tgss2.ui.v1` | Chương đang đọc, vị trí cuộn từng chương, thời điểm bookmark |
 
-- `localStorage` có giới hạn dung lượng (thường 5–10 MB mỗi origin). Với truyện dài, hãy xuất `.json` định kỳ.
+- Ảnh minh họa được lưu ngay trong chương nên làm tăng dung lượng `localStorage` và bản đồng bộ; mỗi tranh thường 40–150 KB (base64).
+- `localStorage` có giới hạn dung lượng (thường 5–10 MB mỗi origin). Với truyện dài hoặc nhiều tranh, hãy xuất `.json` định kỳ.
 - File `.json` chứa chương, trí nhớ, Story Bible và tuỳ chọn đọc; **không** chứa Gemini API key hay Mã ID đồng bộ.
 - **Cài đặt → Xoá dữ liệu** đưa tủ truyện về Chương 24 và xoá trí nhớ; không thể hoàn tác.
 
@@ -186,6 +222,10 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 | Mã ID không hợp lệ | Chỉ dùng chữ, số, `-`, `_`; tối thiểu 4 ký tự. |
 | Tải về làm mất bản đang có | Thao tác thay thế có xác nhận; xuất `.json` trước khi tải nếu cần giữ bản cũ. |
 | Mất dữ liệu sau khi xoá cache | Khôi phục từ Firebase hoặc file `.json` đã xuất. |
+| Minh họa báo “máy chủ ảnh đang bận” | Pollinations miễn phí giới hạn 1 ảnh/45 giây mỗi IP. Chờ đúng số giây trong thông báo rồi bấm **🔄 Vẽ lại**; tranh cũ vẫn được giữ. |
+| Minh họa mãi không ra tranh | Kiểm tra mạng; thử lại sau ít phút. Ảnh hợp lệ được lưu vào chương nên chỉ cần tạo một lần. |
+| Mở lại không đúng chỗ đang đọc | Cuộn ít nhất ~1 giây để app lưu vị trí, hoặc chạm nút **⬇️ Tải về máy** để lấy bookmark từ đám mây. |
+| Nhạc tự đổi nhưng mình vừa chọn bài khác | Bình thường: chọn tay sẽ tạm khóa tự đổi tới khi chuyển chương; tắt `🎭` nếu muốn tự chọn hoàn toàn. |
 
 ## Ghi chú kỹ thuật
 
@@ -196,6 +236,9 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 - Chiều cao app dùng biến `--vh` cập nhật theo kích thước viewport, tôn trọng `safe-area-inset`.
 - Chuyển động dùng `transform`/`opacity`; tôn trọng `prefers-reduced-motion`.
 - Không dùng `:has()`, `dvh` hay lookbehind regex để tương thích iOS 15.
+- Thanh tiến độ đọc chỉ đổi `transform: scaleX()`; bookmark và vị trí cuộn lưu cục bộ ngay, đẩy mây sau 5 giây ngừng cuộn — không chặn thao tác đọc.
+- Ảnh minh họa được xác thực bằng `fetch` (status, `Content-Type`, `Retry-After`) và phép dò vùng nền sáng ở đáy để loại thẻ thông báo của Pollinations trước khi lưu thành JPEG data URL.
+- Nhạc tự đổi chỉ đổi `audio.src` qua hai lần fade ngắn; không tạo thêm phần tử audio, không làm giật giao diện.
 
 ## Giấy phép
 
