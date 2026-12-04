@@ -194,7 +194,7 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 - Một file HTML/CSS/JS thuần, không dependency runtime.
 - Âm thanh đi qua Web Audio `GainNode` sau thao tác đầu tiên để âm lượng hoạt động trên Safari; có fallback `audio.volume`.
 - Ô nhập trên mobile dùng `font-size: 16px` để tránh Safari tự zoom.
-- Chiều cao app dùng biến `--vh` cập nhật theo `visualViewport`, tôn trọng `safe-area-inset`.
+- Chiều cao app dùng biến `--vh` cập nhật theo kích thước viewport, tôn trọng `safe-area-inset`.
 - Chuyển động dùng `transform`/`opacity`; tôn trọng `prefers-reduced-motion`.
 - Không dùng `:has()`, `dvh` hay lookbehind regex để tương thích iOS 15.
 
