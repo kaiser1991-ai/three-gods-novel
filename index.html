@@ -1168,7 +1168,9 @@ const LS = {
 const DEFAULT_SYNC_ID = 'Baodang1706';
 const RTDB_BASE = 'https://spy-sync-default-rtdb.asia-southeast1.firebasedatabase.app';
 const RTDB_ROOT = 'three-gods-novel';
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-3-flash-preview'];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview'];
+const RETRY_DELAY_MS = 1200;
+const MAX_OVERLOAD_RETRIES = 2;
 const TRACKS = [
   { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed' },
   { file: './file_mp3/MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk' },
@@ -2075,6 +2077,27 @@ function humanApiError(status, message) {
   return message || ('Gemini trả về lỗi ' + status + '.');
 }
 
+function isOverloadError(status, message) {
+  const m = String(message || '').toLowerCase();
+  return status === 503 || status === 429
+    || /\b(503|429)\b/.test(m)
+    || m.includes('high demand') || m.includes('overloaded')
+    || m.includes('over capacity') || m.includes('unavailable');
+}
+function waitRetry(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const abortErr = () => { const e = new Error('Đã huỷ.'); e.name = 'AbortError'; return e; };
+    if (signal && signal.aborted) { reject(abortErr()); return; }
+    let timer = 0;
+    const onAbort = () => { clearTimeout(timer); reject(abortErr()); };
+    timer = setTimeout(() => {
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
 async function callGemini(prompt, options) {
   const opts = options || {};
   const key = getApiKey();
@@ -2085,104 +2108,125 @@ async function callGemini(prompt, options) {
   }
   const maxOutputTokens = opts.maxOutputTokens || 4096;
   const temperature = typeof opts.temperature === 'number' ? opts.temperature : 0.92;
+  const externalSignal = opts.signal;
+  const notify = text => { if (opts.onStatus) opts.onStatus(text); };
   let lastErr = null;
+  let overloaded = false;
 
   for (let mi = 0; mi < models.length; mi++) {
     const model = models[mi];
-    const externalSignal = opts.signal;
-    if (externalSignal && externalSignal.aborted) {
-      const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
-    }
-    if (opts.onAttempt) opts.onAttempt(model, mi);
-
-    const ctrl = new AbortController();
-    let timedOut = false;
-    const onExternalAbort = () => ctrl.abort();
-    if (externalSignal) externalSignal.addEventListener('abort', onExternalAbort, { once: true });
-    const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, 150000);
-
-    try {
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-        encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
-      const body = {
-        systemInstruction: { parts: [{ text: state.settings.bible }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature,
-          topP: 0.95,
-          maxOutputTokens
-        },
-        safetySettings: [
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
-        ]
-      };
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: ctrl.signal
-      });
-
+    for (let attempt = 0; attempt <= MAX_OVERLOAD_RETRIES; attempt++) {
       if (externalSignal && externalSignal.aborted) {
         const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
       }
+      if (opts.onAttempt) opts.onAttempt(model, mi, attempt);
 
-      if (!res.ok) {
-        let raw = '';
-        try { raw = await res.text(); } catch (e) {}
-        let msg = '';
-        try { const j = JSON.parse(raw); msg = (j.error && j.error.message) || ''; } catch (e) {}
-        const info = humanApiError(res.status, msg);
-        if (res.status === 400 && /model|not found|unsupported|does not exist|not supported/i.test(msg)) {
+      const ctrl = new AbortController();
+      let timedOut = false;
+      const onExternalAbort = () => ctrl.abort();
+      if (externalSignal) externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+      const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, 150000);
+
+      try {
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+          encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+        const body = {
+          systemInstruction: { parts: [{ text: state.settings.bible }] },
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature,
+            topP: 0.95,
+            maxOutputTokens
+          },
+          safetySettings: [
+            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
+          ]
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: ctrl.signal
+        });
+
+        if (externalSignal && externalSignal.aborted) {
+          const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
+        }
+
+        if (!res.ok) {
+          let raw = '';
+          try { raw = await res.text(); } catch (e) {}
+          let msg = '';
+          try { const j = JSON.parse(raw); msg = (j.error && j.error.message) || ''; } catch (e) {}
+          const info = humanApiError(res.status, msg);
+
+          if (isOverloadError(res.status, msg)) {
+            overloaded = true;
+            lastErr = new Error(info);
+            if (attempt < MAX_OVERLOAD_RETRIES) {
+              notify('⏳ Máy chủ quá tải · thử lại ' + model + ' (' + (attempt + 2) + '/' + (MAX_OVERLOAD_RETRIES + 1) + ')');
+              await waitRetry(RETRY_DELAY_MS, externalSignal);
+              continue;
+            }
+            if (mi < models.length - 1) notify('⏳ Đang chuyển máy chủ dự phòng...');
+            break;
+          }
+          if (res.status === 400 && /model|not found|unsupported|does not exist|not supported/i.test(msg)) {
+            lastErr = new Error(info);
+            break;
+          }
+          if (res.status === 400 || res.status === 401 || res.status === 403) {
+            throw new FatalApiError(info);
+          }
           lastErr = new Error(info);
-          continue;
+          break;
         }
-        if (res.status === 400 || res.status === 401 || res.status === 403) {
-          throw new FatalApiError(info);
-        }
-        lastErr = new Error(info);
-        continue;
-      }
 
-      let data;
-      try { data = await res.json(); }
-      catch (e) { lastErr = new Error('Gemini trả về dữ liệu không đọc được.'); continue; }
+        let data;
+        try { data = await res.json(); }
+        catch (e) { lastErr = new Error('Gemini trả về dữ liệu không đọc được.'); break; }
 
-      const feedback = data.promptFeedback || {};
-      if (feedback.blockReason) {
-        throw new FatalApiError('Nội dung bị bộ lọc an toàn chặn (' + feedback.blockReason + '). Hãy thử viết lại chỉ đạo nhẹ hơn.');
-      }
-      const cand = data.candidates && data.candidates[0];
-      if (!cand) {
-        lastErr = new Error('Gemini không trả về kết quả. Thử lại giúp mình nhé.');
-        continue;
-      }
-      const text = (cand.content && cand.content.parts ? cand.content.parts : [])
-        .map(p => p.text || '').join('').trim();
-      if (!text) {
-        const fr = cand.finishReason || '';
-        if (fr === 'SAFETY' || fr === 'PROHIBITED_CONTENT') {
-          throw new FatalApiError('Model chặn nội dung chương này (' + fr + '). Hãy chỉnh chỉ đạo rồi thử lại.');
+        const feedback = data.promptFeedback || {};
+        if (feedback.blockReason) {
+          throw new FatalApiError('Nội dung bị bộ lọc an toàn chặn (' + feedback.blockReason + '). Hãy thử viết lại chỉ đạo nhẹ hơn.');
         }
-        lastErr = new Error(fr === 'MAX_TOKENS' ? 'Model hết token trước khi viết nội dung. Thử lại.' : 'Model trả về nội dung rỗng.');
-        continue;
+        const cand = data.candidates && data.candidates[0];
+        if (!cand) {
+          lastErr = new Error('Gemini không trả về kết quả. Thử lại giúp mình nhé.');
+          break;
+        }
+        const text = (cand.content && cand.content.parts ? cand.content.parts : [])
+          .map(p => p.text || '').join('').trim();
+        if (!text) {
+          const fr = cand.finishReason || '';
+          if (fr === 'SAFETY' || fr === 'PROHIBITED_CONTENT') {
+            throw new FatalApiError('Model chặn nội dung chương này (' + fr + '). Hãy chỉnh chỉ đạo rồi thử lại.');
+          }
+          lastErr = new Error(fr === 'MAX_TOKENS' ? 'Model hết token trước khi viết nội dung. Thử lại.' : 'Model trả về nội dung rỗng.');
+          break;
+        }
+        return { text: text, model: model, finishReason: cand.finishReason || '' };
+      } catch (err) {
+        if (externalSignal && externalSignal.aborted) {
+          const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
+        }
+        if (err instanceof FatalApiError) throw err;
+        if (timedOut) { lastErr = new Error('Gemini phản hồi quá lâu (150 giây). Thử lại hoặc đổi mạng.'); break; }
+        if (err && err.name === 'AbortError') { lastErr = new Error('Kết nối Gemini bị ngắt.'); break; }
+        lastErr = new Error('Không kết nối được Gemini. Kiểm tra mạng và thử lại.');
+        break;
+      } finally {
+        clearTimeout(timer);
+        if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
       }
-      return { text: text, model: model, finishReason: cand.finishReason || '' };
-    } catch (err) {
-      if (externalSignal && externalSignal.aborted) {
-        const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
-      }
-      if (err instanceof FatalApiError) throw err;
-      if (timedOut) { lastErr = new Error('Gemini phản hồi quá lâu (150 giây). Thử lại hoặc đổi mạng.'); continue; }
-      if (err && err.name === 'AbortError') { lastErr = new Error('Kết nối Gemini bị ngắt.'); continue; }
-      lastErr = new Error('Không kết nối được Gemini. Kiểm tra mạng và thử lại.');
-    } finally {
-      clearTimeout(timer);
-      if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
     }
+  }
+  if (overloaded) {
+    throw new Error('Cả ' + models.length + ' máy chủ Gemini đều quá tải lúc này (503/429) dù đã tự thử ' +
+      (models.length * (MAX_OVERLOAD_RETRIES + 1)) + ' lần. Chờ 30–60 giây rồi bấm lại nhé — bản thảo hiện tại vẫn an toàn.');
   }
   if (lastErr) throw lastErr;
   throw new Error('Không thể gọi Gemini. Hãy thử lại.');
@@ -2433,6 +2477,8 @@ async function startGeneration(mode) {
 
   const targetNumber = mode === 'rewrite' ? chapter.number : maxChapterNumber() + 1;
   const note = el.directorNote.value.trim();
+  const busyBtn = mode === 'rewrite' ? el.btnRewrite : el.btnGenerate;
+  const busyBtnLabel = busyBtn.innerHTML;
 
   genBusy = true;
   genCancelled = false;
@@ -2449,11 +2495,18 @@ async function startGeneration(mode) {
   try {
     const prompt = mode === 'rewrite' ? buildRewritePrompt(chapter, note) : buildNextPrompt(targetNumber, note);
     let result = await callGemini(prompt, {
-      maxOutputTokens: 4096,
+      maxOutputTokens: 8192,
       temperature: mode === 'rewrite' ? 0.86 : 0.94,
       signal: signal,
-      onAttempt: (model, i) => {
-        el.genModel.textContent = 'Model ' + (i + 1) + '/' + MODELS.length + ' · ' + model;
+      onAttempt: (model, i, attempt) => {
+        let label = 'Model ' + (i + 1) + '/' + MODELS.length + ' · ' + model;
+        if (attempt) label += ' · thử lại ' + (attempt + 1) + '/' + (MAX_OVERLOAD_RETRIES + 1);
+        el.genModel.textContent = label;
+      },
+      onStatus: text => {
+        busyBtn.textContent = text;
+        stopStageCycle();
+        el.genStage.textContent = text;
       }
     });
 
@@ -2537,6 +2590,7 @@ async function startGeneration(mode) {
     genController = null;
     stopStageCycle();
     closeGenOverlay();
+    if (busyBtn) busyBtn.innerHTML = busyBtnLabel;
     el.btnGenerate.disabled = false;
     const ch = currentChapter();
     el.btnRewrite.disabled = !ch || !!ch.recap;

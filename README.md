@@ -61,10 +61,11 @@ Khi deploy lên Vercel, chỉ cần mở URL HTTPS trên iPhone. Có thể **Add
 Chuỗi model dự phòng:
 
 ```text
-gemini-3.5-flash-lite → gemini-2.5-flash → gemini-3-flash-preview
+gemini-3.5-flash-lite → gemini-3.6-flash → gemini-2.5-flash → gemini-2.5-flash-lite → gemini-3-flash-preview
 ```
 
-- `maxOutputTokens: 4096`; nếu model dừng vì hết token hoặc câu bị cắt, app tự gọi phần tiếp nối và ghép lại.
+- **Tự chuyển làn khi quá tải**: gặp `503`, `429` hoặc thông báo `high demand` / `overloaded`, app thử lại đúng model đó thêm tối đa 2 lần (nghỉ 1,2 giây), rồi tự nhảy sang model kế tiếp trong chuỗi — tổng tối đa 15 lượt gọi trước khi báo máy chủ quá tải. Trong lúc chuyển làn, nút viết chương và overlay hiển thị `⏳ Đang chuyển máy chủ dự phòng...` / `⏳ Máy chủ quá tải · thử lại ...`.
+- `maxOutputTokens: 8192` cho chương mới; nếu model dừng vì hết token hoặc câu bị cắt, app tự gọi phần tiếp nối và ghép lại.
 - Mỗi chương yêu cầu 1.500–2.500 từ, viết liền mạch sau Chương 24.
 - Story Bible SS2 được gửi làm `systemInstruction`: 4 thế lực hậu chiến, 3 vị Thần, quy tắc xưng hô, bí mật chưa được lộ.
 - Khi generate, nội dung chương và Story Bible được gửi tới Google Gemini. Không đưa thông tin nhạy cảm vào truyện nếu bạn không muốn.
@@ -177,7 +178,8 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 | Bấm phát nhưng không có tiếng | Chạm trực tiếp nút ▶ một lần (Safari chặn autoplay); kiểm tra file trong `file_mp3/` đúng tên. |
 | Âm lượng không đổi trên iPhone | Dùng nút âm lượng của iPhone; Safari không cho chỉnh âm lượng phần tử audio bằng JS. |
 | Gemini báo 400/403 | Key sai, bị hạn chế hoặc chưa bật Gemini API cho project. Tạo key mới tại AI Studio. |
-| Gemini báo 429 | Hết quota/rate limit; đợi hoặc dùng key/project khác. |
+| Gemini báo 429 | Hết quota/rate limit; app đã tự thử lại 2 lần mỗi model rồi chuyển model khác. Nếu vẫn lỗi, đợi vài phút hoặc dùng key/project khác. |
+| Gemini báo 503 / high demand | Máy chủ Google quá tải giờ cao điểm; app tự thử lại và chuyển qua cả 5 model dự phòng (tối đa 15 lượt). Chờ 30–60 giây rồi bấm viết lại — bản thảo hiện tại không bị mất. |
 | Đồng bộ báo 401/403 | Rules Realtime Database đang chặn nhánh `three-gods-novel`; kiểm tra quyền đọc/ghi. |
 | Đồng bộ báo 404 | Sai URL database hoặc database đã bị xoá; kiểm tra `RTDB_BASE` trong `index.html`. |
 | “Chưa có dữ liệu cho ID này” | ID chưa từng được lưu; nhấn **⬆️ Lưu lên đám mây** trên thiết bị có dữ liệu trước. |
