@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Gods &amp; The God's Heart — SS2 Reader &amp; AI Co-Writer</title>
+<meta name="description" content="Trình đọc web novel điện ảnh và hệ thống AI đồng sáng tác Three Gods & The God's Heart — SS2.">
+<meta name="theme-color" content="#090D16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Cpath d='M20 18h24v8H32v6h9v8h-9v6h12v8H20V18z' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090D16;
+  --bg-soft:#0B111C;
+  --panel:#0C1220;
+  --panel-2:#101828;
+  --ink:#E7E1D4;
+  --ink-dim:#B9B4A8;
+  --muted:#7E8697;
+  --gold:#C9A45C;
+  --gold-2:#E8CE93;
+  --gold-dim:rgba(201,164,92,.34);
+  --line:rgba(255,255,255,.07);
+  --line-gold:rgba(201,164,92,.22);
+  --danger:#E2796B;
+  --ok:#7CC6A4;
+  --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fs:19px;
+  --lh:1.85;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --radius:16px;
+  --vh:100vh;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(1200px 780px at 12% -12%,rgba(201,164,92,.075),transparent 62%),
+    radial-gradient(1000px 700px at 102% -6%,rgba(58,84,152,.12),transparent 60%),
+    radial-gradient(900px 620px at 50% 118%,rgba(201,164,92,.055),transparent 62%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+::selection{background:rgba(201,164,92,.32);color:#FFF9EC}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.i--sm{width:15px;height:15px}
+.i--lg{width:21px;height:21px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+*{scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.24) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(201,164,92,.22);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,164,92,.36)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== APP SHELL ===== */
+.app{
+  height:var(--vh,100vh);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding-top:var(--safe-t);
+}
+.topbar{
+  flex:none;
+  position:relative;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  height:64px;
+  padding:0 20px;
+  border-bottom:1px solid var(--line);
+  background:rgba(9,13,22,.82);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand__sigil{
+  width:38px;height:38px;flex:none;border-radius:10px;
+  border:1px solid var(--line-gold);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.02em;
+  color:var(--gold-2);
+  background:linear-gradient(145deg,rgba(201,164,92,.2),rgba(201,164,92,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 24px -12px rgba(201,164,92,.5);
+}
+.brand__text{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand__text strong{font-size:12.5px;font-weight:700;letter-spacing:.24em;color:#F2EDE1;white-space:nowrap}
+.brand__text span{font-size:9.5px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-top:4px;white-space:nowrap}
+.topbar__actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.iconbtn{
+  height:38px;min-width:38px;padding:0 10px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  transition:color .16s,background .16s,border-color .16s;
+}
+.iconbtn:hover{color:var(--gold-2);background:rgba(201,164,92,.08);border-color:rgba(201,164,92,.16)}
+.iconbtn .aa{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:0;color:inherit}
+#btnLibrary,#btnStudio{display:none}
+.reading-progress{position:absolute;left:0;right:0;bottom:-1px;height:1.5px;overflow:hidden;pointer-events:none}
+.reading-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(201,164,92,.1),var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left center;opacity:.85}
+
+.workspace{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:282px minmax(0,1fr);
+  overflow:hidden;
+}
+
+/* ===== LEFT RAIL ===== */
+.rail{
+  min-height:0;overflow-y:auto;
+  display:flex;flex-direction:column;
+  padding:22px 16px 18px;
+  background:linear-gradient(180deg,rgba(11,17,28,.96),rgba(9,13,22,.98));
+  border-right:1px solid var(--line);
+}
+.panel__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 4px}
+.eyebrow{
+  margin:0;font:700 9px var(--sans);letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(201,164,92,.72);
+}
+.panel__head h2{margin:7px 0 0;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05;color:#F1ECDF}
+.panel__tools{display:flex;align-items:center;gap:6px}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:22px;padding:0 8px;border-radius:999px;
+  border:1px solid var(--line-gold);background:rgba(201,164,92,.07);
+  font:700 10px var(--sans);letter-spacing:.06em;color:var(--gold-2);
+}
+.drawer-close{display:none}
+.btn{
+  height:42px;padding:0 16px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel-2);
+  color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:600 11.5px var(--sans);letter-spacing:.05em;
+  transition:transform .16s,border-color .16s,background .16s,color .16s,box-shadow .16s;
+}
+.btn:hover{border-color:rgba(255,255,255,.16);background:#131C2E}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn--block{width:100%}
+.btn--gold{
+  background:linear-gradient(135deg,#DFBE7D,#BB9149);
+  border-color:rgba(232,206,147,.6);color:#161106;
+  box-shadow:0 10px 30px -16px rgba(201,164,92,.9),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn--gold:hover{background:linear-gradient(135deg,#EACB8B,#C79C52);border-color:rgba(232,206,147,.85)}
+.btn--ghost{background:rgba(255,255,255,.02);border-color:var(--line-gold);color:var(--gold-2)}
+.btn--ghost:hover{background:rgba(201,164,92,.08);border-color:rgba(201,164,92,.38)}
+.btn--danger{background:rgba(226,121,107,.08);border-color:rgba(226,121,107,.32);color:#F0B4A9}
+.btn--danger:hover{background:rgba(226,121,107,.14)}
+.btn--sm{height:34px;padding:0 11px;border-radius:9px;font-size:10.5px}
+#btnNewChapter{margin-top:16px;height:46px;letter-spacing:.06em}
+.rail__hint{font:500 10px/1.55 var(--sans);color:var(--muted);padding:0 5px;margin:9px 0 6px}
+.chapter-list{display:flex;flex-direction:column;gap:5px;margin-top:6px;padding-bottom:6px}
+.chapter{
+  position:relative;width:100%;text-align:left;color:inherit;
+  padding:11px 12px 11px 16px;border-radius:12px;
+  border:1px solid transparent;background:transparent;
+  transition:background .16s,border-color .16s;
+}
+.chapter:hover{background:rgba(255,255,255,.035)}
+.chapter.is-active{
+  background:linear-gradient(90deg,rgba(201,164,92,.13),rgba(201,164,92,.018));
+  border-color:rgba(201,164,92,.22);
+}
+.chapter.is-active::before{
+  content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;
+  background:var(--gold);box-shadow:0 0 10px rgba(201,164,92,.55);
+}
+.chapter__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chapter__num{font:700 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(201,164,92,.9)}
+.chapter__badge{font:700 7.5px var(--sans);letter-spacing:.13em;color:var(--gold-2);border:1px solid rgba(201,164,92,.3);padding:2px 5px;border-radius:4px;background:rgba(201,164,92,.08)}
+.chapter__title{font-family:var(--serif);font-size:17px;line-height:1.24;margin-top:3px;color:#E6E0D3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chapter.is-active .chapter__title{color:#F7F1E4}
+.chapter__meta{font:500 9.5px var(--sans);letter-spacing:.04em;color:var(--muted);margin-top:4px}
+.rail__spacer{flex:1;min-height:14px}
+.rail__foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:12px;border-top:1px solid var(--line)}
+.rail__foot .btn{height:36px;font-size:10px;padding:0 8px}
+.rail__note{font:500 9px/1.5 var(--sans);color:#596174;padding:10px 4px 0;letter-spacing:.03em}
+
+/* ===== READER ===== */
+.reader{
+  min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  position:relative;scroll-behavior:smooth;
+  background:linear-gradient(180deg,rgba(255,255,255,.012),transparent 220px);
+}
+.reader__inner{max-width:774px;margin:0 auto;padding:46px 48px 76px}
+.chapter-head{position:relative}
+.chapter-kicker{
+  display:flex;align-items:center;gap:11px;margin:0;
+  font:700 9.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);
+}
+.chapter-kicker::before{content:"";width:28px;height:1px;background:var(--gold-dim)}
+.chapter-title{
+  margin:13px 0 13px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(32px,4.3vw,48px);line-height:1.04;letter-spacing:.005em;
+  color:#F3EEE2;text-wrap:balance;
+}
+.chapter-meta{display:flex;flex-wrap:wrap;gap:5px 13px;font:500 10.5px var(--sans);letter-spacing:.045em;color:var(--muted)}
+.chapter-meta span{display:inline-flex;align-items:center;gap:6px}
+.chapter-meta span+span::before{content:"·";color:#3F4758;margin-right:1px}
+.head-rule{height:1px;margin:29px 0 31px;background:linear-gradient(90deg,var(--gold-dim),rgba(201,164,92,.08) 38%,transparent 78%);position:relative}
+.head-rule::after{content:"";position:absolute;left:0;top:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(201,164,92,.7)}
+.article{
+  font-family:var(--serif);
+  font-size:var(--fs);line-height:var(--lh);
+  color:#DCD5C6;letter-spacing:.004em;
+  transition:font-size .16s,line-height .16s;
+  overflow-wrap:break-word;
+}
+.article.font-sans{
+  font-family:var(--sans);
+  font-size:calc(var(--fs) - 1px);
+  line-height:calc(var(--lh) - .08);
+  letter-spacing:.002em;color:#D4D7E0;
+  font-weight:400;
+}
+.article p{margin:0 0 .98em}
+.article p.dialogue{color:#EDE6D6;margin-bottom:.62em}
+.article.font-sans p.dialogue{color:#E4E7EE}
+.article p.lead::first-letter{
+  float:left;font-family:var(--serif);font-weight:600;
+  font-size:3.35em;line-height:.78;padding:7px 10px 0 0;
+  color:var(--gold-2);
+}
+.article.font-sans p.lead::first-letter{font-family:var(--sans);font-weight:600;font-size:2.9em;padding-top:5px}
+.article strong{color:#F6F0E2;font-weight:600}
+.article.font-sans strong{color:#F2F4F8}
+
+/* cinema scene tags */
+.cine{
+  position:relative;margin:37px 0 31px;padding:13px 16px;
+  display:flex;align-items:center;gap:14px;
+  border-top:1px solid rgba(201,164,92,.32);
+  border-bottom:1px solid rgba(201,164,92,.32);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 9px,rgba(201,164,92,.16) 9px 10px) top left/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,transparent 0 9px,rgba(201,164,92,.16) 9px 10px) bottom left/100% 2px no-repeat,
+    linear-gradient(90deg,rgba(201,164,92,.1),rgba(201,164,92,.025) 62%,rgba(201,164,92,0));
+  font-family:var(--sans);
+  font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold-2);text-align:center;
+}
+.cine__line{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(201,164,92,.5))}
+.cine__line:last-child{background:linear-gradient(270deg,transparent,rgba(201,164,92,.5))}
+.cine__label{white-space:nowrap;text-shadow:0 0 18px rgba(201,164,92,.28)}
+.cine--open{color:#F3DCA6;border-color:rgba(232,206,147,.45)}
+.cine--close{opacity:.9}
+.scene-break{display:flex;align-items:center;justify-content:center;gap:11px;margin:34px 0;color:rgba(201,164,92,.6);font-size:9px;letter-spacing:.5em}
+.scene-break::before,.scene-break::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.3))}
+.scene-break::after{background:linear-gradient(270deg,transparent,rgba(201,164,92,.3))}
+
+/* chapter nav */
+.chapter-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+.navbtn{
+  height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.02);color:var(--ink-dim);
+  display:inline-flex;align-items:center;gap:7px;font:600 10.5px var(--sans);letter-spacing:.05em;
+  transition:border-color .16s,color .16s,background .16s;
+}
+.navbtn:hover:not(:disabled){border-color:var(--line-gold);color:var(--gold-2);background:rgba(201,164,92,.06)}
+.navbtn:disabled{opacity:.28;cursor:default}
+.nav-index{font:600 9.5px var(--sans);letter-spacing:.2em;color:#5D6577;text-transform:uppercase}
+
+/* director deck */
+.director{
+  position:relative;margin-top:52px;padding:23px;
+  border:1px solid var(--line-gold);border-radius:18px;
+  background:linear-gradient(158deg,rgba(201,164,92,.085),rgba(12,18,32,.72) 42%,rgba(10,15,25,.94));
+  overflow:hidden;isolation:isolate;
+}
+.director::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 220px at 104% -4%,rgba(201,164,92,.14),transparent 68%);pointer-events:none}
+.director__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.director__head h3{margin:6px 0 0;font-family:var(--serif);font-size:23px;font-weight:600;color:#F2EDE0;line-height:1.1}
+.director__label{display:block;font:600 10.5px var(--sans);letter-spacing:.06em;color:var(--ink-dim);margin-bottom:8px}
+.director textarea{
+  width:100%;min-height:86px;resize:vertical;
+  background:rgba(7,11,19,.72);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;color:var(--ink);
+  font:500 12.5px/1.62 var(--sans);
+  transition:border-color .16s,box-shadow .16s;
+}
+.director textarea::placeholder{color:#5B6273}
+.director textarea:focus{outline:none;border-color:rgba(201,164,92,.45);box-shadow:0 0 0 3px rgba(201,164,92,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 16px}
+.chip{
+  height:27px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.025);
+  color:#9BA2B1;font:600 9.5px var(--sans);letter-spacing:.03em;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.chip:hover{border-color:rgba(201,164,92,.35);color:var(--gold-2);background:rgba(201,164,92,.07)}
+.director__actions{display:flex;flex-wrap:wrap;gap:9px}
+.director__actions .btn{flex:1;min-width:168px}
+.hint{margin:10px 0 0;font:500 9.5px/1.55 var(--sans);color:#6F7788;letter-spacing:.02em}
+
+/* ===== STUDIO ===== */
+.studio{
+  min-height:0;overflow-y:auto;
+  padding:22px 18px 24px;
+  background:linear-gradient(180deg,rgba(11,17,28,.96),rgba(8,12,20,.99));
+  border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:12px;
+}
+.studio__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 3px 2px}
+.studio__head h2{margin:6px 0 0;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05;color:#F1ECDF}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.018)}
+.card h3{margin:0 0 9px;font:700 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#969DAC}
+.card__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card__head h3{margin-bottom:9px}
+.card p.hint{margin:8px 0 0}
+.dot{width:7px;height:7px;border-radius:50%;background:#4B5263;box-shadow:0 0 0 3px rgba(255,255,255,.03);flex:none}
+.dot.is-on{background:var(--ok);box-shadow:0 0 10px rgba(124,198,164,.6)}
+.field{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(7,11,19,.72);border:1px solid var(--line);border-radius:10px;
+  padding:3px 3px 3px 11px;transition:border-color .16s;
+}
+.field:focus-within{border-color:rgba(201,164,92,.42)}
+.field input{flex:1;min-width:0;height:31px;background:none;border:0;outline:none;font:500 11.5px var(--sans);color:var(--ink);letter-spacing:.02em}
+.field input::placeholder{color:#555D6F}
+.field__btn{
+  height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--muted);font:600 9px var(--sans);letter-spacing:.06em;
+}
+.field__btn:hover{color:var(--gold-2);border-color:var(--line-gold)}
+.model-chain{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.model-chain span{font:600 7.8px var(--sans);letter-spacing:.03em;color:#7E8697;border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:rgba(255,255,255,.02)}
+.model-chain b{color:var(--gold);font-weight:700;margin:0 2px}
+.studio .btn{height:38px;font-size:10.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.memory{display:flex;flex-direction:column;gap:7px;max-height:238px;overflow-y:auto;padding:1px 3px 2px 0;margin-top:2px}
+.mem{border-left:2px solid rgba(201,164,92,.28);padding:1px 0 1px 10px;cursor:pointer}
+.mem:hover{border-left-color:var(--gold)}
+.mem__label{font:700 8.5px var(--sans);letter-spacing:.13em;color:rgba(201,164,92,.9);text-transform:uppercase}
+.mem__text{margin-top:3px;font:500 10.5px/1.55 var(--sans);color:#A6ACBA;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mem.is-open .mem__text{-webkit-line-clamp:unset;display:block}
+.mem__empty{font:500 10.5px/1.55 var(--sans);color:#666E80;padding:3px 0}
+.linkbtn{align-self:flex-start;margin-top:8px;padding:0;border:0;background:none;color:#687083;font:600 9px var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--gold-2)}
+.studio__foot{margin:2px 0 0;padding:0 4px;font:500 8.5px/1.5 var(--sans);letter-spacing:.04em;color:#4F5768}
+
+/* ===== PLAYER ===== */
+.player{
+  flex:none;z-index:45;
+  height:calc(76px + var(--safe-b));
+  padding:0 18px var(--safe-b);
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;
+  border-top:1px solid var(--line);
+  background:rgba(10,15,25,.94);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+.player__now{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
+.cover{
+  position:relative;width:42px;height:42px;flex:none;border-radius:10px;
+  border:1px solid rgba(201,164,92,.3);
+  background:linear-gradient(145deg,#1B2539,#0B101B);
+  display:grid;place-items:center;color:var(--gold-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cover .i{width:17px;height:17px}
+.cover .eq{display:none;align-items:flex-end;gap:2px;height:15px}
+.cover .eq i{width:2.5px;height:40%;border-radius:2px;background:var(--gold);animation:eq .9s ease-in-out infinite}
+.cover .eq i:nth-child(2){animation-delay:.16s}
+.cover .eq i:nth-child(3){animation-delay:.32s}
+.player.is-playing .cover .eq{display:inline-flex}
+.player.is-playing .cover > .i{display:none}
+@keyframes eq{0%,100%{height:24%}50%{height:100%}}
+.now{min-width:0;display:flex;flex-direction:column;gap:3px}
+.now strong{font:600 11.5px var(--sans);color:#E3DED1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.now span{font:500 9px var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}
+.player__controls{display:flex;align-items:center;justify-content:center;gap:5px}
+.pbtn{
+  position:relative;width:34px;height:34px;border-radius:50%;border:0;background:transparent;
+  color:#8E95A4;display:inline-flex;align-items:center;justify-content:center;
+  transition:color .15s,background .15s,transform .15s;
+}
+.pbtn:hover{color:var(--gold-2);background:rgba(201,164,92,.08)}
+.pbtn:active{transform:scale(.94)}
+.pbtn.is-on{color:var(--gold)}
+.pbtn--play{
+  width:44px;height:44px;margin:0 4px;border:1px solid rgba(232,206,147,.55);
+  background:linear-gradient(135deg,#DFBE7D,#BB9149);color:#151006;
+  box-shadow:0 8px 24px -10px rgba(201,164,92,.85),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pbtn--play:hover{background:linear-gradient(135deg,#EACB8B,#C79C52);color:#151006}
+.repeat-badge{
+  position:absolute;top:3px;right:2px;min-width:11px;height:11px;padding:0 2px;border-radius:6px;
+  background:var(--gold);color:#151006;font:700 7px/11px var(--sans);text-align:center;display:none;
+}
+#btnRepeat.mode-one .repeat-badge{display:block}
+.player__meta{display:flex;align-items:center;justify-content:flex-end;gap:13px;min-width:0}
+.time{font:600 9.5px var(--sans);letter-spacing:.06em;color:#757D8E;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vol{display:flex;align-items:center;gap:7px;min-width:0}
+.vol .pbtn{width:28px;height:28px}
+.vol .pbtn .i{width:15px;height:15px}
+.vol input[type=range]{width:86px}
+.vol span{font:600 9px var(--sans);color:#6E7687;width:29px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:20px;background:transparent;margin:0;padding:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold) 0 var(--fill,70%),rgba(255,255,255,.15) var(--fill,70%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:50%;background:var(--gold-2);margin-top:-4px;border:0;box-shadow:0 0 0 3px rgba(201,164,92,.13)}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.15)}
+input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--gold-2)}
+
+/* ===== SCRIM / DRAWERS ===== */
+.scrim{
+  position:fixed;inset:0;z-index:55;background:rgba(2,4,8,.62);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .26s;
+}
+.scrim.is-on{opacity:1;pointer-events:auto}
+
+/* ===== MODALS ===== */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal__scrim{position:absolute;inset:0;background:rgba(2,4,9,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal__card{
+  position:relative;z-index:1;width:min(620px,100%);max-height:88vh;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#0D1423,#0A0F19);
+  border:1px solid var(--line-gold);border-radius:20px;
+  box-shadow:0 40px 110px rgba(0,0,0,.68);
+  animation:modalIn .22s cubic-bezier(.2,.8,.2,1);
+}
+.modal__card--wide{width:min(780px,100%)}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:21px 22px 0;flex:none}
+.modal__head h2{margin:6px 0 0;font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.06;color:#F2EDE1}
+.modal__head p{margin:7px 0 0;font:500 10.5px/1.5 var(--sans);color:var(--muted)}
+.xbtn{
+  width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);color:#8A92A2;display:grid;place-items:center;
+}
+.xbtn:hover{color:var(--gold-2);border-color:var(--line-gold);background:rgba(201,164,92,.07)}
+.modal__body{padding:16px 22px 6px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.modal__foot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:15px 22px 21px;flex:none}
+.modal__foot .btn{min-width:96px}
+.lbl{display:flex;flex-direction:column;gap:7px;font:700 9.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#8F97A7}
+.lbl input,.lbl textarea{
+  width:100%;background:rgba(6,10,18,.72);border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;color:var(--ink);font:500 12px/1.55 var(--sans);letter-spacing:.01em;
+}
+.lbl input:focus,.lbl textarea:focus{outline:none;border-color:rgba(201,164,92,.45);box-shadow:0 0 0 3px rgba(201,164,92,.07)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.setting-block{display:flex;flex-direction:column;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.setting-block:last-child{border-bottom:0;padding-bottom:2px}
+.setting-block h3{margin:0;font:700 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#9AA1B0}
+.setting-block p{margin:0;font:500 10.5px/1.6 var(--sans);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row .btn{height:38px;font-size:10.5px}
+.kbd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kbd-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 10.5px var(--sans);color:var(--muted)}
+kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:#101828}
+.mono{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;line-height:1.65;min-height:300px;resize:vertical;
+}
+.sync-status{
+  font:500 10.5px/1.6 var(--sans);color:var(--muted);
+  padding:11px 13px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(7,11,19,.6);
+  min-height:40px;overflow-wrap:anywhere;
+}
+.sync-status.is-ok{color:#BFE6D2;border-color:rgba(124,198,164,.35);background:rgba(124,198,164,.05)}
+.sync-status.is-err{color:#F0B4A9;border-color:rgba(226,121,107,.4);background:rgba(226,121,107,.05)}
+details.sync-help{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:rgba(255,255,255,.015)}
+details.sync-help summary{cursor:pointer;font:600 10px var(--sans);letter-spacing:.08em;color:var(--gold-2);text-transform:uppercase}
+details.sync-help ol{margin:9px 0 0;padding-left:18px;font:500 10.5px/1.7 var(--sans);color:var(--muted)}
+details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:#BFC6D4;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+
+/* typography sheet */
+.type-preview{
+  border:1px solid var(--line);border-radius:12px;padding:20px 18px;text-align:center;
+  background:rgba(7,11,19,.66);font-family:var(--serif);color:var(--ink);line-height:1.7;
+}
+.type-row{display:flex;align-items:center;gap:12px}
+.type-row input[type=range]{flex:1}
+.seg{display:flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(7,11,19,.66)}
+.seg button{flex:1;height:33px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:600 10.5px var(--sans);letter-spacing:.03em;transition:background .15s,color .15s}
+.seg button.is-on{background:rgba(201,164,92,.16);color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(201,164,92,.18)}
+.type-value{font:700 11px var(--sans);color:var(--gold-2);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.type-caption{display:flex;justify-content:space-between;gap:8px;font:500 9.5px var(--sans);color:#6B7384}
+
+/* music sheet */
+.now-card{
+  display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;
+  border:1px solid var(--line-gold);
+  background:linear-gradient(140deg,rgba(201,164,92,.11),rgba(12,18,32,.6) 65%);
+}
+.now-card .cover{width:54px;height:54px;border-radius:12px}
+.now-card .now strong{font-size:13px}
+.now-card .now span{font-size:10px}
+.now-card .eq{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-left:auto;padding-right:3px}
+.now-card .eq i{width:3px;border-radius:2px;background:var(--gold);height:35%;animation:eq 1s ease-in-out infinite;animation-play-state:paused}
+.now-card.is-playing .eq i{animation-play-state:running}
+.now-card .eq i:nth-child(2){animation-delay:.16s}
+.now-card .eq i:nth-child(3){animation-delay:.32s}
+.now-card .eq i:nth-child(4){animation-delay:.48s}
+.track-list{display:flex;flex-direction:column;gap:3px;max-height:300px;overflow-y:auto;padding-right:2px}
+.track{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:9px 11px;border-radius:10px;border:1px solid transparent;background:transparent;color:inherit;
+  transition:background .15s,border-color .15s;
+}
+.track:hover{background:rgba(255,255,255,.032)}
+.track.is-active{background:linear-gradient(90deg,rgba(201,164,92,.12),rgba(201,164,92,.01));border-color:rgba(201,164,92,.2)}
+.track__idx{width:17px;text-align:right;font:600 9.5px var(--sans);color:#596174;font-variant-numeric:tabular-nums}
+.track.is-active .track__idx{color:var(--gold)}
+.track__body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.track__title{font:600 11.5px var(--sans);color:#D9D4C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track__meta{font:500 8.5px var(--sans);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.track__eq{display:none;align-items:flex-end;gap:2px;height:13px}
+.track.is-active .track__eq{display:inline-flex}
+.track__eq i{width:2px;height:40%;border-radius:2px;background:var(--gold);animation:eq .8s ease-in-out infinite;animation-play-state:paused}
+.track.is-playing .track__eq i{animation-play-state:running}
+.track__eq i:nth-child(2){animation-delay:.14s}
+.track__eq i:nth-child(3){animation-delay:.28s}
+.music-modes{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mode-btns{display:flex;gap:5px}
+.mode-btn{
+  height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.02);color:#8C94A4;
+  display:inline-flex;align-items:center;gap:6px;font:600 9.5px var(--sans);letter-spacing:.05em;
+}
+.mode-btn.is-on{color:var(--gold-2);border-color:rgba(201,164,92,.35);background:rgba(201,164,92,.09)}
+.mode-btn .i{width:15px;height:15px}
+
+/* ===== GENERATION OVERLAY ===== */
+.overlay{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:
+    radial-gradient(800px 500px at 50% 30%,rgba(201,164,92,.09),transparent 70%),
+    radial-gradient(600px 400px at 80% 90%,rgba(53,78,140,.12),transparent 70%),
+    #05080F;
+  text-align:center;overflow:hidden;
+}
+.overlay[hidden]{display:none}
+.overlay__bar{flex:none;height:9vh;min-height:42px;background:linear-gradient(180deg,#010204,#05080f);position:relative}
+.overlay__bar::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.45),transparent)}
+.overlay__bar--top::after{bottom:0}
+.overlay__bar--bottom{background:linear-gradient(0deg,#010204,#05080f)}
+.overlay__bar--bottom::after{top:0}
+.overlay__inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 20px;min-height:0}
+.sigil{width:78px;height:78px;position:relative;display:grid;place-items:center;margin-bottom:2px}
+.sigil__ring{position:absolute;border-radius:50%;border:1px solid rgba(201,164,92,.16)}
+.sigil__ring--1{inset:0}
+.sigil__ring--2{inset:11px;border-style:dashed;border-color:rgba(201,164,92,.28)}
+.sigil__ring--spin{inset:0;border-color:transparent;border-top-color:var(--gold);border-right-color:rgba(201,164,92,.3);animation:spin 1.7s linear infinite}
+.sigil__core{width:9px;height:9px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 26px rgba(201,164,92,.9);animation:pulse 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.65;transform:rotate(45deg) scale(.9)}50%{opacity:1;transform:rotate(45deg) scale(1.12)}}
+.overlay__kicker{font:700 9px var(--sans);letter-spacing:.45em;color:rgba(201,164,92,.85);margin:0}
+.overlay h2{margin:0;font-family:var(--serif);font-size:clamp(27px,4.4vw,40px);font-weight:500;line-height:1.1;color:#F4EFE3}
+.overlay__stage{margin:0;font:500 11px/1.6 var(--sans);letter-spacing:.07em;color:#8D94A4;min-height:18px;max-width:340px}
+.genbar{width:min(320px,72vw);height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}
+.genbar i{display:block;width:38%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:shimmer 1.45s ease-in-out infinite}
+@keyframes shimmer{from{transform:translateX(-120%)}to{transform:translateX(340%)}}
+.overlay__model{margin:0;font:600 8.5px var(--sans);letter-spacing:.14em;color:#5C6475;text-transform:uppercase;min-height:12px}
+.overlay .btn{margin-top:6px;height:38px;font-size:10.5px}
+.overlay__tip{margin:0;font:500 9px/1.5 var(--sans);color:#4E5667;max-width:300px}
+
+/* ===== TOASTS ===== */
+.toasts{
+  position:fixed;left:50%;bottom:calc(94px + var(--safe-b));transform:translateX(-50%);
+  z-index:110;display:flex;flex-direction:column;align-items:center;gap:7px;
+  width:min(460px,92vw);pointer-events:none;
+}
+.toast{
+  max-width:100%;padding:10px 15px;border-radius:10px;
+  border:1px solid var(--line-gold);background:rgba(15,22,37,.97);
+  color:var(--ink);font:600 11px/1.5 var(--sans);letter-spacing:.01em;
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+  animation:toastIn .2s ease-out;
+}
+.toast--err{border-color:rgba(226,121,107,.45);color:#F3BCB2}
+.toast--ok{border-color:rgba(124,198,164,.4);color:#CBEBDC}
+.toast.is-out{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+@keyframes toastIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width:1320px){
+  .workspace{grid-template-columns:282px minmax(0,1fr) 388px}
+  #btnStudio{display:none}
+}
+@media (max-width:1319px){
+  .studio{
+    position:fixed;top:0;right:0;bottom:0;z-index:60;
+    width:min(420px,92vw);
+    padding-top:calc(20px + var(--safe-t));
+    padding-bottom:calc(22px + var(--safe-b));
+    transform:translateX(104%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    box-shadow:-30px 0 90px rgba(0,0,0,.62);
+  }
+  .studio.is-open{transform:none}
+  .studio .drawer-close{display:inline-flex}
+  #btnStudio{display:inline-flex}
+}
+@media (max-width:959px){
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .rail{
+    position:fixed;top:0;left:0;bottom:0;z-index:60;
+    width:min(330px,90vw);
+    padding-top:calc(20px + var(--safe-t));
+    padding-bottom:calc(18px + var(--safe-b));
+    transform:translateX(-104%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    box-shadow:30px 0 90px rgba(0,0,0,.62);
+  }
+  .rail.is-open{transform:none}
+  .rail .drawer-close{display:inline-flex}
+  #btnLibrary{display:inline-flex}
+  .reader__inner{padding:38px 36px 72px}
+}
+@media (max-width:760px){
+  .topbar{height:56px;padding:0 11px;gap:9px;background:#090D16}
+  .brand{gap:9px}
+  .brand__sigil{width:33px;height:33px;border-radius:9px;font-size:13px}
+  .brand__text strong{font-size:10.5px;letter-spacing:.19em}
+  .brand__text span{font-size:8.5px;letter-spacing:.08em;margin-top:3px}
+  .topbar__actions .iconbtn span:not(.aa){display:none}
+  .iconbtn{height:36px;min-width:36px;padding:0 7px}
+  .iconbtn .aa{font-size:16px}
+  .reader__inner{padding:28px 20px 58px}
+  .chapter-title{font-size:31px;margin-top:11px}
+  .chapter-meta{font-size:9.5px;gap:4px 10px}
+  .head-rule{margin:23px 0 25px}
+  .cine{letter-spacing:.2em;font-size:8.5px;padding:12px 10px;gap:9px;margin:30px 0 26px}
+  .chapter-nav{margin-top:38px}
+  .navbtn{height:38px;padding:0 11px;font-size:9.5px}
+  .director{margin-top:42px;padding:16px;border-radius:15px}
+  .director__head h3{font-size:20px}
+  .director__actions{flex-direction:column}
+  .director__actions .btn{width:100%;min-width:0}
+  .player{height:calc(64px + var(--safe-b));padding:0 10px var(--safe-b);gap:6px;grid-template-columns:minmax(0,1fr) auto auto}
+  .player__controls{gap:1px}
+  .player__meta{display:flex;gap:2px}
+  #playerTime,.vol,#btnShuffle,#btnPrevTrack,#btnRepeat{display:none}
+  .pbtn--play{width:44px;height:44px;margin:0 2px}
+  .pbtn{width:36px;height:36px}
+  .cover{width:38px;height:38px;border-radius:9px}
+  .now strong{font-size:10.5px}
+  .now span{font-size:8px}
+  .player__now{gap:9px}
+  .modal{padding:0;place-items:end center}
+  .modal__card{width:100%;max-height:92vh;border-radius:20px 20px 0 0;border-bottom:0;animation:sheetIn .24s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .modal__head{padding:18px 18px 0}
+  .modal__head h2{font-size:24px}
+  .modal__body{padding:14px 18px 4px}
+  .modal__foot{padding:14px 18px calc(18px + var(--safe-b))}
+  .modal__foot .btn{flex:1;white-space:nowrap;font-size:10.5px}
+  .grid2{grid-template-columns:1fr}
+  .toasts{bottom:calc(78px + var(--safe-b))}
+  .type-preview{padding:16px 14px}
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  .field input,.director textarea,.lbl input,.lbl textarea{font-size:16px}
+  .mono{font-size:15px}
+}
+@media (max-width:390px){
+  .brand__text span{display:none}
+  .brand__text strong{font-size:9.5px;letter-spacing:.15em}
+  .topbar__actions{gap:1px}
+  .iconbtn{min-width:33px;height:34px;padding:0 5px}
+  .reader__inner{padding:24px 17px 54px}
+  .chapter-title{font-size:28px}
+  .nav-index{display:none}
+  .chapter-nav{justify-content:space-between}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.9L18.5 9.5l-4.9 1.6L12 16l-1.6-4.9L5.5 9.5l4.9-1.6L12 3z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/><path d="M5 15.5l.6 1.7 1.7.6-1.7.6L5 20l-.6-1.6-1.7-.6 1.7-.6.6-1.7z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11M19 18h1"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.5 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.2l9.2 6.8L5 18.8z" fill="currentColor" stroke="none"/><path d="M18 5v14" stroke-width="2"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.2L9.8 12 19 18.8z" fill="currentColor" stroke="none"/><path d="M6 5v14" stroke-width="2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 4l4 4"/><path d="M18 6l2-2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 9.2 4 4 0 0 0 6 19h11.5z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M7 14l5-5 5 5"/><path d="M5 3h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.1 4.1"/><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7a10.6 10.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17H2.5L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4"/><path d="M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3-1-6z"/><path d="M12 15v6"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Về chương mới nhất">
+      <span class="brand__sigil">3G</span>
+      <span class="brand__text"><strong>THREE GODS</strong><span>&amp; The God's Heart · SS2</span></span>
+    </a>
+    <div class="topbar__actions">
+      <button class="iconbtn" id="btnType" aria-label="Tuỳ chỉnh cỡ chữ và font" title="Tuỳ chỉnh đọc">
+        <span class="aa">Aa</span>
+      </button>
+      <button class="iconbtn topbar__drawerbtn" id="btnLibrary" aria-label="Mở tủ chương truyện" aria-expanded="false">
+        <svg class="i"><use href="#i-book"></use></svg><span>Thư viện</span>
+      </button>
+      <button class="iconbtn topbar__drawerbtn" id="btnStudio" aria-label="Mở AI Studio" aria-expanded="false">
+        <svg class="i"><use href="#i-sparkles"></use></svg><span>AI Studio</span>
+      </button>
+      <button class="iconbtn" id="btnSettings" aria-label="Cài đặt" title="Cài đặt">
+        <svg class="i"><use href="#i-sliders"></use></svg>
+      </button>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><i id="readingProgress"></i></div>
+  </header>
+
+  <div class="workspace">
+    <aside class="rail" id="libraryPanel" aria-label="Tủ chương truyện">
+      <div class="panel__head">
+        <div>
+          <p class="eyebrow">Thư viện</p>
+          <h2>Tủ Chương Truyện</h2>
+        </div>
+        <div class="panel__tools">
+          <span class="pill" id="chapterCount">0</span>
+          <button class="iconbtn drawer-close" data-drawer-close aria-label="Đóng thư viện">
+            <svg class="i"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn--gold btn--block" id="btnNewChapter">
+        <svg class="i i--sm"><use href="#i-sparkles"></use></svg>
+        Viết chương mới
+      </button>
+      <p class="rail__hint" id="railHint">Chương 25 sẽ nối tiếp điểm dừng của Chương 24.</p>
+      <div class="chapter-list" id="chapterList"></div>
+      <div class="rail__spacer"></div>
+      <div class="rail__foot">
+        <button class="btn" id="btnExportTxt"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .txt</button>
+        <button class="btn" id="btnExportJson"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .json</button>
+      </div>
+      <p class="rail__note">Tự động lưu trên thiết bị · Firebase PIN Sync tùy chọn</p>
+    </aside>
+
+    <main class="reader" id="reader" tabindex="-1">
+      <div class="reader__inner">
+        <header class="chapter-head">
+          <p class="chapter-kicker" id="chapterKicker">Chương 24 · Hồi tưởng</p>
+          <h1 class="chapter-title" id="chapterTitle">Điểm Khởi Đầu</h1>
+          <div class="chapter-meta" id="chapterMeta"></div>
+        </header>
+        <div class="head-rule"></div>
+        <article class="article" id="article" aria-live="polite"></article>
+
+        <nav class="chapter-nav" aria-label="Chuyển chương">
+          <button class="navbtn" id="btnPrev">
+            <svg class="i i--sm"><use href="#i-chevron-left"></use></svg>Chương trước
+          </button>
+          <span class="nav-index" id="navIndex"></span>
+          <button class="navbtn" id="btnNext">
+            Chương sau<svg class="i i--sm"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </nav>
+
+        <section class="director" id="directorCard" aria-label="Bảng điều khiển đạo diễn">
+          <div class="director__head">
+            <div>
+              <p class="eyebrow">Director's Deck</p>
+              <h3>Bảng điều khiển đạo diễn</h3>
+            </div>
+            <span class="pill" id="nextChapterPill">Chương 25</span>
+          </div>
+          <label class="director__label" for="directorNote">🎬 Chỉ đạo tình tiết cho chương tiếp theo</label>
+          <textarea id="directorNote" rows="3" placeholder="Để trống để AI tự phát triển. Hoặc gợi ý: “Kaien tung đòn hiểm, Hạ Nhi lần theo linh thú đến hầm ngầm dưới đấu trường…”"></textarea>
+          <div class="chips" id="directorChips">
+            <button class="chip" data-chip="Tập trung trận chiến ba Thần tại Đấu Trường Thiên Không, ba người chỉ cách nhau 10 mét.">⚔️ Trận chiến 3 Thần</button>
+            <button class="chip" data-chip="Hạ Nhi cùng nhóm lần theo dấu kẻ bắt cóc Nguyệt, gặp nguy hiểm trong hầm ngầm.">🌙 Nhóm Hạ Nhi gặp nguy</button>
+            <button class="chip" data-chip="Linh chạm vào ký ức gốc cây lớn và Linh Châu, hé lộ một mảnh ký ức với Bảo.">🌳 Ký ức Linh Châu</button>
+            <button class="chip" data-chip="Kaien tung đòn hiểm, hé lộ một phần kế hoạch của Hắc Hội nhưng chưa để lộ toàn bộ.">🎭 Kaien phản đòn</button>
+          </div>
+          <div class="director__actions">
+            <button class="btn btn--gold" id="btnGenerate">
+              <svg class="i i--sm"><use href="#i-sparkles"></use></svg>
+              ✨ Viết tiếp Chương mới
+            </button>
+            <button class="btn btn--ghost" id="btnRewrite">
+              <svg class="i i--sm"><use href="#i-pen"></use></svg>
+              🔄 Viết lại chương này
+            </button>
+          </div>
+          <p class="hint" id="directorHint">AI sẽ viết 1.500–2.500 từ, nối liền trí nhớ cốt truyện và quy tắc xưng hô.</p>
+        </section>
+      </div>
+    </main>
+
+    <aside class="studio" id="studioPanel" aria-label="AI Studio">
+      <div class="studio__head">
+        <div>
+          <p class="eyebrow">Đồng sáng tác</p>
+          <h2>AI Studio</h2>
+        </div>
+        <button class="iconbtn drawer-close" data-drawer-close aria-label="Đóng AI Studio">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <section class="card">
+        <div class="card__head">
+          <h3>Gemini API Key</h3>
+          <span class="dot" id="keyDot" title="Chưa có key"></span>
+        </div>
+        <div class="field">
+          <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="Gemini API Key">
+          <button class="field__btn" id="btnToggleKey" type="button">HIỆN</button>
+        </div>
+        <p class="hint" id="keyStatus">Key chỉ lưu trên thiết bị của bạn.</p>
+        <div class="model-chain" title="Chuỗi model dự phòng">
+          <span>3.5-flash-lite</span><b>→</b><span>2.5-flash</span><b>→</b><span>3-flash-preview</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Kinh Thánh Cốt Truyện</h3>
+        <p class="hint">SS2 · 4 thế lực · 3 vị Thần · quy tắc xưng hô bắt buộc.</p>
+        <button class="btn btn--ghost btn--block" id="btnBible" style="margin-top:9px">
+          <svg class="i i--sm"><use href="#i-pen"></use></svg>⚙️ Sửa Story Bible
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h3>Trí nhớ cốt truyện</h3>
+          <span class="pill" id="memoryCount">0</span>
+        </div>
+        <div class="memory" id="memoryList"></div>
+        <button class="linkbtn" id="btnClearMemory">Xoá trí nhớ</button>
+      </section>
+
+      <section class="card">
+        <h3>Đồng bộ &amp; Sao lưu</h3>
+        <button class="btn btn--ghost btn--block" id="btnSync">
+          <svg class="i i--sm"><use href="#i-cloud"></use></svg>Firebase PIN Sync
+        </button>
+        <div class="row2">
+          <button class="btn" id="btnExportTxt2"><svg class="i i--sm"><use href="#i-download"></use></svg>.txt</button>
+          <button class="btn" id="btnExportJson2"><svg class="i i--sm"><use href="#i-download"></use></svg>.json</button>
+        </div>
+      </section>
+      <p class="studio__foot">Three Gods &amp; The God's Heart · SS2 · v1.0<br>Dữ liệu lưu cục bộ trên thiết bị.</p>
+    </aside>
+  </div>
+
+  <footer class="player" id="player" aria-label="Trình phát nhạc nền">
+    <div class="player__now" id="playerNow" role="button" tabindex="0" aria-label="Mở danh sách phát">
+      <div class="cover">
+        <svg class="i"><use href="#i-music"></use></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="now">
+        <strong id="playerTitle">MONTAGEM CARBONICA</strong>
+        <span id="playerSub">Nhạc nền điện ảnh · nhấn để chọn bài</span>
+      </div>
+    </div>
+    <div class="player__controls">
+      <button class="pbtn" id="btnShuffle" aria-label="Bật phát ngẫu nhiên" aria-pressed="false" title="Phát ngẫu nhiên">
+        <svg class="i"><use href="#i-shuffle"></use></svg>
+      </button>
+      <button class="pbtn" id="btnPrevTrack" aria-label="Bài trước">
+        <svg class="i"><use href="#i-prev"></use></svg>
+      </button>
+      <button class="pbtn pbtn--play" id="btnPlay" aria-label="Phát nhạc">
+        <svg class="i i--lg"><use href="#i-play"></use></svg>
+      </button>
+      <button class="pbtn" id="btnNextTrack" aria-label="Bài tiếp theo">
+        <svg class="i"><use href="#i-next"></use></svg>
+      </button>
+      <button class="pbtn" id="btnRepeat" aria-label="Chế độ lặp" title="Lặp lại: tắt">
+        <svg class="i"><use href="#i-repeat"></use></svg>
+        <span class="repeat-badge">1</span>
+      </button>
+    </div>
+    <div class="player__meta">
+      <span class="time" id="playerTime">0:00 / 0:00</span>
+      <div class="vol">
+        <button class="pbtn" id="btnVol" aria-label="Tắt tiếng">
+          <svg class="i"><use href="#i-volume"></use></svg>
+        </button>
+        <input type="range" id="volume" min="0" max="100" step="1" value="70" aria-label="Âm lượng nhạc nền">
+        <span id="volLabel">70%</span>
+      </div>
+      <button class="pbtn" id="btnPlaylist" aria-label="Danh sách phát" title="Danh sách phát">
+        <svg class="i"><use href="#i-list"></use></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- TYPE MODAL -->
+<div class="modal" id="typeModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="typeTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Trải nghiệm đọc</p>
+        <h2 id="typeTitle">Tuỳ chỉnh chữ</h2>
+        <p>Cân lại nhịp đọc cho đôi mắt ban đêm.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="type-preview" id="typePreview">Ba vị Thần đứng cách nhau mười mét.<br>Không khí rách ra như vải lụa.</div>
+      <div class="type-caption"><span>Cỡ chữ</span><span id="typeSizeLabel">19px</span></div>
+      <div class="type-row">
+        <span style="font:600 10px var(--sans);color:#6C7485">A</span>
+        <input type="range" id="typeSize" min="16" max="22" step="1" value="19" aria-label="Cỡ chữ">
+        <span style="font-family:var(--serif);font-size:23px;color:var(--gold-2)">A</span>
+      </div>
+      <div>
+        <div class="type-caption" style="margin-bottom:7px"><span>Giãn dòng</span><span id="typeLhLabel">Thoáng</span></div>
+        <div class="seg" id="segLh">
+          <button data-lh="1.6">Gọn</button>
+          <button data-lh="1.85">Thoáng</button>
+          <button data-lh="2.05">Rộng</button>
+        </div>
+      </div>
+      <div>
+        <div class="type-caption" style="margin-bottom:7px"><span>Font chữ</span><span id="typeFontLabel">Serif văn học</span></div>
+        <div class="seg" id="segFont">
+          <button data-font="serif">Serif văn học</button>
+          <button data-font="sans">Sans hiện đại</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--gold" data-close>Xong</button>
+    </div>
+  </div>
+</div>
+
+<!-- BIBLE MODAL -->
+<div class="modal" id="bibleModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card modal__card--wide" role="dialog" aria-modal="true" aria-labelledby="bibleTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">System Instruction</p>
+        <h2 id="bibleTitle">Kinh Thánh Cốt Truyện</h2>
+        <p>Toàn bộ nội dung này được gửi làm chỉ dẫn hệ thống cho Gemini.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body">
+      <textarea class="lbl mono" id="bibleText" spellcheck="false" aria-label="Nội dung Story Bible" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px"></textarea>
+      <p class="hint" id="bibleCount"></p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--danger" id="btnBibleReset" style="margin-right:auto">Khôi phục mặc định</button>
+      <button class="btn" data-close>Huỷ</button>
+      <button class="btn btn--gold" id="btnBibleSave">Lưu Story Bible</button>
+    </div>
+  </div>
+</div>
+
+<!-- SYNC MODAL -->
+<div class="modal" id="syncModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Cloud Vault</p>
+        <h2 id="syncTitle">Firebase PIN Sync</h2>
+        <p>Đồng bộ tủ chương qua Firestore bằng PIN bảo vệ.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="grid2">
+        <label class="lbl">Firebase Project ID
+          <input id="fbProject" placeholder="three-gods-novel" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="lbl">Web API Key
+          <input id="fbKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <label class="lbl">Mã PIN (mặc định: Baodang1706)
+        <input id="fbPin" placeholder="Baodang1706" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="btn-row">
+        <button class="btn btn--gold" id="btnCloudPush">
+          <svg class="i i--sm"><use href="#i-arrow-up"></use></svg>Đẩy lên đám mây
+        </button>
+        <button class="btn btn--ghost" id="btnCloudPull">
+          <svg class="i i--sm"><use href="#i-arrow-down"></use></svg>Kéo bản lưu về
+        </button>
+      </div>
+      <div class="sync-status" id="syncStatus">Chưa kết nối Firebase. Bạn có thể dùng app và sao lưu .json bất cứ lúc nào.</div>
+      <details class="sync-help">
+        <summary>Thiết lập nhanh (3 bước)</summary>
+        <ol>
+          <li>Tạo project tại <code>console.firebase.google.com</code>, bật <b>Firestore Database</b> (chế độ test).</li>
+          <li>Project settings → tạo <b>Web app</b> → copy <b>projectId</b> và <b>apiKey</b> vào trên.</li>
+          <li>Nhấn “Đẩy lên đám mây”. PIN bảo vệ dữ liệu ở lớp ứng dụng; đừng lưu thông tin nhạy cảm.</li>
+        </ol>
+      </details>
+      <p class="hint">Bản lưu gồm toàn bộ chương, trí nhớ và Story Bible. Gemini API Key không bao giờ được tải lên.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close>Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Cấu hình</p>
+        <h2 id="settingsTitle">Cài đặt</h2>
+        <p>Dữ liệu, sao lưu và đồng bộ.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body">
+      <section class="setting-block">
+        <h3>Dữ liệu &amp; sao lưu</h3>
+        <p>Xuất toàn bộ tiểu thuyết về máy, hoặc nhập lại từ bản .json.</p>
+        <div class="btn-row">
+          <button class="btn" id="btnExportTxt3"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .txt</button>
+          <button class="btn" id="btnExportJson3"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .json</button>
+          <button class="btn" id="btnImport"><svg class="i i--sm"><use href="#i-upload"></use></svg>Nhập .json</button>
+        </div>
+      </section>
+      <section class="setting-block">
+        <h3>Đồng bộ đám mây</h3>
+        <p>Firebase PIN Sync dùng project Firestore riêng của bạn. PIN mặc định: <b style="color:var(--gold-2)">Baodang1706</b>.</p>
+        <div class="btn-row">
+          <button class="btn btn--gold" id="btnSync2"><svg class="i i--sm"><use href="#i-cloud"></use></svg>Mở Firebase PIN Sync</button>
+        </div>
+      </section>
+      <section class="setting-block">
+        <h3>Phím tắt</h3>
+        <ul class="kbd-list">
+          <li><span>Chương trước / sau</span><span><kbd>←</kbd> <kbd>→</kbd></span></li>
+          <li><span>Đóng hộp thoại / drawer</span><span><kbd>Esc</kbd></span></li>
+        </ul>
+      </section>
+      <section class="setting-block">
+        <h3>Về ứng dụng</h3>
+        <p>Three Gods &amp; The God's Heart — SS2 Reader &amp; AI Co-Writer. Toàn bộ chương và trí nhớ được lưu bằng localStorage trên thiết bị này.</p>
+      </section>
+      <section class="setting-block">
+        <h3 style="color:#D9988C">Vùng nguy hiểm</h3>
+        <p>Xoá các chương đã tạo và trí nhớ AI. Story Bible và API Key được giữ lại.</p>
+        <div class="btn-row">
+          <button class="btn btn--danger" id="btnResetData"><svg class="i i--sm"><use href="#i-trash"></use></svg>Xoá toàn bộ chương &amp; trí nhớ</button>
+        </div>
+      </section>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" data-close>Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC MODAL -->
+<div class="modal" id="musicModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Soundtrack</p>
+        <h2 id="musicTitle">Nhạc nền điện ảnh</h2>
+        <p>8 bản nhạc trong <code style="font-size:9px">./file_mp3/</code></p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body">
+      <div class="now-card" id="sheetNow">
+        <div class="cover"><svg class="i"><use href="#i-music"></use></svg></div>
+        <div class="now">
+          <strong id="sheetTitle">MONTAGEM CARBONICA</strong>
+          <span id="sheetSub">Slowed · nhấn phát để bắt đầu</span>
+        </div>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="music-modes">
+        <div class="mode-btns">
+          <button class="mode-btn" id="btnShuffle2"><svg class="i"><use href="#i-shuffle"></use></svg>Ngẫu nhiên</button>
+          <button class="mode-btn" id="btnRepeat2"><svg class="i"><use href="#i-repeat"></use></svg><span id="repeatLabel">Lặp: tắt</span></button>
+        </div>
+        <div class="vol" style="flex:1;justify-content:flex-end;min-width:140px">
+          <button class="pbtn" id="btnVol2" aria-label="Tắt tiếng"><svg class="i"><use href="#i-volume"></use></svg></button>
+          <input type="range" id="volume2" min="0" max="100" step="1" value="70" aria-label="Âm lượng nhạc nền" style="width:100px">
+          <span id="volLabel2">70%</span>
+        </div>
+      </div>
+      <div class="track-list" id="trackList"></div>
+      <p class="hint">Trình duyệt chặn tự động phát: hãy nhấn ▶ một lần. Trên iPhone, âm lượng được điều khiển trong app bằng Web Audio.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--gold" id="btnSheetPlay"><svg class="i i--sm"><use href="#i-play"></use></svg>Phát / Tạm dừng</button>
+      <button class="btn" data-close>Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- GENERATION OVERLAY -->
+<div class="overlay" id="genOverlay" hidden>
+  <div class="overlay__bar overlay__bar--top"></div>
+  <div class="overlay__inner">
+    <p class="overlay__kicker">Three Gods · SS2</p>
+    <div class="sigil" aria-hidden="true">
+      <span class="sigil__ring sigil__ring--1"></span>
+      <span class="sigil__ring sigil__ring--2"></span>
+      <span class="sigil__ring sigil__ring--spin"></span>
+      <span class="sigil__core"></span>
+    </div>
+    <h2 id="genTitle">Đang dựng Chương 25</h2>
+    <p class="overlay__stage" id="genStage">Nạp Kinh Thánh cốt truyện…</p>
+    <div class="genbar" aria-hidden="true"><i></i></div>
+    <p class="overlay__model" id="genModel"></p>
+    <button class="btn btn--ghost" id="btnCancelGen">Huỷ</button>
+    <p class="overlay__tip">Có thể mất 30–90 giây cho một chương dài. Giữ màn hình sáng.</p>
+  </div>
+  <div class="overlay__bar overlay__bar--bottom"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const uid = () => 'ch-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function countWords(text) {
+  const t = String(text || '').replace(/\[[^\]]*\]/g, ' ').trim();
+  if (!t) return 0;
+  return t.split(/\s+/).filter(Boolean).length;
+}
+function fmtDate(ts) {
+  if (!ts) return '';
+  try { return new Date(ts).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  catch (e) { return ''; }
+}
+function fmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) sec = 0;
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + String(s).padStart(2, '0');
+}
+function fmtDateTime(ts) {
+  try { return new Date(ts).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  catch (e) { return ''; }
+}
+
+/* =========================================================
+   CONSTANTS
+   ========================================================= */
+const LS = {
+  settings: 'tgss2.settings.v1',
+  chapters: 'tgss2.chapters.v1',
+  memory: 'tgss2.memory.v1',
+  ui: 'tgss2.ui.v1'
+};
+const DEFAULT_PIN = 'Baodang1706';
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-3-flash-preview'];
+const TRACKS = [
+  { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed' },
+  { file: './file_mp3/MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk' },
+  { file: './file_mp3/judas-phonk.mp3', title: 'Judas Phonk', tag: 'Phonk' },
+  { file: './file_mp3/tap-yeu-di.mp3', title: 'Tạp Yêu Đi', tag: 'Việt' },
+  { file: './file_mp3/mashup-khong-dau-nua-roi.mp3', title: 'Không Đâu Nữa Rồi', tag: 'Mashup' },
+  { file: './file_mp3/trang-non.mp3', title: 'Trăng Nôn', tag: 'Việt' },
+  { file: './file_mp3/thanh-do.mp3', title: 'Thánh Đồ', tag: 'Việt' },
+  { file: './file_mp3/lac-troi.mp3', title: 'Lạc Trôi', tag: 'Việt' }
+];
+
+const DEFAULT_BIBLE = `KINH THÁNH CỐT TRUYỆN — THREE GODS & THE GOD'S HEART (SEASON 2)
+Điểm mở màn: ngay sau Chương 24. AI bắt đầu viết từ Chương 25.
+
+I. BỐI CẢNH THẾ GIỚI
+- Bốn năm sau đại chiến, thế giới chia thành bốn thế lực: Vương Quốc Ánh Sáng, Vực Thẳm, Liên Minh/Hội Đồng và Hắc Hội. Hòa bình chỉ là lớp vỏ mỏng.
+- Giải đấu tranh "Trái Tim Thần" — còn gọi là "Bảo Vật" — do Hắc Hội ngầm thao túng để thanh lọc các thế lực và đánh thức một quyền năng cổ xưa.
+- Đấu Trường Thiên Không là nơi diễn ra vòng quyết định, lơ lửng trên mây, nền đá khắc cổ văn phát sáng khi ma lực va chạm.
+- Ma lực là năng lượng sống. Người dùng ma lực quá mức sẽ hao tổn thân thể, rạn nứt kinh mạch và mất dần ký ức.
+
+II. BA VỊ THẦN
+1) BẢO — "Đấu Sĩ Mặt Nạ" / Thần Thể Chất
+- Phản anh hùng, lạnh lùng, ít nói, hành động trước lời nói. Đeo mặt nạ trong phần lớn SS1; đã lộ mặt sau trận Kaito Vô Ma nên danh tính không còn là bí mật với những người chứng kiến.
+- Chiến lực: nắm đấm cận chiến hủy diệt; phân thân ảo ảnh chỉ tồn tại 3 giây nhưng đánh lừa được cả ma lực cảm ứng; một con dao nhỏ chuyên giết Thần, có thể xé lớp phòng ngự thần tính.
+- Tính cách: bảo vệ Hạ Nhi và nhóm bằng cách im lặng gánh hậu quả. Không thích lời cảm ơn. Với kẻ địch, ra tay dứt khoát, không tra khảo dài dòng.
+- Bí mật quá khứ: chưa được phép tiết lộ.
+
+2) LÊ HOÀNG — "Tân Vua" / Thần Ánh Sáng
+- Đế vương trẻ, lạnh lùng, kỷ luật. Đôi mắt nhìn thấy dòng chảy ma lực, bóc tách chiêu thức đối thủ trong tích tắc.
+- Chiến lực: điều khiển năng lượng bầu trời (sấm, sáng, áp lực không gian); triệu hồi đội chiến binh ảo lính chỉ duy trì 1 phút nhưng có thể đổi hướng chiến trường.
+- Trạng thái: vừa thắng Hắc Đồ, đang hao tổn ma lực nặng. Không được tự ý cho hắn hồi phục hoàn toàn nếu không có chỉ đạo.
+
+3) KAIEN — "Thần Bóng Tối" (Hắc Hội)
+- Tàn nhẫn, ngạo nghễ, thích chơi đùa nỗi sợ. Đôi mắt cũng thấy ma lực như Lê Hoàng nhưng dùng để bẻ gãy thế trận.
+- Chiến lực: ảo ảnh đánh lạc hướng cảm giác và ma lực; tạo vũ khí cận chiến bằng tay không (kiếm, móc, mảnh đen); di chuyển trong bóng tối như cá trong nước.
+- Hắn đứng sau nhiều toan tính của Hắc Hội nhưng chưa lộ toàn bộ kế hoạch.
+
+III. NHÓM ĐỒNG LỨA & HẬU PHƯƠNG
+- Linh: bạn đồng lứa, gan góc, nhạy cảm với linh lực. Có ký ức gốc cây lớn và Linh Châu với Bảo — ký ức này chỉ được hé mở dần, chưa giải thích trọn vẹn.
+- Phong, Vy, Thiên Kim, Nguyệt: nhóm đồng lứa, mỗi người có thế mạnh riêng (Phong tốc độ, Vy phòng ngự, Thiên Kim y thuật/linh dược, Nguyệt cảm ứng linh thú).
+- Nguyệt đã bị bắt cóc. Linh thú nhỏ từng nằm trên giường Nguyệt là manh mối duy nhất đánh hơi được dấu kẻ bắt cóc.
+- Đức: nhỏ hơn nhóm đồng lứa nhưng lớn hơn Hạ Nhi. Dũng cảm, nóng tính, luôn đi đầu khi Hạ Nhi gặp nguy.
+- Hạ Nhi: em gái ruột duy nhất của Bảo, nhỏ tuổi nhất nhóm. Là điểm yếu và cũng là lý do Bảo còn giữ nhân tính.
+
+IV. QUY TẮC XƯNG HÔ — BẮT BUỘC TUYỆT ĐỐI
+- Nhóm đồng lứa (Linh, Phong, Vy, Thiên Kim, Nguyệt) xưng "tớ", gọi nhau và gọi Bảo là "cậu". Bảo đáp lạnh lùng, có thể xưng "tôi" và gọi họ bằng tên hoặc "cậu".
+- Hạ Nhi LUÔN xưng "em", gọi Bảo là "anh Bảo", gọi những người còn lại là "anh" hoặc "chị". Mọi nhân vật khi nói với Hạ Nhi đều xưng "anh/chị" và gọi cô là "em". TUYỆT ĐỐI KHÔNG để bất kỳ ai xưng "tớ" với Hạ Nhi, và Hạ Nhi không xưng "tớ" với ai.
+- Đức xưng "em" với tất cả nhóm đồng lứa, gọi họ là "anh/chị", gọi Bảo là "Đại ca"; gọi Hạ Nhi là "em".
+- Ba vị Thần khi đối đầu xưng "ta" — gọi "ngươi" (Bảo có thể dùng câu cụt, không đại từ). Khi buộc phải hợp tác, họ vẫn giữ khoảng cách, không đổi sang "cậu/tớ".
+- Lê Hoàng với thần dân có thể xưng "ta" hoặc "trẫm" khi ngự triều; với Bảo và Kaien dùng "ta/ngươi".
+- Kaien với thuộc hạ xưng "ta", gọi "ngươi"; với Bảo có thể dùng "mày/ta" khi muốn khiêu khích, nhưng mặc định vẫn là "ta/ngươi".
+
+V. TRẠNG THÁI MỞ MÀN SS2 (sau Chương 24)
+- Trên Đấu Trường Thiên Không, Bảo — Lê Hoàng — Kaien đứng cách nhau 10 mét, ba luồng khí thế khóa vào nhau, cùng lao vào giao chiến để tranh Bảo Vật. Trận chiến chưa phân thắng bại.
+- Nhóm Hạ Nhi mang theo linh thú nhỏ trên giường Nguyệt, lần theo dấu kẻ bắt cóc Nguyệt. Họ đang ở ngoài khu vực đấu trường, đối mặt với lực lượng Hắc Hội và những cạm bẫy chưa lộ.
+- Lê Hoàng đang hao tổn ma lực sau trận thắng Hắc Đồ; dư chấn khiến hắn mạnh nhưng không bền.
+- Bảo đã lộ mặt sau trận Kaito Vô Ma; một số người biết danh tính, một số vẫn hoài nghi.
+- Bảo Vật đang phản ứng với ba nguồn thần lực; chưa ai chạm được vào nó.
+
+VI. BÍ MẬT PHẢI GIỮ (KHÔNG ĐƯỢC TIẾT LỘ SỚM)
+- Quá khứ thật của Bảo và nguồn gốc con dao giết Thần.
+- Kế hoạch thật của nhóm chiến binh Hắc Hội sau khi rút lui khỏi đấu trường (họ rút lui có chủ đích, không phải thua).
+- Vết nứt trên Trái Tim Thần và hệ quả nếu Bảo Vật bị kích hoạt sai cách.
+Chỉ hé lộ từng mảnh nhỏ, bằng hệ quả hành động, không giải thích bằng lời kể của người kể chuyện.
+
+VII. QUY TẮC SÁNG TÁC
+- Mỗi chương 1.500–2.500 từ tiếng Việt. Mở đầu bằng [CINEMA – MỞ ĐẦU], dùng 3–5 cảnh, chuyển cảnh bằng [CHUYỂN CẢNH], kết bằng [CINEMA – KẾT THÚC CHƯƠNG] và một móc câu mạnh.
+- Văn phong điện ảnh: câu ngắn ở cao trào, câu dài có nhịp ở miêu tả; ưu tiên hình ảnh, âm thanh, chuyển động máy quay; nội tâm ngắn, không độc thoại lê thê.
+- Hành động phải có giá: dùng chiêu lớn thì tiêu hao, bị thương thì ảnh hưởng chương sau. Không buff vô hạn.
+- Thoại sắc, đúng xưng hô, đúng năng lực. Không dùng ngôn ngữ hiện đại lệch bối cảnh (trừ khi chỉ đạo riêng).
+- Không hồi sinh nhân vật đã chết, không đổi kết quả các sự kiện đã xảy ra, không tiết lộ bí mật ở Mục VI.
+- Kết chương phải đóng cảnh hiện tại và mở một câu hỏi mới; không bỏ lửng câu giữa chừng.
+
+VIII. GIỌNG ĐIỆU MẪU
+"Ba người đứng cách nhau mười mét. Gió trên Đấu Trường Thiên Không bị xé thành ba hướng. Bảo không nói. Lê Hoàng không cần nói. Kaien cười, và bóng tối sau lưng hắn mọc thêm một cái bóng nữa."
+`;
+
+const SEED_MEMORY = [{
+  chapter: 0,
+  title: 'Chương 1–24 · Nền cốt truyện',
+  summary: '- Bốn thế lực hậu chiến xoay quanh giải đấu tranh Trái Tim Thần / Bảo Vật; Hắc Hội ngầm thao túng.\n- Bảo (Đấu Sĩ Mặt Nạ) đã lộ mặt sau trận Kaito Vô Ma; Lê Hoàng thắng Hắc Đồ nhưng hao tổn ma lực nặng.\n- Nguyệt bị bắt cóc; Hạ Nhi, Linh, Phong, Vy, Thiên Kim và Đức mang linh thú nhỏ lần theo dấu kẻ bắt cóc.\n- Trên Đấu Trường Thiên Không, Bảo — Lê Hoàng — Kaien cách nhau 10m và cùng lao vào giao chiến tranh Bảo Vật.\n- Các bí mật về quá khứ của Bảo, kế hoạch rút lui của Hắc Hội và vết nứt Trái Tim Thần vẫn được giữ kín.',
+  createdAt: 0
+}];
+
+const SEED_TEXT = `[CINEMA – MỞ ĐẦU]
+Bốn năm sau đại chiến, bầu trời không còn xanh.
+
+Tro bụi từ những tòa tháp đổ xuống như tuyết xám, phủ lên các mái nhà của Vương Quốc Ánh Sáng. Ở phía đông, Vực Thẳm nuốt trọn ánh hoàng hôn bằng một đường chân trời đen kịt. Phía tây, Liên Minh và Hội Đồng vẫn họp nhau mỗi tuần, vẫn ký những bản hiệp ước không ai tin là sẽ giữ được quá một mùa. Và ở nơi không ai dám chỉ tay lên bản đồ, Hắc Hội mọc lên như một vết nứt dưới da thế giới.
+
+Họ gọi thứ đang bị tranh cướp là Trái Tim Thần. Kẻ khác gọi nó là Bảo Vật. Nhưng những người từng chạm vào nó chỉ gọi bằng một cái tên: cái giá.
+
+[CHUYỂN CẢNH]
+Đấu Trường Thiên Không lơ lửng trên tầng mây thứ bảy. Nền đá khắc cổ văn, mỗi lần ma lực va chạm lại sáng lên như mạch máu dưới lớp da người khổng lồ. Khán đài im phăng phắc. Bốn thế lực ngồi bốn phía, không ai rời mắt khỏi vòng tròn giữa sân.
+
+Ba người đứng trong vòng tròn ấy.
+
+Bảo. Lê Hoàng. Kaien.
+
+Mười mét giữa mỗi người. Đủ xa để không ai tin đối phương sẽ ra tay trước. Đủ gần để chỉ một hơi thở lệch nhịp cũng thành án tử.
+
+Bảo đã bỏ mặt nạ sau trận Kaito Vô Ma. Gương mặt hắn bình thản đến mức khó chịu, như thể trận chiến trước chỉ là một buổi luyện tập. Nhưng những ai từng thấy hắn ra tay đều biết: bên dưới lớp bình thản ấy là một người không bao giờ đánh trượt. Hắn dùng nắm đấm. Hắn dùng một con dao nhỏ đủ để giết Thần. Và hắn có thể tách mình thành ba cái bóng chỉ trong ba giây — đủ để một kẻ mạnh chết trong nghi ngờ.
+
+Lê Hoàng đứng thẳng như một cột sáng bị đóng xuống đất. Đôi mắt hắn nhìn thấy dòng ma lực chảy trong không khí, thấy cả những sợi chỉ vô hình đang nối ba người với Bảo Vật. Hắn vừa thắng Hắc Đồ, nhưng cái thắng ấy rút cạn hắn nhiều hơn hắn thừa nhận. Quanh cổ tay hắn, những vết nứt ma lực vẫn âm ỉ như than chưa tắt.
+
+Kaien đứng phía đối diện, hai tay buông lỏng. Hắn không cần vũ khí. Bóng tối dưới chân hắn tự đông lại thành lưỡi, thành móc, thành những mảnh kim loại đen không có trên đời. Hắc Hội đã nuôi hắn bằng thứ gì, không ai biết. Chỉ biết hắn cười rất nhẹ, như đang xem một vở kịch mà hắn đã biết trước kết thúc.
+
+Ba luồng khí thế khóa vào nhau.
+
+Rồi cả ba cùng động.
+
+[CHUYỂN CẢNH]
+Ngoài đấu trường, cách vòng đá một trăm mét, Hạ Nhi bám vào lan can đá, mắt đỏ hoe nhưng không khóc.
+
+“Anh Bảo…” em thì thầm, giọng nhỏ đến mức gió suýt cuốn đi. “Anh phải quay lại.”
+
+Bên cạnh em, con linh thú nhỏ — sinh vật lông trắng từng nằm trên giường Nguyệt — đột nhiên dựng tai. Nó hít một hơi, rồi lao đi trong hành lang đá tối om, nhanh như một vệt sáng.
+
+“Nó đánh hơi được rồi!” Linh bật dậy, túm lấy vai Hạ Nhi. “Hạ Nhi, em bám theo chị. Đức, đi cuối, giữ khoảng cách!”
+
+“Rõ, chị Linh!” Đức siết chặt con dao găm, mắt liếc về phía hành lang tối. “Đại ca đang ở trên kia, mình không được để Nguyệt chị ấy biến mất thêm lần nữa.”
+
+Phong đã biến mất khỏi vị trí cũ, chỉ để lại một vệt bụi mờ. Vy chắn trước Hạ Nhi, tấm khiên linh lực mỏng như mặt nước dựng lên. Thiên Kim mở túi thuốc, đếm nhanh những bình nhỏ. Không ai nói thêm. Nhóm đồng lứa đã quen với việc chỉ cần một ánh mắt là hiểu nhau.
+
+Hạ Nhi vẫn đứng đó thêm một nhịp, nhìn về phía đấu trường.
+
+Trên nền đá, một luồng sáng trắng và một luồng đen va vào nhau. Giữa hai luồng ấy, một bóng người nhỏ hơn, lạnh hơn, bẻ gãy cả hai bằng một cú đấm.
+
+Em không nhìn thấy Bảo. Nhưng em biết anh đang ở đó.
+
+“Em đi đây, anh Bảo,” em nói, rồi quay người chạy theo Linh.
+
+[CHUYỂN CẢNH]
+Nguyệt bị bắt cóc ba ngày trước.
+
+Không ai thấy mặt kẻ ra tay. Chỉ có một vệt linh lực lạ đọng lại trên khung cửa sổ phòng Nguyệt, và con linh thú nhỏ nằm co trên giường cô, run rẩy nhưng không chịu rời đi. Linh đã thử đọc dấu vết. Vy đã dựng khiên quanh phòng. Thiên Kim đã kiểm tra từng hơi thở còn sót lại. Tất cả đều dẫn đến một kết luận: kẻ bắt cóc không hành động một mình, và chúng không giết Nguyệt — chúng cần cô sống.
+
+Hắc Hội cần một người cảm ứng linh thú.
+
+Điều đó còn đáng sợ hơn cái chết.
+
+[CHUYỂN CẢNH]
+Trên Đấu Trường Thiên Không, cú va chạm đầu tiên xé toạc tầng mây.
+
+Bảo biến mất khỏi vị trí ban đầu. Hai cái bóng ảo ảnh tách ra, lao theo hai hướng khác nhau. Lê Hoàng không quay đầu — hắn chỉ nhìn dòng ma lực, thấy một sợi chỉ rung lên lệch nhịp, và giơ tay. Ánh sáng bầu trời dồn xuống thành một cột trụ, đánh thẳng vào khoảng trống phía sau lưng.
+
+Kaien cười. Bóng tối dưới chân hắn mở ra như miệng giếng. Một thanh kiếm đen mọc lên từ lòng bàn tay, chắn ngang cột sáng. Tiếng kim loại rít lên. Mặt đá dưới chân ba người nứt thành mạng nhện.
+
+Bảo Vật treo lơ lửng trên bệ đá giữa sân, rung lên.
+
+Ba người cùng dừng lại nửa nhịp.
+
+Rồi lại lao vào nhau.
+
+[CINEMA – KẾT THÚC CHƯƠNG]
+Không ai trong số họ nhìn thấy vết nứt đầu tiên trên Trái Tim Thần.
+
+Nó mảnh như sợi tóc. Nó nằm ngay dưới lớp vỏ vàng, nơi ánh sáng và bóng tối giao nhau. Và nó đang lớn dần lên, từng chút một, theo nhịp tim của cả ba vị Thần.
+
+Chương 25 bắt đầu từ tiếng nứt ấy.`;
+
+const DEFAULT_SETTINGS = {
+  apiKey: '',
+  bible: DEFAULT_BIBLE,
+  pin: DEFAULT_PIN,
+  fontSize: 19,
+  lineHeight: 1.85,
+  font: 'serif',
+  volume: 0.7,
+  track: 0,
+  shuffle: false,
+  repeat: 'off',
+  fbProject: '',
+  fbKey: ''
+};
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+let storageWarned = false;
+const store = {
+  get(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw == null) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  },
+  has(key) {
+    try { return localStorage.getItem(key) != null; } catch (e) { return false; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) {
+      if (!storageWarned) {
+        storageWarned = true;
+        toast('Bộ nhớ trình duyệt đã đầy. Hãy xuất .json để sao lưu.', 'err', 7000);
+      }
+      return false;
+    }
+  }
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let state = null;
+const el = {};
+let ui = {};
+
+function makeSeedChapter() {
+  return {
+    id: 'seed-ch24', number: 24, title: 'Điểm Khởi Đầu', recap: true,
+    content: SEED_TEXT, createdAt: 0
+  };
+}
+
+function sanitizeChapters(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(c => c && typeof c === 'object' && typeof c.content === 'string' && Number.isFinite(Number(c.number)))
+    .map(c => {
+      const n = Math.max(1, Math.floor(Number(c.number)));
+      return {
+        id: String(c.id || ('ch-' + n + '-' + Math.random().toString(36).slice(2, 7))),
+        number: n,
+        title: String(c.title || ('Chương ' + n)).slice(0, 140),
+        content: String(c.content),
+        recap: !!c.recap,
+        createdAt: Number(c.createdAt) || 0,
+        updatedAt: Number(c.updatedAt) || 0
+      };
+    })
+    .sort((a, b) => a.number - b.number || String(a.createdAt).localeCompare(String(b.createdAt)));
+}
+
+function sanitizeMemory(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(m => m && typeof m === 'object' && typeof m.summary === 'string')
+    .map(m => ({
+      chapter: Math.max(0, Math.floor(Number(m.chapter) || 0)),
+      title: String(m.title || ''),
+      summary: String(m.summary),
+      createdAt: Number(m.createdAt) || 0,
+      pending: !!m.pending
+    }));
+}
+
+function loadState() {
+  const rawSettings = store.get(LS.settings, null);
+  const settings = Object.assign({}, DEFAULT_SETTINGS, rawSettings && typeof rawSettings === 'object' ? rawSettings : {});
+  settings.fontSize = clamp(Math.round(Number(settings.fontSize) || 19), 16, 22);
+  settings.lineHeight = clamp(Number(settings.lineHeight) || 1.85, 1.6, 2.05);
+  settings.volume = Number.isFinite(Number(settings.volume)) ? clamp(Number(settings.volume), 0, 1) : 0.7;
+  settings.track = Number.isFinite(Number(settings.track)) ? clamp(Math.floor(Number(settings.track)), 0, TRACKS.length - 1) : 0;
+  settings.font = settings.font === 'sans' ? 'sans' : 'serif';
+  settings.repeat = ['off', 'all', 'one'].includes(settings.repeat) ? settings.repeat : 'off';
+  settings.shuffle = !!settings.shuffle;
+  settings.apiKey = String(settings.apiKey || '');
+  settings.pin = String(settings.pin || DEFAULT_PIN);
+  settings.fbProject = String(settings.fbProject || '');
+  settings.fbKey = String(settings.fbKey || '');
+  if (!settings.bible || !String(settings.bible).trim()) settings.bible = DEFAULT_BIBLE;
+
+  const hadChapters = store.has(LS.chapters);
+  const hadMemory = store.has(LS.memory);
+  let chapters = store.get(LS.chapters, null);
+  chapters = sanitizeChapters(chapters);
+  if (!chapters.length) chapters = [makeSeedChapter()];
+
+  let memory = store.get(LS.memory, null);
+  memory = sanitizeMemory(memory);
+  if (!hadMemory) memory = SEED_MEMORY.map(m => Object.assign({}, m));
+
+  const storedUi = store.get(LS.ui, {}) || {};
+  const uiState = {
+    currentId: typeof storedUi.currentId === 'string' ? storedUi.currentId : null,
+    scrolls: storedUi.scrolls && typeof storedUi.scrolls === 'object' ? storedUi.scrolls : {}
+  };
+  if (!chapters.some(c => c.id === uiState.currentId)) uiState.currentId = chapters[chapters.length - 1].id;
+
+  state = { settings, chapters, memory, ui: uiState };
+
+  if (!hadChapters) saveChapters();
+  if (!hadMemory) saveMemory();
+}
+
+function saveSettings() { store.set(LS.settings, state.settings); }
+function saveChapters() { store.set(LS.chapters, state.chapters); }
+function saveMemory() { store.set(LS.memory, state.memory); }
+function saveUi() { store.set(LS.ui, state.ui); }
+
+let settingsSaveTimer = null;
+function scheduleSettingsSave() {
+  clearTimeout(settingsSaveTimer);
+  settingsSaveTimer = setTimeout(saveSettings, 350);
+}
+
+/* =========================================================
+   DOM CACHE
+   ========================================================= */
+function cacheEls() {
+  const ids = [
+    'reader', 'readingProgress', 'chapterKicker', 'chapterTitle', 'chapterMeta', 'article',
+    'navIndex', 'btnPrev', 'btnNext', 'chapterList', 'chapterCount', 'railHint',
+    'directorNote', 'btnGenerate', 'btnRewrite', 'nextChapterPill', 'directorHint',
+    'apiKey', 'keyDot', 'keyStatus', 'btnToggleKey', 'memoryList', 'memoryCount',
+    'btnClearMemory', 'player', 'playerNow', 'playerTitle', 'playerSub', 'playerTime',
+    'btnPlay', 'btnPlaylist', 'btnNextTrack', 'btnPrevTrack', 'btnShuffle', 'btnRepeat',
+    'btnVol', 'volume', 'volLabel', 'sheetNow', 'sheetTitle', 'sheetSub', 'trackList',
+    'volume2', 'volLabel2', 'btnVol2', 'btnShuffle2', 'btnRepeat2', 'repeatLabel', 'btnSheetPlay',
+    'typeSize', 'typeSizeLabel', 'segLh', 'segFont', 'typePreview', 'typeLhLabel', 'typeFontLabel',
+    'bibleText', 'bibleCount', 'btnBibleSave', 'btnBibleReset', 'fbProject', 'fbKey', 'fbPin',
+    'syncStatus', 'btnCloudPush', 'btnCloudPull', 'genOverlay', 'genTitle', 'genStage',
+    'genModel', 'btnCancelGen', 'toasts', 'scrim', 'libraryPanel', 'studioPanel',
+    'importFile', 'btnExportTxt', 'btnExportTxt2', 'btnExportTxt3', 'btnExportJson',
+    'btnExportJson2', 'btnExportJson3', 'btnImport', 'btnResetData', 'brandHome',
+    'btnLibrary', 'btnStudio', 'btnSettings', 'btnType', 'btnBible', 'btnSync', 'btnSync2',
+    'btnNewChapter', 'directorChips', 'settingsModal', 'typeModal', 'musicModal', 'syncModal',
+    'bibleModal'
+  ];
+  ids.forEach(id => { el[id] = document.getElementById(id); });
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+function toast(message, type = '', duration = 3600) {
+  if (!el.toasts) return;
+  const node = document.createElement('div');
+  node.className = 'toast' + (type ? ' toast--' + type : '');
+  node.textContent = message;
+  el.toasts.appendChild(node);
+  setTimeout(() => {
+    node.classList.add('is-out');
+    setTimeout(() => node.remove(), 240);
+  }, duration);
+}
+
+/* =========================================================
+   CONTENT RENDERING
+   ========================================================= */
+function normalizeCinema(label) {
+  return String(label).replace(/\s*[-–—]\s*/g, ' – ').replace(/\s+/g, ' ').trim().toUpperCase();
+}
+function cinemaType(label) {
+  const l = label.toLowerCase();
+  if (l.includes('kết') || l.includes('ket thuc')) return 'close';
+  if (l.includes('mở') || l.includes('mo dau')) return 'open';
+  return 'scene';
+}
+function inlineMarkup(text) {
+  let s = escapeHtml(text);
+  s = s.replace(/\*\*([^*\n]{1,240})\*\*/g, '<strong>$1</strong>');
+  return s;
+}
+function renderContent(text) {
+  const raw = String(text || '').replace(/\r\n?/g, '\n').trim();
+  if (!raw) return '<p class="p">Chưa có nội dung.</p>';
+  const lines = raw.split('\n');
+  const out = [];
+  let buf = [];
+  let paragraphCount = 0;
+
+  const flush = () => {
+    if (!buf.length) return;
+    const p = buf.join('\n').trim();
+    buf = [];
+    if (!p) return;
+    const isDialogue = /^[—–-]\s?/.test(p);
+    const isLead = paragraphCount === 0 && !isDialogue;
+    paragraphCount++;
+    const cls = 'p' + (isLead ? ' lead' : '') + (isDialogue ? ' dialogue' : '');
+    out.push('<p class="' + cls + '">' + inlineMarkup(p).replace(/\n/g, '<br>') + '</p>');
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const t = rawLine.trim();
+    if (!t) { flush(); continue; }
+
+    const cine = t.match(/^\[\s*(CINEMA[^\]]*?|CHUYỂN CẢNH)\s*\]$/i);
+    if (cine) {
+      flush();
+      const label = normalizeCinema(cine[1]);
+      const type = cinemaType(label);
+      out.push('<div class="cine cine--' + type + '"><span class="cine__line"></span><span class="cine__label">' + escapeHtml(label) + '</span><span class="cine__line"></span></div>');
+      continue;
+    }
+    if (/^(?:\*{3,}|—{3,}|-{3,}|•{3,})$/.test(t)) {
+      flush();
+      out.push('<div class="scene-break" aria-hidden="true">✦ ✦ ✦</div>');
+      continue;
+    }
+    buf.push(rawLine.replace(/^#{1,4}\s+/, ''));
+  }
+  flush();
+  return out.join('');
+}
+
+/* =========================================================
+   RENDER: CHAPTERS
+   ========================================================= */
+function currentChapter() {
+  return state.chapters.find(c => c.id === state.ui.currentId) || state.chapters[state.chapters.length - 1] || null;
+}
+function latestChapter() {
+  return state.chapters[state.chapters.length - 1] || null;
+}
+function maxChapterNumber() {
+  return state.chapters.reduce((m, c) => Math.max(m, c.number), 0);
+}
+function chapterIndex(id) {
+  return state.chapters.findIndex(c => c.id === id);
+}
+
+function renderChapters() {
+  const activeId = state.ui.currentId;
+  const sorted = [...state.chapters].sort((a, b) => b.number - a.number || b.createdAt - a.createdAt);
+  el.chapterCount.textContent = String(state.chapters.length);
+  el.chapterList.innerHTML = sorted.map(ch => {
+    const words = countWords(ch.content);
+    const active = ch.id === activeId;
+    const badge = ch.recap ? '<span class="chapter__badge">HỒI TƯỞNG</span>' : '';
+    const meta = words.toLocaleString('vi-VN') + ' từ · ' + (ch.createdAt ? fmtDate(ch.createdAt) : 'bản gốc');
+    return '<button class="chapter' + (active ? ' is-active' : '') + '" data-chapter="' + escapeHtml(ch.id) + '" aria-current="' + (active ? 'true' : 'false') + '">'
+      + '<span class="chapter__top"><span class="chapter__num">Chương ' + ch.number + '</span>' + badge + '</span>'
+      + '<span class="chapter__title">' + escapeHtml(ch.title) + '</span>'
+      + '<span class="chapter__meta">' + escapeHtml(meta) + '</span>'
+      + '</button>';
+  }).join('');
+  const nextNum = maxChapterNumber() + 1;
+  el.railHint.textContent = 'Chương ' + nextNum + ' sẽ nối tiếp điểm dừng của Chương ' + maxChapterNumber() + '.';
+  el.nextChapterPill.textContent = 'Chương ' + nextNum;
+  const activeNode = el.chapterList.querySelector('.is-active');
+  if (activeNode) {
+    try { activeNode.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+}
+
+function renderReader() {
+  const ch = currentChapter();
+  if (!ch) return;
+  const words = countWords(ch.content);
+  const minutes = Math.max(1, Math.round(words / 220));
+  const kicker = 'Chương ' + ch.number + (ch.recap ? ' · Hồi tưởng' : ' · SS2');
+  el.chapterKicker.textContent = kicker;
+  el.chapterTitle.textContent = ch.title;
+  const metaParts = [words.toLocaleString('vi-VN') + ' từ', '~' + minutes + ' phút đọc'];
+  if (ch.createdAt) metaParts.push(fmtDate(ch.createdAt));
+  metaParts.push(ch.recap ? 'Tóm tắt chuyển hồi' : 'Đồng sáng tác AI');
+  el.chapterMeta.innerHTML = metaParts.map(p => '<span>' + escapeHtml(p) + '</span>').join('');
+
+  el.article.classList.toggle('font-sans', state.settings.font === 'sans');
+  el.article.innerHTML = renderContent(ch.content);
+
+  const idx = chapterIndex(ch.id);
+  el.btnPrev.disabled = idx <= 0;
+  el.btnNext.disabled = idx < 0 || idx >= state.chapters.length - 1;
+  el.navIndex.textContent = (idx + 1) + ' / ' + state.chapters.length;
+
+  const latest = latestChapter();
+  const isLatest = latest && latest.id === ch.id;
+  el.btnRewrite.disabled = !!ch.recap;
+  el.btnRewrite.title = ch.recap ? 'Chương hồi tưởng không thể viết lại' : 'Viết lại chương này';
+  el.directorHint.textContent = isLatest
+    ? 'AI sẽ viết 1.500–2.500 từ, nối liền trí nhớ cốt truyện và quy tắc xưng hô.'
+    : 'Bạn đang xem chương cũ. Chương mới sẽ nối tiếp Chương ' + latest.number + ' — “' + latest.title + '”.';
+
+  document.title = 'Chương ' + ch.number + ' · ' + ch.title + ' — Three Gods SS2';
+
+  requestAnimationFrame(() => {
+    const ratio = Number(state.ui.scrolls[ch.id] || 0);
+    const previousBehavior = el.reader.style.scrollBehavior;
+    el.reader.style.scrollBehavior = 'auto';
+    const max = el.reader.scrollHeight - el.reader.clientHeight;
+    el.reader.scrollTop = max > 0 ? clamp(ratio, 0, 1) * max : 0;
+    el.reader.style.scrollBehavior = previousBehavior;
+    updateProgress();
+  });
+}
+
+/* =========================================================
+   RENDER: STUDIO / MEMORY
+   ========================================================= */
+function renderKeyStatus() {
+  const has = !!state.settings.apiKey.trim();
+  el.keyDot.classList.toggle('is-on', has);
+  el.keyDot.title = has ? 'Đã lưu key' : 'Chưa có key';
+  el.keyStatus.textContent = has ? 'Key đã lưu trên thiết bị này.' : 'Chưa có key. Tạo key miễn phí tại Google AI Studio.';
+}
+function memoryLabel(m) {
+  if (m.chapter > 0) return 'Chương ' + m.chapter + (m.title ? ' · ' + m.title : '');
+  return m.title || 'Nền cốt truyện';
+}
+function renderMemory() {
+  el.memoryCount.textContent = String(state.memory.length);
+  if (!state.memory.length) {
+    el.memoryList.innerHTML = '<p class="mem__empty">Chưa có trí nhớ. AI sẽ tự tạo sau chương đầu tiên.</p>';
+    return;
+  }
+  const items = [...state.memory].slice(-8).reverse();
+  el.memoryList.innerHTML = items.map(m => {
+    return '<div class="mem" title="Nhấn để mở rộng">'
+      + '<div class="mem__label">' + escapeHtml(memoryLabel(m)) + (m.pending ? ' · đang tinh chỉnh' : '') + '</div>'
+      + '<div class="mem__text">' + escapeHtml(m.summary) + '</div>'
+      + '</div>';
+  }).join('');
+}
+function renderStudio() {
+  renderKeyStatus();
+  renderMemory();
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+function applyType() {
+  document.documentElement.style.setProperty('--fs', state.settings.fontSize + 'px');
+  document.documentElement.style.setProperty('--lh', String(state.settings.lineHeight));
+  el.article.classList.toggle('font-sans', state.settings.font === 'sans');
+  const label = state.settings.fontSize + 'px';
+  if (el.typeSizeLabel) el.typeSizeLabel.textContent = label;
+}
+function lhLabel(v) {
+  if (v <= 1.65) return 'Gọn';
+  if (v >= 1.95) return 'Rộng';
+  return 'Thoáng';
+}
+function syncTypeUI() {
+  el.typeSize.value = String(state.settings.fontSize);
+  el.typeSizeLabel.textContent = state.settings.fontSize + 'px';
+  el.typeLhLabel.textContent = lhLabel(state.settings.lineHeight);
+  el.typeFontLabel.textContent = state.settings.font === 'sans' ? 'Sans hiện đại' : 'Serif văn học';
+  $$('button', el.segLh).forEach(b => b.classList.toggle('is-on', Math.abs(Number(b.dataset.lh) - state.settings.lineHeight) < 0.01));
+  $$('button', el.segFont).forEach(b => b.classList.toggle('is-on', b.dataset.font === state.settings.font));
+  el.typePreview.style.fontSize = state.settings.fontSize + 'px';
+  el.typePreview.style.lineHeight = String(state.settings.lineHeight);
+  el.typePreview.style.fontFamily = state.settings.font === 'sans' ? 'var(--sans)' : 'var(--serif)';
+}
+
+/* =========================================================
+   PROGRESS / NAVIGATION
+   ========================================================= */
+let scrollTick = false;
+function updateProgress() {
+  const max = el.reader.scrollHeight - el.reader.clientHeight;
+  const ratio = max > 0 ? clamp(el.reader.scrollTop / max, 0, 1) : 0;
+  el.readingProgress.style.transform = 'scaleX(' + ratio + ')';
+  const ch = currentChapter();
+  if (ch) state.ui.scrolls[ch.id] = ratio;
+}
+function switchChapter(id) {
+  if (!state.chapters.some(c => c.id === id) || state.ui.currentId === id) {
+    closeDrawers();
+    return;
+  }
+  updateProgress();
+  state.ui.currentId = id;
+  saveUi();
+  renderChapters();
+  renderReader();
+  closeDrawers();
+}
+function navigateChapter(dir) {
+  const idx = chapterIndex(state.ui.currentId);
+  const next = state.chapters[idx + dir];
+  if (next) switchChapter(next.id);
+}
+
+/* =========================================================
+   DRAWERS / MODALS
+   ========================================================= */
+let lastFocused = null;
+function drawerOpen() {
+  return el.libraryPanel.classList.contains('is-open') || el.studioPanel.classList.contains('is-open');
+}
+function openDrawer(name) {
+  closeDrawers();
+  const panel = name === 'studio' ? el.studioPanel : el.libraryPanel;
+  panel.classList.add('is-open');
+  el.scrim.classList.add('is-on');
+  (name === 'studio' ? el.btnStudio : el.btnLibrary).setAttribute('aria-expanded', 'true');
+  document.body.classList.add('drawer-opened');
+}
+function closeDrawers() {
+  el.libraryPanel.classList.remove('is-open');
+  el.studioPanel.classList.remove('is-open');
+  el.scrim.classList.remove('is-on');
+  el.btnLibrary.setAttribute('aria-expanded', 'false');
+  el.btnStudio.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('drawer-opened');
+}
+function toggleDrawer(name) {
+  const panel = name === 'studio' ? el.studioPanel : el.libraryPanel;
+  if (panel.classList.contains('is-open')) closeDrawers();
+  else openDrawer(name);
+}
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  closeDrawers();
+  lastFocused = document.activeElement;
+  modal.hidden = false;
+  const focusTarget = modal.querySelector('input:not([type=file]), textarea') || modal.querySelector('button:not([data-close])');
+  if (focusTarget) setTimeout(() => { try { focusTarget.focus({ preventScroll: true }); } catch (e) {} }, 70);
+}
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  if (lastFocused && document.contains(lastFocused)) {
+    try { lastFocused.focus({ preventScroll: true }); } catch (e) {}
+  }
+}
+function closeTopModal() {
+  const modals = $$('.modal:not([hidden])');
+  if (!modals.length) return false;
+  closeModal(modals[modals.length - 1].id);
+  return true;
+}
+
+/* =========================================================
+   FIREBASE / AI / AUDIO  (part 2)
+   ========================================================= */
+/* =========================================================
+   AUDIO PLAYER
+   ========================================================= */
+const audio = new Audio();
+audio.preload = 'metadata';
+audio.setAttribute('playsinline', '');
+let actx = null;
+let gainNode = null;
+let audioGraphTried = false;
+let audioFallback = false;
+let lastVolume = 0.7;
+let audioErrShown = false;
+
+function setIcon(btn, id) {
+  if (!btn) return;
+  const use = btn.querySelector('use');
+  if (use) use.setAttribute('href', '#' + id);
+}
+function currentTrack() {
+  return TRACKS[state.settings.track] || TRACKS[0];
+}
+function trackSrc(t) {
+  return encodeURI(t.file);
+}
+function initAudio() {
+  lastVolume = state.settings.volume > 0 ? state.settings.volume : 0.7;
+  renderTrackList();
+  bindAudioEvents();
+  applyVolume(state.settings.volume, false);
+  loadTrack(state.settings.track, false);
+  renderPlayerState();
+}
+function bindAudioEvents() {
+  audio.addEventListener('play', renderPlayerState);
+  audio.addEventListener('pause', renderPlayerState);
+  audio.addEventListener('ended', handleTrackEnded);
+  audio.addEventListener('playing', () => { audioErrShown = false; renderPlayerState(); });
+  audio.addEventListener('timeupdate', updateTimeLabel);
+  audio.addEventListener('loadedmetadata', () => { updateTimeLabel(); renderPlayerState(); });
+  audio.addEventListener('error', () => {
+    if (!audioErrShown) {
+      audioErrShown = true;
+      toast('Không tải được “' + currentTrack().title + '”. Kiểm tra file trong ./file_mp3/.', 'err', 7000);
+    }
+    renderPlayerState();
+  });
+}
+function renderTrackList() {
+  const active = state.settings.track;
+  el.trackList.innerHTML = TRACKS.map((t, i) => {
+    const cls = 'track' + (i === active ? ' is-active is-playing' : '');
+    return '<button class="' + cls + '" data-track="' + i + '">'
+      + '<span class="track__idx">' + String(i + 1).padStart(2, '0') + '</span>'
+      + '<span class="track__body"><span class="track__title">' + escapeHtml(t.title) + '</span>'
+      + '<span class="track__meta">' + escapeHtml(t.tag) + ' · ' + escapeHtml(t.file.split('/').pop()) + '</span></span>'
+      + '<span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span>'
+      + '</button>';
+  }).join('');
+  updateTrackStates();
+}
+function updateTrackStates() {
+  if (!el.trackList) return;
+  const nodes = $$('.track', el.trackList);
+  nodes.forEach((node, i) => {
+    const isActive = i === state.settings.track;
+    node.classList.toggle('is-active', isActive);
+    node.classList.toggle('is-playing', isActive && !audio.paused);
+  });
+}
+function updateTimeLabel() {
+  if (!el.playerTime) return;
+  const total = Number.isFinite(audio.duration) && audio.duration > 0 ? fmtTime(audio.duration) : '0:00';
+  el.playerTime.textContent = fmtTime(audio.currentTime) + ' / ' + total;
+}
+function renderPlayerState() {
+  const t = currentTrack();
+  const playing = !audio.paused && !audio.ended;
+  if (el.playerTitle) el.playerTitle.textContent = t.title;
+  if (el.playerSub) el.playerSub.textContent = t.tag + ' · ' + (state.settings.track + 1) + '/' + TRACKS.length + (playing ? ' · đang phát' : '');
+  if (el.sheetTitle) el.sheetTitle.textContent = t.title;
+  if (el.sheetSub) el.sheetSub.textContent = playing ? 'Đang phát · ' + t.tag : t.tag + ' · nhấn phát để bắt đầu';
+  if (el.sheetNow) el.sheetNow.classList.toggle('is-playing', playing);
+  if (el.player) el.player.classList.toggle('is-playing', playing);
+  setIcon(el.btnPlay, playing ? 'i-pause' : 'i-play');
+  setIcon(el.btnSheetPlay, playing ? 'i-pause' : 'i-play');
+  if (el.btnPlay) el.btnPlay.setAttribute('aria-label', playing ? 'Tạm dừng nhạc' : 'Phát nhạc');
+
+  const shuffle = !!state.settings.shuffle;
+  [el.btnShuffle, el.btnShuffle2].forEach(b => {
+    if (!b) return;
+    b.classList.toggle('is-on', shuffle);
+    b.setAttribute('aria-pressed', shuffle ? 'true' : 'false');
+  });
+  const repeat = state.settings.repeat;
+  const repeatLabel = repeat === 'one' ? 'Lặp: một bài' : repeat === 'all' ? 'Lặp: tất cả' : 'Lặp: tắt';
+  if (el.btnRepeat) {
+    el.btnRepeat.classList.toggle('is-on', repeat !== 'off');
+    el.btnRepeat.classList.toggle('mode-one', repeat === 'one');
+    el.btnRepeat.title = repeatLabel;
+    el.btnRepeat.setAttribute('aria-label', repeatLabel);
+  }
+  if (el.btnRepeat2) el.btnRepeat2.classList.toggle('is-on', repeat !== 'off');
+  if (el.repeatLabel) el.repeatLabel.textContent = repeatLabel;
+  volumeUI();
+  updateTrackStates();
+}
+function volumeUI() {
+  const pct = Math.round(state.settings.volume * 100);
+  [el.volume, el.volume2].forEach(input => {
+    if (!input) return;
+    if (Number(input.value) !== pct) input.value = String(pct);
+    input.style.setProperty('--fill', pct + '%');
+  });
+  if (el.volLabel) el.volLabel.textContent = pct + '%';
+  if (el.volLabel2) el.volLabel2.textContent = pct + '%';
+  const muted = pct === 0;
+  setIcon(el.btnVol, muted ? 'i-mute' : 'i-volume');
+  setIcon(el.btnVol2, muted ? 'i-mute' : 'i-volume');
+  if (el.btnVol) el.btnVol.setAttribute('aria-label', muted ? 'Bật tiếng' : 'Tắt tiếng');
+  if (el.btnVol2) el.btnVol2.setAttribute('aria-label', muted ? 'Bật tiếng' : 'Tắt tiếng');
+}
+function initAudioGraph() {
+  if (audioGraphTried) return;
+  audioGraphTried = true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { audioFallback = true; try { audio.volume = state.settings.volume; } catch (e) {} return; }
+  try {
+    actx = new AC();
+    gainNode = actx.createGain();
+    const source = actx.createMediaElementSource(audio);
+    source.connect(gainNode);
+    gainNode.connect(actx.destination);
+    gainNode.gain.value = state.settings.volume;
+    audio.volume = 1;
+  } catch (e) {
+    audioFallback = true;
+    try { audio.volume = state.settings.volume; } catch (err) {}
+  }
+}
+function applyVolume(value, persist = true) {
+  const v = clamp(Number(value), 0, 1);
+  const previous = state.settings.volume;
+  state.settings.volume = v;
+  if (v > 0) lastVolume = v;
+  else if (previous > 0) lastVolume = previous;
+  if (gainNode && actx) {
+    try { gainNode.gain.value = v; } catch (e) {}
+  } else {
+    try { audio.volume = v; } catch (e) {}
+  }
+  volumeUI();
+  if (persist) saveSettings();
+}
+function loadTrack(index, autoplay) {
+  const n = TRACKS.length;
+  const i = ((Math.floor(index) % n) + n) % n;
+  const changed = i !== state.settings.track;
+  state.settings.track = i;
+  saveSettings();
+  if (changed || !audio.src) {
+    audio.src = trackSrc(TRACKS[i]);
+    audio.load();
+  }
+  if (el.playerTime) el.playerTime.textContent = '0:00 / 0:00';
+  renderPlayerState();
+  if (autoplay) playAudio();
+}
+function playAudio() {
+  if (!audio.src) loadTrack(state.settings.track, false);
+  initAudioGraph();
+  if (actx && actx.state === 'suspended') {
+    actx.resume().catch(() => {});
+  }
+  const p = audio.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(err => {
+      if (err && err.name === 'NotAllowedError') {
+        toast('Safari cần một cú chạm trực tiếp để phát nhạc. Hãy nhấn ▶.', 'err', 5200);
+      } else {
+        toast('Không phát được file nhạc. Kiểm tra thư mục ./file_mp3/.', 'err', 6000);
+      }
+    });
+  }
+}
+function togglePlay() {
+  if (audio.paused) playAudio();
+  else audio.pause();
+}
+function randomOtherTrack() {
+  if (TRACKS.length < 2) return state.settings.track;
+  let i = state.settings.track;
+  while (i === state.settings.track) i = Math.floor(Math.random() * TRACKS.length);
+  return i;
+}
+function nextTrack(auto) {
+  const wasPlaying = !audio.paused;
+  const idx = state.settings.shuffle ? randomOtherTrack() : (state.settings.track + 1) % TRACKS.length;
+  loadTrack(idx, !!auto || wasPlaying);
+}
+function prevTrack() {
+  if (audio.currentTime > 3) {
+    audio.currentTime = 0;
+    updateTimeLabel();
+    if (audio.paused) playAudio();
+    return;
+  }
+  const wasPlaying = !audio.paused;
+  loadTrack((state.settings.track - 1 + TRACKS.length) % TRACKS.length, wasPlaying);
+}
+function handleTrackEnded() {
+  if (state.settings.repeat === 'one') {
+    audio.currentTime = 0;
+    playAudio();
+    return;
+  }
+  if (state.settings.shuffle) {
+    loadTrack(randomOtherTrack(), true);
+    return;
+  }
+  const isLast = state.settings.track === TRACKS.length - 1;
+  if (isLast && state.settings.repeat !== 'all') {
+    renderPlayerState();
+    return;
+  }
+  loadTrack((state.settings.track + 1) % TRACKS.length, true);
+}
+function toggleShuffle() {
+  state.settings.shuffle = !state.settings.shuffle;
+  saveSettings();
+  renderPlayerState();
+}
+function cycleRepeat() {
+  const order = { off: 'all', all: 'one', one: 'off' };
+  state.settings.repeat = order[state.settings.repeat] || 'off';
+  saveSettings();
+  renderPlayerState();
+}
+function toggleMute() {
+  if (state.settings.volume > 0) applyVolume(0);
+  else applyVolume(lastVolume || 0.7);
+}
+
+/* =========================================================
+   GEMINI CO-WRITER
+   ========================================================= */
+class FatalApiError extends Error {}
+
+function getApiKey() {
+  return state.settings.apiKey.trim();
+}
+function humanApiError(status, message) {
+  if (/API key not valid/i.test(message)) return 'API Key không hợp lệ. Hãy kiểm tra lại key Gemini.';
+  if (status === 400) return message ? 'Yêu cầu không hợp lệ: ' + message : 'Yêu cầu không hợp lệ (400).';
+  if (status === 401) return 'Key chưa được xác thực (401).';
+  if (status === 403) return 'Key bị từ chối quyền hoặc API chưa bật (403).';
+  if (status === 429) return 'Đã chạm giới hạn của model (429). Thử lại sau ít phút hoặc đổi key.';
+  if (status === 404) return 'Không tìm thấy model trên API (404).';
+  if (status >= 500) return 'Máy chủ Gemini đang lỗi (' + status + '). Thử lại sau.';
+  return message || ('Gemini trả về lỗi ' + status + '.');
+}
+
+async function callGemini(prompt, options) {
+  const opts = options || {};
+  const key = getApiKey();
+  if (!key) throw new FatalApiError('Chưa có Gemini API Key. Hãy nhập key trong AI Studio.');
+  let models = MODELS.slice();
+  if (opts.preferred && models.includes(opts.preferred)) {
+    models = [opts.preferred].concat(models.filter(m => m !== opts.preferred));
+  }
+  const maxOutputTokens = opts.maxOutputTokens || 4096;
+  const temperature = typeof opts.temperature === 'number' ? opts.temperature : 0.92;
+  let lastErr = null;
+
+  for (let mi = 0; mi < models.length; mi++) {
+    const model = models[mi];
+    const externalSignal = opts.signal;
+    if (externalSignal && externalSignal.aborted) {
+      const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
+    }
+    if (opts.onAttempt) opts.onAttempt(model, mi);
+
+    const ctrl = new AbortController();
+    let timedOut = false;
+    const onExternalAbort = () => ctrl.abort();
+    if (externalSignal) externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, 150000);
+
+    try {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+        encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+      const body = {
+        systemInstruction: { parts: [{ text: state.settings.bible }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature,
+          topP: 0.95,
+          maxOutputTokens
+        },
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
+        ]
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: ctrl.signal
+      });
+
+      if (externalSignal && externalSignal.aborted) {
+        const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
+      }
+
+      if (!res.ok) {
+        let raw = '';
+        try { raw = await res.text(); } catch (e) {}
+        let msg = '';
+        try { const j = JSON.parse(raw); msg = (j.error && j.error.message) || ''; } catch (e) {}
+        const info = humanApiError(res.status, msg);
+        if (res.status === 400 && /model|not found|unsupported|does not exist|not supported/i.test(msg)) {
+          lastErr = new Error(info);
+          continue;
+        }
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          throw new FatalApiError(info);
+        }
+        lastErr = new Error(info);
+        continue;
+      }
+
+      let data;
+      try { data = await res.json(); }
+      catch (e) { lastErr = new Error('Gemini trả về dữ liệu không đọc được.'); continue; }
+
+      const feedback = data.promptFeedback || {};
+      if (feedback.blockReason) {
+        throw new FatalApiError('Nội dung bị bộ lọc an toàn chặn (' + feedback.blockReason + '). Hãy thử viết lại chỉ đạo nhẹ hơn.');
+      }
+      const cand = data.candidates && data.candidates[0];
+      if (!cand) {
+        lastErr = new Error('Gemini không trả về kết quả. Thử lại giúp mình nhé.');
+        continue;
+      }
+      const text = (cand.content && cand.content.parts ? cand.content.parts : [])
+        .map(p => p.text || '').join('').trim();
+      if (!text) {
+        const fr = cand.finishReason || '';
+        if (fr === 'SAFETY' || fr === 'PROHIBITED_CONTENT') {
+          throw new FatalApiError('Model chặn nội dung chương này (' + fr + '). Hãy chỉnh chỉ đạo rồi thử lại.');
+        }
+        lastErr = new Error(fr === 'MAX_TOKENS' ? 'Model hết token trước khi viết nội dung. Thử lại.' : 'Model trả về nội dung rỗng.');
+        continue;
+      }
+      return { text: text, model: model, finishReason: cand.finishReason || '' };
+    } catch (err) {
+      if (externalSignal && externalSignal.aborted) {
+        const e = new Error('Đã huỷ.'); e.name = 'AbortError'; throw e;
+      }
+      if (err instanceof FatalApiError) throw err;
+      if (timedOut) { lastErr = new Error('Gemini phản hồi quá lâu (150 giây). Thử lại hoặc đổi mạng.'); continue; }
+      if (err && err.name === 'AbortError') { lastErr = new Error('Kết nối Gemini bị ngắt.'); continue; }
+      lastErr = new Error('Không kết nối được Gemini. Kiểm tra mạng và thử lại.');
+    } finally {
+      clearTimeout(timer);
+      if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+    }
+  }
+  if (lastErr) throw lastErr;
+  throw new Error('Không thể gọi Gemini. Hãy thử lại.');
+}
+
+function memoryContext(excludeChapter) {
+  const base = state.memory.filter(m => m.chapter === 0);
+  const recent = state.memory.filter(m => m.chapter > 0 && m.chapter !== excludeChapter).slice(-11);
+  const list = base.concat(recent);
+  if (!list.length) return 'Chưa có bản ghi. Hãy bám sát Story Bible và trạng thái mở màn.';
+  return list.map(m => {
+    const label = m.chapter > 0 ? 'Chương ' + m.chapter + (m.title ? ' – ' + m.title : '') : (m.title || 'Nền cốt truyện');
+    return '• ' + label + ':\n' + m.summary;
+  }).join('\n\n');
+}
+function tailOf(text, n) {
+  const t = String(text || '');
+  return t.length > n ? '…' + t.slice(-n) : t;
+}
+function buildNextPrompt(targetNumber, note) {
+  const latest = latestChapter();
+  return '[NHIỆM VỤ]\nViết CHƯƠNG ' + targetNumber + ' — chương tiếp theo ngay sau Chương ' + latest.number + ' (“' + latest.title + '”) của bộ truyện “Three Gods & The God\'s Heart — SS2”.\n'
+    + 'Đây là bản thảo chính thức để độc giả đọc, không phải bản nháp.\n\n'
+    + '[TRÍ NHỚ CỐT TRUYỆN — BẮT BUỘC TUÂN THỦ]\n' + memoryContext(0) + '\n\n'
+    + '[ĐOẠN KẾT CHƯƠNG ' + latest.number + ']\n"""\n' + tailOf(latest.content, 2800) + '\n"""\n\n'
+    + '[CHỈ ĐẠO CỦA TÁC GIẢ]\n' + (note || 'Không có chỉ đạo riêng. Hãy tự phát triển mạch truyện, đẩy xung đột lên cao và giữ nguyên các bí mật đã khóa.') + '\n\n'
+    + '[YÊU CẦU]\n'
+    + '- Độ dài 1.500–2.500 từ tiếng Việt (không tính tiêu đề). Viết đủ dài, đủ cảnh, không tóm tắt.\n'
+    + '- Mở đầu bằng [CINEMA – MỞ ĐẦU]. Dùng 3–5 cảnh, chuyển cảnh bằng [CHUYỂN CẢNH]. Kết bằng [CINEMA – KẾT THÚC CHƯƠNG] và một móc câu mạnh.\n'
+    + '- Hành động điện ảnh: góc máy, nhịp cắt, âm thanh, va chạm; nội tâm ngắn; thoại sắc và đúng người.\n'
+    + '- Tuân thủ tuyệt đối quy tắc xưng hô, năng lực, trạng thái thương tích và các bí mật ở Story Bible.\n'
+    + '- Tiếp nối trực tiếp mạch đang diễn ra: trận ba Thần trên Đấu Trường Thiên Không và nhóm Hạ Nhi lần theo dấu Nguyệt.\n'
+    + '- KHÔNG tiết lộ quá khứ thật của Bảo, KHÔNG tiết lộ toàn bộ kế hoạch rút lui của Hắc Hội, KHÔNG giải thích vết nứt Trái Tim Thần.\n'
+    + '- Không dùng markdown ngoài **nhấn mạnh**. Không chèn ghi chú, không tóm tắt ngoài truyện.\n'
+    + '- Kết thúc trọn cảnh, không bỏ lửng câu.\n\n'
+    + '[ĐỊNH DẠNG ĐẦU RA]\n'
+    + 'Dòng 1: TIÊU ĐỀ: <tên chương ngắn, gợi hình, không kèm số chương>\n'
+    + 'Dòng 2: ---\n'
+    + 'Từ dòng 3: chính văn.';
+}
+function buildRewritePrompt(chapter, note) {
+  return '[NHIỆM VỤ]\nViết lại CHƯƠNG ' + chapter.number + ' (“' + chapter.title + '”) của “Three Gods & The God\'s Heart — SS2”.\n'
+    + 'Đây là bản viết lại chính thức, thay thế bản cũ. Giữ nguyên các sự kiện cốt lõi và vị trí chương.\n\n'
+    + '[TRÍ NHỚ CỐT TRUYỆN]\n' + memoryContext(chapter.number) + '\n\n'
+    + '[CHƯƠNG HIỆN TẠI — CẦN VIẾT LẠI]\n"""\n' + tailOf(chapter.content, 17000) + '\n"""\n\n'
+    + '[CHỈ ĐẠO VIẾT LẠI]\n' + (note || 'Giữ nguyên các sự kiện cốt lõi nhưng làm câu chữ điện ảnh hơn, siết nhịp, tăng va chạm cảm xúc, sửa mọi lỗi xưng hô và làm rõ động cơ nhân vật.') + '\n\n'
+    + '[YÊU CẦU]\n'
+    + '- Viết lại toàn bộ, độ dài 1.500–2.500 từ tiếng Việt, hay hơn bản cũ.\n'
+    + '- Mở bằng [CINEMA – MỞ ĐẦU], giữ 3–5 cảnh, dùng [CHUYỂN CẢNH], kết bằng [CINEMA – KẾT THÚC CHƯƠNG].\n'
+    + '- Không đổi kết quả các sự kiện đã xảy ra; không tiết lộ bí mật ở Story Bible; giữ đúng xưng hô.\n'
+    + '- Không dùng markdown ngoài **nhấn mạnh**. Không ghi chú ngoài truyện.\n\n'
+    + '[ĐỊNH DẠNG ĐẦU RA]\n'
+    + 'Dòng 1: TIÊU ĐỀ: <tên chương>\nDòng 2: ---\nTừ dòng 3: chính văn.';
+}
+function buildContinuationPrompt(text) {
+  return '[NHIỆM VỤ]\nPhần chương dưới đây bị dừng giữa chừng (hoặc chưa có thẻ kết). Hãy viết tiếp liền mạch để hoàn tất chương.\n\n'
+    + '[PHẦN ĐÃ VIẾT — CHỈ ĐỂ NỐI TIẾP]\n"""\n' + tailOf(text, 3600) + '\n"""\n\n'
+    + '[YÊU CẦU]\n'
+    + '- CHỈ trả về phần nối tiếp. Không lặp lại tiêu đề, không lặp lại đoạn đã có, không thêm ghi chú.\n'
+    + '- Nối đúng giọng văn, đúng xưng hô, đúng cảnh đang diễn ra. Viết thêm 500–1.200 từ nếu cần.\n'
+    + '- Kết thúc trọn vẹn bằng [CINEMA – KẾT THÚC CHƯƠNG] và một móc câu mạnh.\n'
+    + '- Không tiết lộ bí mật ở Story Bible.\n\n'
+    + '[ĐỊNH DẠNG]\nChỉ chính văn nối tiếp, bắt đầu đúng từ chỗ câu chuyện đang dở.';
+}
+function stripPreamble(raw) {
+  let t = String(raw || '').trim();
+  t = t.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '').trim();
+  t = t.replace(/^\s*(?:TIÊU ĐỀ|TỰA ĐỀ|TITLE)\s*[:：\-–].*\n?/i, '');
+  t = t.replace(/^\s*-{3,}\s*\n/, '');
+  return t.trim();
+}
+function parseChapter(raw, number) {
+  let text = String(raw || '').replace(/\r\n?/g, '\n').trim();
+  text = text.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '').trim();
+  const lines = text.split('\n');
+  let title = '';
+
+  let i = 0;
+  while (i < lines.length && !lines[i].trim()) i++;
+  const first = (lines[i] || '').trim();
+  const m = first.match(/^(?:TIÊU ĐỀ|TỰA ĐỀ|TITLE)\s*[:：\-–]\s*(.+)$/i);
+  if (m) { title = m[1].trim(); lines.splice(i, 1); }
+
+  let removed = 0;
+  for (let j = 0; j < lines.length && removed < 2; j++) {
+    const t = lines[j].trim();
+    if (!t) continue;
+    if (/^-{3,}$/.test(t) || /^\*{3,}$/.test(t)) { lines.splice(j, 1); j--; removed++; }
+    else break;
+  }
+  let content = lines.join('\n').trim();
+
+  if (!title) {
+    const cm = content.match(/^CHƯƠNG\s+\d+\s*[:·\-–]\s*(.{3,90})$/im);
+    if (cm) title = cm[1].trim();
+  }
+  title = title.replace(/^["“”']+|["“”']+$/g, '').trim();
+  title = title.replace(/^CHƯƠNG\s*\d+\s*[:·\-–]\s*/i, '').trim();
+  title = title.replace(/\s+/g, ' ').slice(0, 110);
+  if (!title) title = 'Chương ' + number;
+  return { title: title, content: content };
+}
+function needsContinuation(text, finishReason) {
+  const t = String(text || '').trim();
+  if (!t) return true;
+  const cleanEnd = /[.!?…”"'\])]$/.test(t);
+  const hasClose = /\[\s*CINEMA[^\]]*KẾT THÚC/i.test(t);
+  if (finishReason === 'MAX_TOKENS' && (!cleanEnd || !hasClose)) return true;
+  return !cleanEnd;
+}
+function joinContinuation(original, continuation) {
+  let b = stripPreamble(continuation);
+  if (!b) return original;
+  const a = String(original).replace(/\s+$/, '');
+  const tail = a.slice(-500).toLowerCase();
+  for (let len = Math.min(320, b.length); len >= 40; len--) {
+    const chunk = b.slice(0, len).toLowerCase();
+    if (tail.endsWith(chunk)) { b = b.slice(len); break; }
+  }
+  b = b.trimStart();
+  if (!b) return original;
+  return a + ' ' + b;
+}
+function ensureCinemaTags(content) {
+  let c = String(content || '').trim();
+  if (!/\[\s*CINEMA[^\]]*MỞ ĐẦU\s*\]/i.test(c)) {
+    c = '[CINEMA – MỞ ĐẦU]\n\n' + c;
+  }
+  if (!/\[\s*CINEMA[^\]]*KẾT THÚC/i.test(c)) {
+    c = c.replace(/\s*$/, '') + '\n\n[CINEMA – KẾT THÚC CHƯƠNG]';
+  }
+  return c;
+}
+function localSummary(content) {
+  const clean = String(content || '').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+  const sentences = clean.match(/[^.!?…]+[.!?…]+/g) || [];
+  let picks = [];
+  if (sentences.length) {
+    picks = [sentences[0], sentences[1], sentences[Math.floor(sentences.length / 2)], sentences[sentences.length - 2], sentences[sentences.length - 1]];
+  } else {
+    picks = [clean.slice(0, 220)];
+  }
+  picks = picks.filter(Boolean).map(s => s.trim().replace(/\s+/g, ' ').slice(0, 190));
+  const uniq = Array.from(new Set(picks)).slice(0, 5);
+  return uniq.length ? uniq.map(s => '- ' + s).join('\n') : '- Chương đã được lưu; chưa thể tóm tắt tự động.';
+}
+function normalizeSummary(raw) {
+  let txt = String(raw || '').trim();
+  txt = txt.replace(/^```[a-zA-Z]*\s*\n?/, '').replace(/\n?```\s*$/, '').trim();
+  txt = txt.replace(/^TÓM TẮT[^\n]*\n/i, '');
+  let lines = txt.split('\n')
+    .map(l => l.replace(/^\s*(?:[-*•–]|\d+[.)])\s*/, '').trim())
+    .filter(Boolean);
+  if (lines.length <= 1) {
+    const sents = txt.match(/[^.!?…]+[.!?…]+/g) || [];
+    lines = sents.map(s => s.trim());
+  }
+  lines = lines.filter(Boolean).slice(0, 5).map(l => l.replace(/\s+/g, ' ').slice(0, 230));
+  return lines.length ? lines.map(l => '- ' + l).join('\n') : '';
+}
+
+let genBusy = false;
+let genController = null;
+let genCancelled = false;
+let stageTimer = null;
+let stageIndex = 0;
+const GEN_STAGES = [
+  'Nạp Kinh Thánh cốt truyện…',
+  'Dựng bối cảnh & nhịp cắt…',
+  'Khóa xưng hô nhân vật…',
+  'Triển khai cảnh hành động…',
+  'Tinh chỉnh thoại & nội tâm…',
+  'Gắn thẻ cinema…'
+];
+function startStageCycle() {
+  stopStageCycle();
+  stageIndex = 0;
+  el.genStage.textContent = GEN_STAGES[0];
+  stageTimer = setInterval(() => {
+    if (el.genOverlay.hidden) return;
+    stageIndex = (stageIndex + 1) % GEN_STAGES.length;
+    el.genStage.textContent = GEN_STAGES[stageIndex];
+  }, 2700);
+}
+function stopStageCycle() {
+  if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
+}
+function closeGenOverlay() {
+  el.genOverlay.hidden = true;
+  stopStageCycle();
+}
+function cancelGeneration() {
+  if (genController) {
+    genCancelled = true;
+    genController.abort();
+    toast('Đang huỷ…');
+  }
+}
+async function summarizeInBackground(chapter, preferredModel) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 75000);
+  try {
+    const prompt = 'Tóm tắt CHƯƠNG ' + chapter.number + ' — “' + chapter.title + '” thành đúng 4–5 gạch đầu dòng tiếng Việt để dùng làm trí nhớ cốt truyện cho chương sau.\n'
+      + 'Chỉ nêu: sự kiện chính, tiết lộ mới, thay đổi trạng thái nhân vật, móc câu cuối. Không đánh giá, không văn hoa, không tiết lộ ngoài nội dung chương. Mỗi dòng tối đa 30 từ.\n'
+      + 'Trả về chỉ các dòng bắt đầu bằng dấu gạch đầu dòng.\n\n'
+      + '[NỘI DUNG CHƯƠNG]\n' + tailOf(chapter.content, 20000);
+    const res = await callGemini(prompt, {
+      maxOutputTokens: 900,
+      temperature: 0.3,
+      signal: ctrl.signal,
+      preferred: preferredModel
+    });
+    const summary = normalizeSummary(res.text);
+    if (summary) {
+      const mem = state.memory.find(m => m.chapter === chapter.number);
+      if (mem) {
+        mem.summary = summary;
+        mem.title = chapter.title;
+        mem.pending = false;
+        mem.updatedAt = Date.now();
+        saveMemory();
+        renderMemory();
+      }
+    }
+  } catch (e) {
+    const mem = state.memory.find(m => m.chapter === chapter.number);
+    if (mem) { mem.pending = false; saveMemory(); renderMemory(); }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function startGeneration(mode) {
+  if (genBusy) return;
+  if (!getApiKey()) {
+    toast('Hãy nhập Gemini API Key trong AI Studio trước.', 'err', 5200);
+    openDrawer('studio');
+    setTimeout(() => { try { el.apiKey.focus({ preventScroll: true }); } catch (e) {} }, 360);
+    return;
+  }
+  const chapter = currentChapter();
+  if (mode === 'rewrite' && (!chapter || chapter.recap)) {
+    toast('Chương hồi tưởng không thể viết lại. Hãy tạo chương mới.', 'err');
+    return;
+  }
+  if (mode === 'rewrite' && !window.confirm('Viết lại Chương ' + chapter.number + '? Nội dung hiện tại sẽ được thay thế.')) return;
+
+  const targetNumber = mode === 'rewrite' ? chapter.number : maxChapterNumber() + 1;
+  const note = el.directorNote.value.trim();
+
+  genBusy = true;
+  genCancelled = false;
+  el.btnGenerate.disabled = true;
+  el.btnRewrite.disabled = true;
+  el.btnNewChapter.disabled = true;
+  el.genTitle.textContent = (mode === 'rewrite' ? 'Đang viết lại ' : 'Đang dựng ') + 'Chương ' + targetNumber;
+  el.genModel.textContent = '';
+  el.genOverlay.hidden = false;
+  startStageCycle();
+  genController = new AbortController();
+  const signal = genController.signal;
+
+  try {
+    const prompt = mode === 'rewrite' ? buildRewritePrompt(chapter, note) : buildNextPrompt(targetNumber, note);
+    let result = await callGemini(prompt, {
+      maxOutputTokens: 4096,
+      temperature: mode === 'rewrite' ? 0.86 : 0.94,
+      signal: signal,
+      onAttempt: (model, i) => {
+        el.genModel.textContent = 'Model ' + (i + 1) + '/' + MODELS.length + ' · ' + model;
+      }
+    });
+
+    stopStageCycle();
+    let modelUsed = result.model;
+    let mergedText = result.text;
+
+    if (needsContinuation(result.text, result.finishReason)) {
+      el.genStage.textContent = 'Nối tiếp đoạn kết còn dang dở…';
+      el.genModel.textContent = 'Nối tiếp · ' + result.model;
+      const cont = await callGemini(buildContinuationPrompt(result.text), {
+        maxOutputTokens: 3072,
+        temperature: 0.9,
+        signal: signal,
+        preferred: result.model
+      });
+      mergedText = joinContinuation(mergedText, cont.text);
+      modelUsed = cont.model;
+    }
+
+    const parsed = parseChapter(mergedText, targetNumber);
+    parsed.content = ensureCinemaTags(parsed.content);
+    const words = countWords(parsed.content);
+    if (words < 420) {
+      throw new Error('Bản thảo chỉ có ' + words + ' từ (quá ngắn). Hãy thử lại hoặc thêm chỉ đạo chi tiết hơn.');
+    }
+
+    el.genStage.textContent = 'Lưu bản thảo & trí nhớ…';
+    let saved;
+    if (mode === 'rewrite') {
+      chapter.title = parsed.title || chapter.title;
+      chapter.content = parsed.content;
+      chapter.updatedAt = Date.now();
+      chapter.recap = false;
+      saved = chapter;
+    } else {
+      saved = {
+        id: uid(),
+        number: targetNumber,
+        title: parsed.title || ('Chương ' + targetNumber),
+        content: parsed.content,
+        recap: false,
+        createdAt: Date.now()
+      };
+      state.chapters.push(saved);
+      state.chapters.sort((a, b) => a.number - b.number || a.createdAt - b.createdAt);
+    }
+
+    state.memory = state.memory.filter(m => m.chapter !== saved.number);
+    state.memory.push({
+      chapter: saved.number,
+      title: saved.title,
+      summary: localSummary(saved.content),
+      createdAt: Date.now(),
+      pending: true
+    });
+    state.ui.currentId = saved.id;
+    state.ui.scrolls[saved.id] = 0;
+    saveChapters();
+    saveMemory();
+    saveUi();
+
+    el.directorNote.value = '';
+    renderChapters();
+    renderReader();
+    renderStudio();
+    closeGenOverlay();
+    toast((mode === 'rewrite' ? 'Đã viết lại' : 'Đã hoàn thành') + ' Chương ' + saved.number + ' · ' + modelUsed
+      + (words < 1500 ? ' · hơi ngắn so với 1.500 từ' : ''), 'ok', 5200);
+    summarizeInBackground(saved, modelUsed);
+  } catch (err) {
+    if (genCancelled || (err && err.name === 'AbortError')) {
+      toast('Đã huỷ viết chương.');
+    } else {
+      if (window.console) console.error(err);
+      toast(err && err.message ? err.message : 'Không thể viết chương. Hãy thử lại.', 'err', 8500);
+    }
+  } finally {
+    genBusy = false;
+    genController = null;
+    stopStageCycle();
+    closeGenOverlay();
+    el.btnGenerate.disabled = false;
+    const ch = currentChapter();
+    el.btnRewrite.disabled = !ch || !!ch.recap;
+    el.btnNewChapter.disabled = false;
+  }
+}
+
+/* =========================================================
+   FIREBASE PIN SYNC
+   ========================================================= */
+function setSync(message, type) {
+  el.syncStatus.textContent = message;
+  el.syncStatus.className = 'sync-status' + (type ? ' is-' + type : '');
+}
+function fillSyncFields() {
+  el.fbProject.value = state.settings.fbProject || '';
+  el.fbKey.value = state.settings.fbKey || '';
+  el.fbPin.value = state.settings.pin || DEFAULT_PIN;
+  const configured = !!(state.settings.fbProject && state.settings.fbKey);
+  setSync(configured
+    ? 'Đã cấu hình Firebase. PIN hiện tại: ' + (state.settings.pin || DEFAULT_PIN) + '.'
+    : 'Chưa kết nối Firebase. Bạn vẫn có thể dùng app và sao lưu .json bất cứ lúc nào.');
+}
+function openSyncModal() {
+  fillSyncFields();
+  openModal('syncModal');
+}
+function readSyncConfig() {
+  const pid = el.fbProject.value.trim();
+  const apiKey = el.fbKey.value.trim();
+  const pin = el.fbPin.value.trim() || DEFAULT_PIN;
+  state.settings.fbProject = pid;
+  state.settings.fbKey = apiKey;
+  state.settings.pin = pin;
+  saveSettings();
+  return { pid: pid, apiKey: apiKey, pin: pin };
+}
+function firestoreUrl(pid, apiKey) {
+  return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(pid)
+    + '/databases/(default)/documents/novels/three-gods-ss2?key=' + encodeURIComponent(apiKey);
+}
+function firestorePartUrl(pid, apiKey, version, index) {
+  const partId = encodeURIComponent('ss2_' + version + '_' + index);
+  return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(pid)
+    + '/databases/(default)/documents/novels/three-gods-ss2/parts/' + partId
+    + '?key=' + encodeURIComponent(apiKey);
+}
+async function runPool(tasks, limit, onProgress) {
+  let cursor = 0;
+  let done = 0;
+  const workers = Array.from({ length: Math.min(limit, tasks.length) }, async () => {
+    while (true) {
+      const index = cursor++;
+      if (index >= tasks.length) return;
+      await tasks[index]();
+      done++;
+      if (onProgress) onProgress(done, tasks.length);
+    }
+  });
+  await Promise.all(workers);
+}
+async function firebaseError(res) {
+  let body = '';
+  try { body = await res.text(); } catch (e) {}
+  let msg = '';
+  try { const j = JSON.parse(body); msg = (j.error && j.error.message) || ''; } catch (e) {}
+  if (res.status === 403) return 'Firestore từ chối truy cập (403). Kiểm tra Rules cho phép đọc/ghi.';
+  if (res.status === 404) return 'Không tìm thấy Firestore Database. Kiểm tra Project ID và đã bật Firestore chưa.';
+  if (res.status === 400) return msg || 'Yêu cầu không hợp lệ (400). Kiểm tra Web API Key.';
+  return msg || ('Firebase lỗi HTTP ' + res.status + '.');
+}
+function fsStr(field) {
+  if (!field) return '';
+  if (typeof field.stringValue === 'string') return field.stringValue;
+  return '';
+}
+function fsInt(field) {
+  if (!field) return 0;
+  const n = Number(field.integerValue != null ? field.integerValue : field.doubleValue);
+  return Number.isFinite(n) ? n : 0;
+}
+async function pushCloud() {
+  const cfg = readSyncConfig();
+  if (!cfg.pid || !cfg.apiKey) {
+    setSync('Cần nhập Firebase Project ID và Web API Key.', 'err');
+    return;
+  }
+  el.btnCloudPush.disabled = true;
+  setSync('Đang chuẩn bị bản lưu…');
+  try {
+    const now = Date.now();
+    const CHUNK = 10;
+    const groups = [];
+    for (let i = 0; i < state.chapters.length; i += CHUNK) groups.push(state.chapters.slice(i, i + CHUNK));
+    if (!groups.length) throw new Error('Chưa có chương nào để đẩy lên.');
+
+    let oldVersion = '';
+    let oldPartCount = 0;
+    try {
+      const oldRes = await fetch(firestoreUrl(cfg.pid, cfg.apiKey));
+      if (oldRes.ok) {
+        const oldData = await oldRes.json();
+        oldVersion = fsStr(oldData.fields && oldData.fields.version);
+        oldPartCount = fsInt(oldData.fields && oldData.fields.partCount);
+      }
+    } catch (e) { /* best effort */ }
+
+    const version = 'v' + now.toString(36) + Math.random().toString(36).slice(2, 5);
+    const tasks = groups.map((group, i) => async () => {
+      const body = {
+        fields: {
+          payload: { stringValue: JSON.stringify({ chapters: group }) }
+        }
+      };
+      const res = await fetch(firestorePartUrl(cfg.pid, cfg.apiKey, version, i), {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(await firebaseError(res));
+    });
+    await runPool(tasks, 3, (done, total) => {
+      setSync('Đang đẩy phần ' + done + '/' + total + '…');
+    });
+
+    const metaBody = {
+      fields: {
+        schema: { integerValue: '2' },
+        app: { stringValue: 'three-gods-ss2' },
+        pin: { stringValue: cfg.pin },
+        updatedAt: { integerValue: String(now) },
+        version: { stringValue: version },
+        partCount: { integerValue: String(groups.length) },
+        chapterCount: { integerValue: String(state.chapters.length) },
+        memory: { stringValue: JSON.stringify(state.memory) },
+        bible: { stringValue: state.settings.bible }
+      }
+    };
+    const res = await fetch(firestoreUrl(cfg.pid, cfg.apiKey), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(metaBody)
+    });
+    if (!res.ok) throw new Error(await firebaseError(res));
+
+    if (oldVersion && oldVersion !== version && oldPartCount > 0) {
+      for (let i = 0; i < oldPartCount; i++) {
+        fetch(firestorePartUrl(cfg.pid, cfg.apiKey, oldVersion, i), { method: 'DELETE' }).catch(() => {});
+      }
+    }
+    setSync('Đã đẩy ' + state.chapters.length + ' chương (' + groups.length + ' phần) lúc ' + fmtDateTime(now) + '. PIN: ' + cfg.pin, 'ok');
+    toast('Đồng bộ lên đám mây thành công.', 'ok');
+  } catch (err) {
+    setSync('Không đẩy được: ' + (err.message || 'lỗi mạng.'), 'err');
+  } finally {
+    el.btnCloudPush.disabled = false;
+  }
+}
+async function pullCloud() {
+  const cfg = readSyncConfig();
+  if (!cfg.pid || !cfg.apiKey) {
+    setSync('Cần nhập Firebase Project ID và Web API Key.', 'err');
+    return;
+  }
+  el.btnCloudPull.disabled = true;
+  setSync('Đang tìm bản lưu trên Firestore…');
+  try {
+    const res = await fetch(firestoreUrl(cfg.pid, cfg.apiKey));
+    if (res.status === 404) {
+      setSync('Chưa có bản lưu trên đám mây. Hãy nhấn “Đẩy lên đám mây” trước.', 'err');
+      return;
+    }
+    if (!res.ok) throw new Error(await firebaseError(res));
+    const data = await res.json();
+    const fields = data.fields || {};
+    const remotePin = fsStr(fields.pin);
+    if (String(remotePin) !== String(cfg.pin)) {
+      setSync('PIN không đúng. Không thể kéo bản lưu.', 'err');
+      return;
+    }
+
+    let chapters = [];
+    let memory = [];
+    let bible = '';
+    let when = fsInt(fields.updatedAt) || Date.now();
+    const version = fsStr(fields.version);
+    const partCount = fsInt(fields.partCount);
+    const chapterCount = fsInt(fields.chapterCount);
+
+    if (version && partCount > 0) {
+      const partResults = new Array(partCount);
+      const tasks = Array.from({ length: partCount }, (_, i) => async () => {
+        const partRes = await fetch(firestorePartUrl(cfg.pid, cfg.apiKey, version, i));
+        if (!partRes.ok) throw new Error('Thiếu phần ' + (i + 1) + '/' + partCount + ' của bản lưu.');
+        const partData = await partRes.json();
+        const raw = fsStr(partData.fields && partData.fields.payload);
+        if (!raw) throw new Error('Phần ' + (i + 1) + ' của bản lưu bị trống.');
+        let parsed;
+        try { parsed = JSON.parse(raw); } catch (e) { throw new Error('Phần ' + (i + 1) + ' của bản lưu bị hỏng.'); }
+        partResults[i] = Array.isArray(parsed.chapters) ? parsed.chapters : [];
+      });
+      await runPool(tasks, 4, (done, total) => {
+        setSync('Đang tải phần ' + done + '/' + total + '…');
+      });
+      chapters = partResults.flat();
+    } else {
+      const legacy = fsStr(fields.payload);
+      if (!legacy) throw new Error('Bản lưu trên đám mây trống hoặc sai định dạng.');
+      let payload;
+      try { payload = JSON.parse(legacy); } catch (e) { throw new Error('Bản lưu trên đám mây bị hỏng.'); }
+      chapters = payload.chapters || [];
+      memory = payload.memory || [];
+      bible = payload.bible || '';
+    }
+
+    chapters = sanitizeChapters(chapters);
+    if (chapterCount > 0) chapters = chapters.slice(0, chapterCount);
+    if (!chapters.length) throw new Error('Bản lưu không có chương hợp lệ.');
+
+    if (version && partCount > 0) {
+      try { memory = JSON.parse(fsStr(fields.memory) || '[]'); } catch (e) { memory = []; }
+      bible = fsStr(fields.bible);
+    }
+    memory = sanitizeMemory(memory);
+
+    if (!window.confirm('Tải bản lưu ' + chapters.length + ' chương (' + fmtDateTime(when) + ') và thay thế dữ liệu trên thiết bị?')) {
+      setSync('Đã huỷ kéo bản lưu.');
+      return;
+    }
+    state.chapters = chapters;
+    state.memory = memory;
+    if (typeof bible === 'string' && bible.trim()) state.settings.bible = bible;
+    state.ui.currentId = chapters[chapters.length - 1].id;
+    state.ui.scrolls = {};
+    saveChapters();
+    saveMemory();
+    saveSettings();
+    saveUi();
+    renderChapters();
+    renderReader();
+    renderStudio();
+    setSync('Đã kéo ' + chapters.length + ' chương về máy lúc ' + fmtDateTime(Date.now()) + '.', 'ok');
+    toast('Đã đồng bộ từ đám mây.', 'ok');
+  } catch (err) {
+    setSync('Không kéo được: ' + (err.message || 'lỗi mạng.'), 'err');
+  } finally {
+    el.btnCloudPull.disabled = false;
+  }
+}
+
+/* =========================================================
+   EXPORT / IMPORT
+   ========================================================= */
+function downloadFile(filename, text, mime) {
+  try {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (e) {
+    toast('Trình duyệt không cho tải file. Hãy thử trên Safari/Chrome mới hơn.', 'err');
+  }
+}
+function dateStamp() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function exportTxt() {
+  const bar = '='.repeat(54);
+  const lines = [
+    'THREE GODS & THE GOD\'S HEART — SS2',
+    'Tủ chương xuất ngày ' + fmtDateTime(Date.now()),
+    'Số chương: ' + state.chapters.length,
+    bar, ''
+  ];
+  state.chapters.forEach(ch => {
+    lines.push('CHƯƠNG ' + ch.number + ' · ' + ch.title);
+    if (ch.recap) lines.push('(Hồi tưởng chuyển hồi)');
+    lines.push('', ch.content.trim(), '', bar, '');
+  });
+  downloadFile('three-gods-ss2_' + dateStamp() + '.txt', lines.join('\n'), 'text/plain;charset=utf-8');
+  toast('Đã xuất toàn bộ tiểu thuyết ra .txt.', 'ok');
+}
+function exportJson() {
+  const payload = {
+    app: 'three-gods-ss2',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    settings: {
+      bible: state.settings.bible,
+      fontSize: state.settings.fontSize,
+      lineHeight: state.settings.lineHeight,
+      font: state.settings.font,
+      volume: state.settings.volume
+    },
+    chapters: state.chapters,
+    memory: state.memory
+  };
+  downloadFile('three-gods-ss2_' + dateStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+  toast('Đã xuất bản sao .json.', 'ok');
+}
+function importJsonFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const payload = JSON.parse(String(reader.result || ''));
+      const chapters = sanitizeChapters(payload.chapters);
+      if (!chapters.length) throw new Error('File không có chương hợp lệ.');
+      if (!window.confirm('Nhập ' + chapters.length + ' chương từ file và thay thế dữ liệu hiện tại?')) return;
+      state.chapters = chapters;
+      state.memory = sanitizeMemory(payload.memory);
+      if (payload.settings && typeof payload.settings.bible === 'string' && payload.settings.bible.trim()) {
+        state.settings.bible = payload.settings.bible;
+      }
+      state.ui.currentId = chapters[chapters.length - 1].id;
+      state.ui.scrolls = {};
+      saveChapters();
+      saveMemory();
+      saveSettings();
+      saveUi();
+      renderChapters();
+      renderReader();
+      renderStudio();
+      closeModal('settingsModal');
+      toast('Đã nhập ' + chapters.length + ' chương từ .json.', 'ok');
+    } catch (err) {
+      toast('File .json không hợp lệ: ' + (err.message || 'không đọc được.'), 'err', 6500);
+    }
+  };
+  reader.onerror = () => toast('Không đọc được file đã chọn.', 'err');
+  reader.readAsText(file, 'utf-8');
+}
+
+/* =========================================================
+   MODAL HELPERS: BIBLE / TYPE / MEMORY
+   ========================================================= */
+function updateBibleCount() {
+  const text = el.bibleText.value;
+  const words = countWords(text);
+  el.bibleCount.textContent = words.toLocaleString('vi-VN') + ' từ · ' + text.length.toLocaleString('vi-VN') + ' ký tự';
+}
+function openBible() {
+  el.bibleText.value = state.settings.bible;
+  updateBibleCount();
+  openModal('bibleModal');
+}
+function clearMemory() {
+  if (!state.memory.length) { toast('Trí nhớ đang trống.'); return; }
+  if (!window.confirm('Xoá toàn bộ trí nhớ cốt truyện? Các chương vẫn được giữ nguyên.')) return;
+  state.memory = [];
+  saveMemory();
+  renderMemory();
+  toast('Đã xoá trí nhớ cốt truyện.');
+}
+function resetData() {
+  if (!window.confirm('Xoá toàn bộ chương đã tạo và trí nhớ? Không thể hoàn tác. Hãy xuất .json trước nếu cần.')) return;
+  const seed = makeSeedChapter();
+  state.chapters = [seed];
+  state.memory = [];
+  state.ui = { currentId: seed.id, scrolls: {} };
+  saveChapters();
+  saveMemory();
+  saveUi();
+  renderChapters();
+  renderReader();
+  renderStudio();
+  closeModal('settingsModal');
+  toast('Đã đưa tủ truyện về điểm khởi đầu.', 'ok');
+}
+
+/* =========================================================
+   MUSIC SHEET
+   ========================================================= */
+function openMusicSheet() {
+  renderTrackList();
+  renderPlayerState();
+  openModal('musicModal');
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+function isTypingTarget(target) {
+  if (!target) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+}
+
+function bindEvents() {
+  /* topbar */
+  el.brandHome.addEventListener('click', e => {
+    e.preventDefault();
+    const latest = latestChapter();
+    if (latest) switchChapter(latest.id);
+  });
+  el.btnType.addEventListener('click', () => { syncTypeUI(); openModal('typeModal'); });
+  el.btnLibrary.addEventListener('click', () => toggleDrawer('library'));
+  el.btnStudio.addEventListener('click', () => toggleDrawer('studio'));
+  el.btnSettings.addEventListener('click', () => openModal('settingsModal'));
+  el.scrim.addEventListener('click', closeDrawers);
+  $$('[data-drawer-close]').forEach(btn => btn.addEventListener('click', closeDrawers));
+
+  /* chapter list + nav */
+  el.chapterList.addEventListener('click', e => {
+    const btn = e.target.closest('[data-chapter]');
+    if (btn) switchChapter(btn.dataset.chapter);
+  });
+  el.btnPrev.addEventListener('click', () => navigateChapter(-1));
+  el.btnNext.addEventListener('click', () => navigateChapter(1));
+  el.btnNewChapter.addEventListener('click', () => startGeneration('next'));
+  el.btnGenerate.addEventListener('click', () => startGeneration('next'));
+  el.btnRewrite.addEventListener('click', () => startGeneration('rewrite'));
+
+  /* director chips */
+  el.directorChips.addEventListener('click', e => {
+    const chip = e.target.closest('[data-chip]');
+    if (!chip) return;
+    const chipText = chip.dataset.chip || '';
+    const current = el.directorNote.value.trim();
+    el.directorNote.value = current ? current + ' ' + chipText : chipText;
+    el.directorNote.focus();
+  });
+
+  /* reader progress + gestures */
+  el.reader.addEventListener('scroll', () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => { updateProgress(); scrollTick = false; });
+  }, { passive: true });
+
+  let touchStartX = 0, touchStartY = 0, touchStartT = 0;
+  el.reader.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchStartT = Date.now();
+  }, { passive: true });
+  el.reader.addEventListener('touchend', e => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    const dt = Date.now() - touchStartT;
+    if (dt > 700 || Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.55) return;
+    if ($$('.modal:not([hidden])').length || !el.genOverlay.hidden) return;
+    navigateChapter(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* studio */
+  el.apiKey.addEventListener('input', () => {
+    state.settings.apiKey = el.apiKey.value;
+    renderKeyStatus();
+    scheduleSettingsSave();
+  });
+  el.btnToggleKey.addEventListener('click', () => {
+    const show = el.apiKey.type === 'password';
+    el.apiKey.type = show ? 'text' : 'password';
+    el.btnToggleKey.textContent = show ? 'ẨN' : 'HIỆN';
+  });
+  el.btnBible.addEventListener('click', openBible);
+  el.btnClearMemory.addEventListener('click', clearMemory);
+  el.memoryList.addEventListener('click', e => {
+    const mem = e.target.closest('.mem');
+    if (mem) mem.classList.toggle('is-open');
+  });
+  el.btnSync.addEventListener('click', openSyncModal);
+  el.btnSync2.addEventListener('click', () => { closeModal('settingsModal'); openSyncModal(); });
+
+  /* typography */
+  el.typeSize.addEventListener('input', () => {
+    state.settings.fontSize = clamp(Number(el.typeSize.value) || 19, 16, 22);
+    applyType();
+    syncTypeUI();
+    scheduleSettingsSave();
+  });
+  el.segLh.addEventListener('click', e => {
+    const b = e.target.closest('button[data-lh]');
+    if (!b) return;
+    state.settings.lineHeight = Number(b.dataset.lh);
+    applyType();
+    syncTypeUI();
+    saveSettings();
+  });
+  el.segFont.addEventListener('click', e => {
+    const b = e.target.closest('button[data-font]');
+    if (!b) return;
+    state.settings.font = b.dataset.font === 'sans' ? 'sans' : 'serif';
+    applyType();
+    syncTypeUI();
+    saveSettings();
+  });
+
+  /* bible modal */
+  el.bibleText.addEventListener('input', updateBibleCount);
+  el.btnBibleSave.addEventListener('click', () => {
+    const value = el.bibleText.value.trim();
+    if (value.length < 120) {
+      toast('Story Bible quá ngắn. Hãy giữ tối thiểu các quy tắc xưng hô và bí mật cốt truyện.', 'err', 6000);
+      return;
+    }
+    state.settings.bible = el.bibleText.value;
+    saveSettings();
+    closeModal('bibleModal');
+    toast('Đã cập nhật Story Bible.', 'ok');
+  });
+  el.btnBibleReset.addEventListener('click', () => {
+    if (!window.confirm('Khôi phục Story Bible về bản mặc định SS2?')) return;
+    state.settings.bible = DEFAULT_BIBLE;
+    saveSettings();
+    el.bibleText.value = DEFAULT_BIBLE;
+    updateBibleCount();
+    toast('Đã khôi phục Story Bible mặc định.', 'ok');
+  });
+
+  /* sync modal */
+  [el.fbProject, el.fbKey, el.fbPin].forEach(input => {
+    input.addEventListener('change', () => {
+      state.settings.fbProject = el.fbProject.value.trim();
+      state.settings.fbKey = el.fbKey.value.trim();
+      state.settings.pin = el.fbPin.value.trim() || DEFAULT_PIN;
+      saveSettings();
+    });
+  });
+  el.btnCloudPush.addEventListener('click', pushCloud);
+  el.btnCloudPull.addEventListener('click', pullCloud);
+
+  /* data */
+  [el.btnExportTxt, el.btnExportTxt2, el.btnExportTxt3].forEach(b => b.addEventListener('click', exportTxt));
+  [el.btnExportJson, el.btnExportJson2, el.btnExportJson3].forEach(b => b.addEventListener('click', exportJson));
+  el.btnImport.addEventListener('click', () => el.importFile.click());
+  el.importFile.addEventListener('change', () => {
+    const file = el.importFile.files && el.importFile.files[0];
+    importJsonFile(file);
+    el.importFile.value = '';
+  });
+  el.btnResetData.addEventListener('click', resetData);
+
+  /* player */
+  el.btnPlay.addEventListener('click', togglePlay);
+  el.btnNextTrack.addEventListener('click', () => nextTrack(false));
+  el.btnPrevTrack.addEventListener('click', prevTrack);
+  el.btnShuffle.addEventListener('click', toggleShuffle);
+  el.btnShuffle2.addEventListener('click', toggleShuffle);
+  el.btnRepeat.addEventListener('click', cycleRepeat);
+  el.btnRepeat2.addEventListener('click', cycleRepeat);
+  el.btnVol.addEventListener('click', toggleMute);
+  el.btnVol2.addEventListener('click', toggleMute);
+  el.volume.addEventListener('input', () => applyVolume(Number(el.volume.value) / 100));
+  el.volume2.addEventListener('input', () => applyVolume(Number(el.volume2.value) / 100));
+  el.btnPlaylist.addEventListener('click', openMusicSheet);
+  el.playerNow.addEventListener('click', openMusicSheet);
+  el.playerNow.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMusicSheet(); }
+  });
+  el.sheetNow.addEventListener('click', togglePlay);
+  el.btnSheetPlay.addEventListener('click', togglePlay);
+  el.trackList.addEventListener('click', e => {
+    const btn = e.target.closest('[data-track]');
+    if (!btn) return;
+    loadTrack(Number(btn.dataset.track), true);
+  });
+
+  /* modals close */
+  document.addEventListener('click', e => {
+    const closer = e.target.closest('[data-close]');
+    if (!closer) return;
+    const modal = closer.closest('.modal');
+    if (modal) closeModal(modal.id);
+  });
+
+  /* generation overlay */
+  el.btnCancelGen.addEventListener('click', cancelGeneration);
+
+  /* keyboard */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (closeTopModal()) return;
+      if (!el.genOverlay.hidden) { cancelGeneration(); return; }
+      if (drawerOpen()) { closeDrawers(); return; }
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (isTypingTarget(e.target)) return;
+    if ($$('.modal:not([hidden])').length || !el.genOverlay.hidden || drawerOpen()) return;
+    e.preventDefault();
+    navigateChapter(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  /* viewport */
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (Math.abs(window.innerWidth - lastWidth) > 2) {
+      lastWidth = window.innerWidth;
+      setVH();
+      closeDrawers();
+    }
+  });
+  window.addEventListener('orientationchange', () => setTimeout(setVH, 260));
+  window.addEventListener('beforeunload', () => { updateProgress(); saveUi(); });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init() {
+  cacheEls();
+  loadState();
+  bindEvents();
+  applyType();
+  syncTypeUI();
+  renderChapters();
+  renderReader();
+  renderStudio();
+  renderLibStatus();
+  initAudio();
+  setVH();
+  window.addEventListener('load', () => { setVH(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { updateProgress(); saveUi(); }
+  });
+  window.addEventListener('pagehide', () => { updateProgress(); saveUi(); });
+}
+function renderLibStatus() {
+  const note = $('.rail__note');
+  if (note) note.innerHTML = 'Tự động lưu trên thiết bị · Firebase PIN Sync tùy chọn';
+}
+function setVH() {
+  document.documentElement.style.setProperty('--vh', window.innerHeight + 'px');
+}
+
+init();
+})();
+</script>
+</body>
+</html>
