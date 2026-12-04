@@ -8,7 +8,7 @@
 - **Nhấn mạnh thẻ cảnh**: `[CINEMA – MỞ ĐẦU]`, `[CHUYỂN CẢNH]`, `[CINEMA – KẾT THÚC CHƯƠNG]` được render thành dải vàng có nhịp phim.
 - **Nhạc nền 8 bài** trong `./file_mp3/`: chọn bài, phát/tạm dừng, bài kế, lặp, ngẫu nhiên, âm lượng 0–100%.
 - **Tủ chương cá nhân**: lưu bằng `localStorage`, tự lưu khi gõ, xuất `.txt` / `.json`, nhập `.json`.
-- **Firebase PIN Sync**: sao lưu/khôi phục tủ chương qua Firestore bằng PIN, mặc định `Baodang1706`.
+- **Đồng bộ PC ↔ Mobile bằng ID**: nhập một mã ID duy nhất (mặc định `Baodang1706`), lưu/kéo toàn bộ tủ chương, trí nhớ, Story Bible và cài đặt đọc qua Firebase Realtime Database REST; có tùy chọn tự động đồng bộ sau mỗi chương mới.
 - **Gemini AI co-writer**: dùng API key của bạn, viết tiếp 1.500–2.500 từ tiếng Việt, có Story Bible và trí nhớ cốt truyện.
 - **Bảng đạo diễn**: nhập chỉ đạo tình tiết, chọn gợi ý nhanh, viết tiếp chương mới hoặc viết lại chương hiện tại.
 - **Trí nhớ tự động**: sau mỗi chương mới, app lưu tóm tắt 4–5 dòng và đưa vào ngữ cảnh các chương sau.
@@ -56,7 +56,7 @@ Khi deploy lên Vercel, chỉ cần mở URL HTTPS trên iPhone. Có thể **Add
 
 1. Vào [Google AI Studio](https://aistudio.google.com/apikey) và tạo API key.
 2. Mở **AI Studio** trong app (biểu tượng lấp lánh), dán key, nhấn **Lưu**.
-3. Key chỉ lưu trong `localStorage` của trình duyệt và **không** được đưa vào file xuất `.json` hay bản sao Firebase.
+3. Key chỉ lưu trong `localStorage` của trình duyệt và **không** được đưa vào file xuất `.json` hay bản sao đồng bộ đám mây.
 
 Chuỗi model dự phòng:
 
@@ -86,41 +86,35 @@ gemini-3.5-flash-lite → gemini-2.5-flash → gemini-3-flash-preview
 
 Có thể sửa toàn bộ trong **⚙️ Sửa Story Bible**. Nút **Khôi phục mặc định** đưa về bản gốc.
 
-## Firebase PIN Sync
+## Đồng bộ PC ↔ Mobile bằng ID
 
-Ứng dụng dùng Firestore REST API, không cần SDK hay cấu hình build.
+Ứng dụng dùng Firebase Realtime Database REST API, không cần SDK, không cần Project ID, Web API Key hay OAuth2. Chỉ cần **Mã ID liên kết** trùng nhau trên mọi thiết bị.
 
-### Thiết lập
+- Database dùng chung: `spy-sync-default-rtdb.asia-southeast1.firebasedatabase.app`
+- Nhánh dữ liệu: `/three-gods-novel/<Mã ID>.json`
+- Mã ID chỉ giữ chữ, số, `-`, `_`; tối thiểu 4 và tối đa 32 ký tự. Mặc định `Baodang1706`.
+- Lưu bằng `PUT`, tải bằng `GET` có cache-bust để luôn nhận bản mới nhất.
+- Không gửi Gemini API Key, Firebase Web API Key hay PIN lên đám mây.
 
-1. Tạo project tại [Firebase Console](https://console.firebase.google.com/).
-2. **Build → Firestore Database → Create database**, chọn chế độ test để bắt đầu.
-3. **Project settings → Your apps → Web app**, copy `projectId` và `apiKey`.
-4. Trong app, mở **Firebase PIN Sync**, dán Project ID + Web API Key, giữ PIN `Baodang1706` hoặc đổi PIN riêng, rồi nhấn **Đẩy lên đám mây**.
+### Cách dùng
 
-### Rules mẫu
+1. Mở **Đồng bộ PC ↔ Mobile** (biểu tượng đám mây hoặc trong **Cài đặt**).
+2. Nhập **Mã ID liên kết** giống nhau trên PC và iPhone.
+3. Trên thiết bị có dữ liệu mới nhất, nhấn **⬆️ Lưu lên đám mây**.
+4. Trên thiết bị còn lại, nhấn **⬇️ Tải về thiết bị này** và xác nhận thay thế.
+5. Bật **Tự động đồng bộ sau mỗi chương mới** để app tự đẩy bản lưu sau khi AI viết xong chương và sau khi trí nhớ cốt truyện được cập nhật.
 
-```js
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /novels/three-gods-ss2 {
-      allow read, write: if true;
-    }
-    match /novels/three-gods-ss2/parts/{partId} {
-      allow read, write: if true;
-    }
-  }
-}
-```
+### Dữ liệu được đồng bộ
 
-**Cảnh báo bảo mật:** PIN chỉ là lớp bảo vệ trong ứng dụng, không phải mã hoá. Với rules mở, ai biết Project ID và API key đều có thể đọc/ghi dữ liệu. Chỉ dùng cho project cá nhân, không lưu thông tin nhạy cảm, và tắt/xoá project khi không cần.
+- Toàn bộ tủ chương: tiêu đề, nội dung, thứ tự, chương hồi tưởng.
+- Story Memory (tóm tắt cốt truyện).
+- Story Bible.
+- Cài đặt đọc: cỡ chữ, giãn dòng, font.
+- Không gồm: Gemini API Key, âm lượng/nhạc và trạng thái UI cục bộ.
 
-### Cách lưu
+### Lưu ý bảo mật
 
-- Mỗi 10 chương được ghi thành một document trong `novels/three-gods-ss2/parts/ss2_<version>_<index>`.
-- Document meta `novels/three-gods-ss2` được ghi **sau cùng**, chứa PIN, version, số phần, số chương, trí nhớ và Story Bible.
-- Khi kéo bản lưu, app đọc meta, kiểm tra PIN, tải song song các phần rồi ghép lại.
-- Cách chia phần tránh giới hạn 1 MiB mỗi document của Firestore khi tủ truyện dài tới 100 chương.
+Mã ID là khoá dữ liệu, **không phải mã hoá**. Database dùng chung và rules đang mở; ai biết ID đều có thể đọc/ghi nhánh đó. Chỉ dùng cho truyện cá nhân, giữ kín ID, không lưu thông tin nhạy cảm và xuất `.json` định kỳ để có bản sao độc lập. Nếu cần riêng tư hơn, tạo Firebase Realtime Database của riêng bạn rồi đổi `RTDB_BASE` trong `index.html`.
 
 ## Dữ liệu và sao lưu
 
@@ -128,13 +122,13 @@ Các khoá `localStorage`:
 
 | Khoá | Nội dung |
 | --- | --- |
-| `tgss2.settings.v1` | API key, cỡ chữ, font, nhạc, Firebase, Story Bible |
+| `tgss2.settings.v1` | API key, cỡ chữ, font, nhạc, Mã ID đồng bộ, Story Bible |
 | `tgss2.chapters.v1` | Danh sách chương |
 | `tgss2.memory.v1` | Tóm tắt cốt truyện |
 | `tgss2.ui.v1` | Chương đang đọc, vị trí cuộn |
 
 - `localStorage` có giới hạn dung lượng (thường 5–10 MB mỗi origin). Với truyện dài, hãy xuất `.json` định kỳ.
-- File `.json` chứa chương, trí nhớ, Story Bible và tuỳ chọn đọc; **không** chứa Gemini API key, Firebase API key hay PIN.
+- File `.json` chứa chương, trí nhớ, Story Bible và tuỳ chọn đọc; **không** chứa Gemini API key hay Mã ID đồng bộ.
 - **Cài đặt → Xoá dữ liệu** đưa tủ truyện về Chương 24 và xoá trí nhớ; không thể hoàn tác.
 
 ## Điều khiển
@@ -184,9 +178,11 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 | Âm lượng không đổi trên iPhone | Dùng nút âm lượng của iPhone; Safari không cho chỉnh âm lượng phần tử audio bằng JS. |
 | Gemini báo 400/403 | Key sai, bị hạn chế hoặc chưa bật Gemini API cho project. Tạo key mới tại AI Studio. |
 | Gemini báo 429 | Hết quota/rate limit; đợi hoặc dùng key/project khác. |
-| Firestore 403 | Rules chưa cho phép đọc/ghi `novels/three-gods-ss2` và thư mục con `parts`. |
-| Firestore 404 | Sai Project ID hoặc chưa bật Firestore Database. |
-| PIN không đúng | PIN trên thiết bị phải trùng PIN đã dùng khi đẩy bản lưu. |
+| Đồng bộ báo 401/403 | Rules Realtime Database đang chặn nhánh `three-gods-novel`; kiểm tra quyền đọc/ghi. |
+| Đồng bộ báo 404 | Sai URL database hoặc database đã bị xoá; kiểm tra `RTDB_BASE` trong `index.html`. |
+| “Chưa có dữ liệu cho ID này” | ID chưa từng được lưu; nhấn **⬆️ Lưu lên đám mây** trên thiết bị có dữ liệu trước. |
+| Mã ID không hợp lệ | Chỉ dùng chữ, số, `-`, `_`; tối thiểu 4 ký tự. |
+| Tải về làm mất bản đang có | Thao tác thay thế có xác nhận; xuất `.json` trước khi tải nếu cần giữ bản cũ. |
 | Mất dữ liệu sau khi xoá cache | Khôi phục từ Firebase hoặc file `.json` đã xuất. |
 
 ## Ghi chú kỹ thuật

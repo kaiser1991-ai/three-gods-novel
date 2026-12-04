@@ -463,6 +463,13 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
   padding:11px 12px;color:var(--ink);font:500 12px/1.55 var(--sans);letter-spacing:.01em;
 }
 .lbl input:focus,.lbl textarea:focus{outline:none;border-color:rgba(201,164,92,.45);box-shadow:0 0 0 3px rgba(201,164,92,.07)}
+.switch-row{display:flex;align-items:center;gap:10px;cursor:pointer;font:600 10.5px/1.45 var(--sans);color:var(--ink-dim);letter-spacing:.015em}
+.switch-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.switch{position:relative;width:38px;height:22px;flex:none;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:background .18s,border-color .18s}
+.switch i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#6E7687;transition:transform .18s,background .18s}
+.switch-row input:checked + .switch{border-color:rgba(201,164,92,.6);background:rgba(201,164,92,.18)}
+.switch-row input:checked + .switch i{transform:translateX(16px);background:var(--gold-2)}
+.switch-row input:focus-visible + .switch{outline:2px solid var(--gold);outline-offset:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .setting-block{display:flex;flex-direction:column;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .setting-block:last-child{border-bottom:0;padding-bottom:2px}
@@ -778,7 +785,7 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
         <button class="btn" id="btnExportTxt"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .txt</button>
         <button class="btn" id="btnExportJson"><svg class="i i--sm"><use href="#i-download"></use></svg>Xuất .json</button>
       </div>
-      <p class="rail__note">Tự động lưu trên thiết bị · Firebase PIN Sync tùy chọn</p>
+      <p class="rail__note">Tự động lưu trên thiết bị · Đồng bộ ID tùy chọn</p>
     </aside>
 
     <main class="reader" id="reader" tabindex="-1">
@@ -878,7 +885,7 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
       <section class="card">
         <h3>Đồng bộ &amp; Sao lưu</h3>
         <button class="btn btn--ghost btn--block" id="btnSync">
-          <svg class="i i--sm"><use href="#i-cloud"></use></svg>Firebase PIN Sync
+          <svg class="i i--sm"><use href="#i-cloud"></use></svg>Đồng bộ PC ↔ Mobile
         </button>
         <div class="row2">
           <button class="btn" id="btnExportTxt2"><svg class="i i--sm"><use href="#i-download"></use></svg>.txt</button>
@@ -1008,42 +1015,27 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
   <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
     <div class="modal__head">
       <div>
-        <p class="eyebrow">Cloud Vault</p>
-        <h2 id="syncTitle">Firebase PIN Sync</h2>
-        <p>Đồng bộ tủ chương qua Firestore bằng PIN bảo vệ.</p>
+        <p class="eyebrow">ID Sync</p>
+        <h2 id="syncTitle">Đồng bộ PC ↔ Mobile</h2>
+        <p>Chỉ cần cùng một mã ID trên mọi thiết bị.</p>
       </div>
       <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
     </div>
     <div class="modal__body">
-      <div class="grid2">
-        <label class="lbl">Firebase Project ID
-          <input id="fbProject" placeholder="three-gods-novel" autocomplete="off" spellcheck="false">
-        </label>
-        <label class="lbl">Web API Key
-          <input id="fbKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
-        </label>
-      </div>
-      <label class="lbl">Mã PIN (mặc định: Baodang1706)
-        <input id="fbPin" placeholder="Baodang1706" autocomplete="off" spellcheck="false">
+      <label class="lbl" for="syncId">Mã ID liên kết
+        <input id="syncId" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Baodang1706" aria-describedby="syncIdHint">
+      </label>
+      <label class="switch-row" for="autoSync">
+        <input type="checkbox" id="autoSync">
+        <span class="switch" aria-hidden="true"><i></i></span>
+        <span>Tự động đồng bộ sau mỗi chương mới</span>
       </label>
       <div class="btn-row">
-        <button class="btn btn--gold" id="btnCloudPush">
-          <svg class="i i--sm"><use href="#i-arrow-up"></use></svg>Đẩy lên đám mây
-        </button>
-        <button class="btn btn--ghost" id="btnCloudPull">
-          <svg class="i i--sm"><use href="#i-arrow-down"></use></svg>Kéo bản lưu về
-        </button>
+        <button class="btn btn--gold" id="btnCloudPush">⬆️ Lưu lên đám mây</button>
+        <button class="btn btn--ghost" id="btnCloudPull">⬇️ Tải về thiết bị này</button>
       </div>
-      <div class="sync-status" id="syncStatus">Chưa kết nối Firebase. Bạn có thể dùng app và sao lưu .json bất cứ lúc nào.</div>
-      <details class="sync-help">
-        <summary>Thiết lập nhanh (3 bước)</summary>
-        <ol>
-          <li>Tạo project tại <code>console.firebase.google.com</code>, bật <b>Firestore Database</b> (chế độ test).</li>
-          <li>Project settings → tạo <b>Web app</b> → copy <b>projectId</b> và <b>apiKey</b> vào trên.</li>
-          <li>Nhấn “Đẩy lên đám mây”. PIN bảo vệ dữ liệu ở lớp ứng dụng; đừng lưu thông tin nhạy cảm.</li>
-        </ol>
-      </details>
-      <p class="hint">Bản lưu gồm toàn bộ chương, trí nhớ và Story Bible. Gemini API Key không bao giờ được tải lên.</p>
+      <div class="sync-status" id="syncStatus">Chưa kết nối. Nhập mã ID và nhấn “Lưu lên đám mây”.</div>
+      <p class="hint" id="syncIdHint">Dùng cùng một ID trên PC và iPhone để đồng bộ toàn bộ tủ chương, trí nhớ, Story Bible và cài đặt đọc. ID chính là khoá dữ liệu — hãy giữ kín.</p>
     </div>
     <div class="modal__foot">
       <button class="btn" data-close>Đóng</button>
@@ -1074,10 +1066,10 @@ details.sync-help code{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
         </div>
       </section>
       <section class="setting-block">
-        <h3>Đồng bộ đám mây</h3>
-        <p>Firebase PIN Sync dùng project Firestore riêng của bạn. PIN mặc định: <b style="color:var(--gold-2)">Baodang1706</b>.</p>
+        <h3>Đồng bộ PC ↔ Mobile</h3>
+        <p>Chỉ cần một mã ID duy nhất. ID mặc định: <b style="color:var(--gold-2)">Baodang1706</b>.</p>
         <div class="btn-row">
-          <button class="btn btn--gold" id="btnSync2"><svg class="i i--sm"><use href="#i-cloud"></use></svg>Mở Firebase PIN Sync</button>
+          <button class="btn btn--gold" id="btnSync2"><svg class="i i--sm"><use href="#i-cloud"></use></svg>Mở Đồng bộ ID</button>
         </div>
       </section>
       <section class="setting-block">
@@ -1218,7 +1210,9 @@ const LS = {
   memory: 'tgss2.memory.v1',
   ui: 'tgss2.ui.v1'
 };
-const DEFAULT_PIN = 'Baodang1706';
+const DEFAULT_SYNC_ID = 'Baodang1706';
+const RTDB_BASE = 'https://spy-sync-default-rtdb.asia-southeast1.firebasedatabase.app';
+const RTDB_ROOT = 'three-gods-novel';
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-3-flash-preview'];
 const TRACKS = [
   { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed' },
@@ -1383,16 +1377,16 @@ Chương 25 bắt đầu từ tiếng nứt ấy.`;
 const DEFAULT_SETTINGS = {
   apiKey: '',
   bible: DEFAULT_BIBLE,
-  pin: DEFAULT_PIN,
+  syncId: DEFAULT_SYNC_ID,
+  autoSync: false,
+  lastSyncAt: 0,
   fontSize: 19,
   lineHeight: 1.85,
   font: 'serif',
   volume: 0.7,
   track: 0,
   shuffle: false,
-  repeat: 'off',
-  fbProject: '',
-  fbKey: ''
+  repeat: 'off'
 };
 
 /* =========================================================
@@ -1477,9 +1471,13 @@ function loadState() {
   settings.repeat = ['off', 'all', 'one'].includes(settings.repeat) ? settings.repeat : 'off';
   settings.shuffle = !!settings.shuffle;
   settings.apiKey = String(settings.apiKey || '');
-  settings.pin = String(settings.pin || DEFAULT_PIN);
-  settings.fbProject = String(settings.fbProject || '');
-  settings.fbKey = String(settings.fbKey || '');
+  if (!settings.syncId && settings.pin) settings.syncId = settings.pin;
+  settings.syncId = String(settings.syncId || DEFAULT_SYNC_ID);
+  settings.autoSync = !!settings.autoSync;
+  settings.lastSyncAt = Number(settings.lastSyncAt) || 0;
+  delete settings.pin;
+  delete settings.fbProject;
+  delete settings.fbKey;
   if (!settings.bible || !String(settings.bible).trim()) settings.bible = DEFAULT_BIBLE;
 
   const hadChapters = store.has(LS.chapters);
@@ -1530,7 +1528,7 @@ function cacheEls() {
     'btnVol', 'volume', 'volLabel', 'sheetNow', 'sheetTitle', 'sheetSub', 'trackList',
     'volume2', 'volLabel2', 'btnVol2', 'btnShuffle2', 'btnRepeat2', 'repeatLabel', 'btnSheetPlay',
     'typeSize', 'typeSizeLabel', 'segLh', 'segFont', 'typePreview', 'typeLhLabel', 'typeFontLabel',
-    'bibleText', 'bibleCount', 'btnBibleSave', 'btnBibleReset', 'fbProject', 'fbKey', 'fbPin',
+    'bibleText', 'bibleCount', 'btnBibleSave', 'btnBibleReset', 'syncId', 'autoSync',
     'syncStatus', 'btnCloudPush', 'btnCloudPull', 'genOverlay', 'genTitle', 'genStage',
     'genModel', 'btnCancelGen', 'toasts', 'scrim', 'libraryPanel', 'studioPanel',
     'importFile', 'btnExportTxt', 'btnExportTxt2', 'btnExportTxt3', 'btnExportJson',
@@ -2434,6 +2432,7 @@ async function summarizeInBackground(chapter, preferredModel) {
         mem.updatedAt = Date.now();
         saveMemory();
         renderMemory();
+        autoSyncCloud();
       }
     }
   } catch (e) {
@@ -2543,6 +2542,7 @@ async function startGeneration(mode) {
     saveChapters();
     saveMemory();
     saveUi();
+    autoSyncCloud();
 
     el.directorNote.value = '';
     renderChapters();
@@ -2572,246 +2572,179 @@ async function startGeneration(mode) {
 }
 
 /* =========================================================
-   FIREBASE PIN SYNC
+   ID SYNC — FIREBASE REALTIME DATABASE
    ========================================================= */
+let syncBusy = false;
+let autoSyncTimer = 0;
+
 function setSync(message, type) {
+  if (!el.syncStatus) return;
   el.syncStatus.textContent = message;
   el.syncStatus.className = 'sync-status' + (type ? ' is-' + type : '');
 }
+function cleanSyncId(raw) {
+  return String(raw || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
+}
+function savedSyncId() {
+  return cleanSyncId(state.settings.syncId);
+}
+function syncUrl(id) {
+  return RTDB_BASE + '/' + RTDB_ROOT + '/' + encodeURIComponent(id) + '.json';
+}
+function syncPayload() {
+  return {
+    schema: 1,
+    app: 'three-gods-ss2',
+    updatedAt: Date.now(),
+    chapters: state.chapters,
+    memory: state.memory,
+    bible: state.settings.bible,
+    reading: {
+      fontSize: state.settings.fontSize,
+      lineHeight: state.settings.lineHeight,
+      font: state.settings.font
+    }
+  };
+}
+async function syncError(res) {
+  let body = '';
+  try { body = await res.text(); } catch (e) {}
+  let msg = '';
+  try {
+    const j = JSON.parse(body);
+    msg = typeof j.error === 'string' ? j.error : ((j.error && j.error.message) || '');
+  } catch (e) {}
+  if (res.status === 401 || res.status === 403) return 'Firebase từ chối truy cập (' + res.status + '). Kiểm tra Rules của Realtime Database.';
+  if (res.status === 404) return 'Không tìm thấy Realtime Database. Kiểm tra cấu hình.';
+  return msg || ('Firebase lỗi HTTP ' + res.status + '.');
+}
+function rememberSync(id, when) {
+  state.settings.syncId = id;
+  state.settings.lastSyncAt = when || Date.now();
+  saveSettings();
+}
 function fillSyncFields() {
-  el.fbProject.value = state.settings.fbProject || '';
-  el.fbKey.value = state.settings.fbKey || '';
-  el.fbPin.value = state.settings.pin || DEFAULT_PIN;
-  const configured = !!(state.settings.fbProject && state.settings.fbKey);
-  setSync(configured
-    ? 'Đã cấu hình Firebase. PIN hiện tại: ' + (state.settings.pin || DEFAULT_PIN) + '.'
-    : 'Chưa kết nối Firebase. Bạn vẫn có thể dùng app và sao lưu .json bất cứ lúc nào.');
+  const stored = savedSyncId();
+  const id = stored.length >= 4 ? stored : DEFAULT_SYNC_ID;
+  el.syncId.value = id;
+  el.autoSync.checked = !!state.settings.autoSync;
+  const last = Number(state.settings.lastSyncAt) || 0;
+  setSync(last
+    ? 'ID ' + id + ' · lần đồng bộ gần nhất ' + fmtDateTime(last) + '.'
+    : 'ID gợi ý: ' + DEFAULT_SYNC_ID + '. Nhập ID của bạn rồi lưu lên đám mây.');
 }
 function openSyncModal() {
   fillSyncFields();
   openModal('syncModal');
 }
-function readSyncConfig() {
-  const pid = el.fbProject.value.trim();
-  const apiKey = el.fbKey.value.trim();
-  const pin = el.fbPin.value.trim() || DEFAULT_PIN;
-  state.settings.fbProject = pid;
-  state.settings.fbKey = apiKey;
-  state.settings.pin = pin;
-  saveSettings();
-  return { pid: pid, apiKey: apiKey, pin: pin };
-}
-function firestoreUrl(pid, apiKey) {
-  return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(pid)
-    + '/databases/(default)/documents/novels/three-gods-ss2?key=' + encodeURIComponent(apiKey);
-}
-function firestorePartUrl(pid, apiKey, version, index) {
-  const partId = encodeURIComponent('ss2_' + version + '_' + index);
-  return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(pid)
-    + '/databases/(default)/documents/novels/three-gods-ss2/parts/' + partId
-    + '?key=' + encodeURIComponent(apiKey);
-}
-async function runPool(tasks, limit, onProgress) {
-  let cursor = 0;
-  let done = 0;
-  const workers = Array.from({ length: Math.min(limit, tasks.length) }, async () => {
-    while (true) {
-      const index = cursor++;
-      if (index >= tasks.length) return;
-      await tasks[index]();
-      done++;
-      if (onProgress) onProgress(done, tasks.length);
+async function pushCloud(silent, idOverride) {
+  if (syncBusy) return false;
+  const raw = idOverride != null ? idOverride : (el.syncId ? el.syncId.value : '');
+  const id = cleanSyncId(raw);
+  if (id.length < 4) {
+    if (!silent) {
+      setSync('Mã ID cần ít nhất 4 ký tự (chữ, số, - hoặc _).', 'err');
+      el.syncId.focus();
     }
-  });
-  await Promise.all(workers);
-}
-async function firebaseError(res) {
-  let body = '';
-  try { body = await res.text(); } catch (e) {}
-  let msg = '';
-  try { const j = JSON.parse(body); msg = (j.error && j.error.message) || ''; } catch (e) {}
-  if (res.status === 403) return 'Firestore từ chối truy cập (403). Kiểm tra Rules cho phép đọc/ghi.';
-  if (res.status === 404) return 'Không tìm thấy Firestore Database. Kiểm tra Project ID và đã bật Firestore chưa.';
-  if (res.status === 400) return msg || 'Yêu cầu không hợp lệ (400). Kiểm tra Web API Key.';
-  return msg || ('Firebase lỗi HTTP ' + res.status + '.');
-}
-function fsStr(field) {
-  if (!field) return '';
-  if (typeof field.stringValue === 'string') return field.stringValue;
-  return '';
-}
-function fsInt(field) {
-  if (!field) return 0;
-  const n = Number(field.integerValue != null ? field.integerValue : field.doubleValue);
-  return Number.isFinite(n) ? n : 0;
-}
-async function pushCloud() {
-  const cfg = readSyncConfig();
-  if (!cfg.pid || !cfg.apiKey) {
-    setSync('Cần nhập Firebase Project ID và Web API Key.', 'err');
-    return;
+    return false;
   }
-  el.btnCloudPush.disabled = true;
-  setSync('Đang chuẩn bị bản lưu…');
+  syncBusy = true;
+  if (!silent) {
+    el.btnCloudPush.disabled = true;
+    el.btnCloudPull.disabled = true;
+    setSync('Đang lưu tủ chuyện lên đám mây với ID ' + id + '…');
+  }
   try {
-    const now = Date.now();
-    const CHUNK = 10;
-    const groups = [];
-    for (let i = 0; i < state.chapters.length; i += CHUNK) groups.push(state.chapters.slice(i, i + CHUNK));
-    if (!groups.length) throw new Error('Chưa có chương nào để đẩy lên.');
-
-    let oldVersion = '';
-    let oldPartCount = 0;
-    try {
-      const oldRes = await fetch(firestoreUrl(cfg.pid, cfg.apiKey));
-      if (oldRes.ok) {
-        const oldData = await oldRes.json();
-        oldVersion = fsStr(oldData.fields && oldData.fields.version);
-        oldPartCount = fsInt(oldData.fields && oldData.fields.partCount);
-      }
-    } catch (e) { /* best effort */ }
-
-    const version = 'v' + now.toString(36) + Math.random().toString(36).slice(2, 5);
-    const tasks = groups.map((group, i) => async () => {
-      const body = {
-        fields: {
-          payload: { stringValue: JSON.stringify({ chapters: group }) }
-        }
-      };
-      const res = await fetch(firestorePartUrl(cfg.pid, cfg.apiKey, version, i), {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) throw new Error(await firebaseError(res));
-    });
-    await runPool(tasks, 3, (done, total) => {
-      setSync('Đang đẩy phần ' + done + '/' + total + '…');
-    });
-
-    const metaBody = {
-      fields: {
-        schema: { integerValue: '2' },
-        app: { stringValue: 'three-gods-ss2' },
-        pin: { stringValue: cfg.pin },
-        updatedAt: { integerValue: String(now) },
-        version: { stringValue: version },
-        partCount: { integerValue: String(groups.length) },
-        chapterCount: { integerValue: String(state.chapters.length) },
-        memory: { stringValue: JSON.stringify(state.memory) },
-        bible: { stringValue: state.settings.bible }
-      }
-    };
-    const res = await fetch(firestoreUrl(cfg.pid, cfg.apiKey), {
-      method: 'PATCH',
+    const payload = syncPayload();
+    const res = await fetch(syncUrl(id), {
+      method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(metaBody)
+      body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error(await firebaseError(res));
-
-    if (oldVersion && oldVersion !== version && oldPartCount > 0) {
-      for (let i = 0; i < oldPartCount; i++) {
-        fetch(firestorePartUrl(cfg.pid, cfg.apiKey, oldVersion, i), { method: 'DELETE' }).catch(() => {});
-      }
-    }
-    setSync('Đã đẩy ' + state.chapters.length + ' chương (' + groups.length + ' phần) lúc ' + fmtDateTime(now) + '. PIN: ' + cfg.pin, 'ok');
-    toast('Đồng bộ lên đám mây thành công.', 'ok');
+    if (!res.ok) throw new Error(await syncError(res));
+    rememberSync(id, payload.updatedAt);
+    if (el.syncId) el.syncId.value = id;
+    setSync('Đã lưu ' + payload.chapters.length + ' chương lúc ' + fmtDateTime(payload.updatedAt) + ' · ID: ' + id, 'ok');
+    if (!silent) toast('Đã lưu lên đám mây.', 'ok');
+    return true;
   } catch (err) {
-    setSync('Không đẩy được: ' + (err.message || 'lỗi mạng.'), 'err');
+    setSync('Không lưu được: ' + (err.message || 'lỗi mạng.'), 'err');
+    if (!silent) toast('Không lưu được lên đám mây.', 'err');
+    return false;
   } finally {
-    el.btnCloudPush.disabled = false;
+    syncBusy = false;
+    if (el.btnCloudPush) el.btnCloudPush.disabled = false;
+    if (el.btnCloudPull) el.btnCloudPull.disabled = false;
   }
+}
+function applyReadingSettings(reading) {
+  const r = reading && typeof reading === 'object' ? reading : {};
+  if (r.fontSize != null) state.settings.fontSize = clamp(Math.round(Number(r.fontSize) || 19), 16, 22);
+  if (r.lineHeight != null) state.settings.lineHeight = clamp(Number(r.lineHeight) || 1.85, 1.6, 2.05);
+  if (r.font === 'sans' || r.font === 'serif') state.settings.font = r.font;
 }
 async function pullCloud() {
-  const cfg = readSyncConfig();
-  if (!cfg.pid || !cfg.apiKey) {
-    setSync('Cần nhập Firebase Project ID và Web API Key.', 'err');
-    return;
+  if (syncBusy) return false;
+  const id = cleanSyncId(el.syncId ? el.syncId.value : '');
+  if (id.length < 4) {
+    setSync('Mã ID cần ít nhất 4 ký tự (chữ, số, - hoặc _).', 'err');
+    el.syncId.focus();
+    return false;
   }
+  syncBusy = true;
+  el.btnCloudPush.disabled = true;
   el.btnCloudPull.disabled = true;
-  setSync('Đang tìm bản lưu trên Firestore…');
+  setSync('Đang tải dữ liệu cho ID ' + id + '…');
   try {
-    const res = await fetch(firestoreUrl(cfg.pid, cfg.apiKey));
-    if (res.status === 404) {
-      setSync('Chưa có bản lưu trên đám mây. Hãy nhấn “Đẩy lên đám mây” trước.', 'err');
-      return;
+    const res = await fetch(syncUrl(id) + '?ts=' + Date.now(), { method: 'GET', cache: 'no-store' });
+    if (!res.ok) throw new Error(await syncError(res));
+    const data = await res.json().catch(() => null);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.chapters)) {
+      throw new Error('Chưa có dữ liệu cho ID này. Hãy lưu lên đám mây từ thiết bị kia trước.');
     }
-    if (!res.ok) throw new Error(await firebaseError(res));
-    const data = await res.json();
-    const fields = data.fields || {};
-    const remotePin = fsStr(fields.pin);
-    if (String(remotePin) !== String(cfg.pin)) {
-      setSync('PIN không đúng. Không thể kéo bản lưu.', 'err');
-      return;
-    }
-
-    let chapters = [];
-    let memory = [];
-    let bible = '';
-    let when = fsInt(fields.updatedAt) || Date.now();
-    const version = fsStr(fields.version);
-    const partCount = fsInt(fields.partCount);
-    const chapterCount = fsInt(fields.chapterCount);
-
-    if (version && partCount > 0) {
-      const partResults = new Array(partCount);
-      const tasks = Array.from({ length: partCount }, (_, i) => async () => {
-        const partRes = await fetch(firestorePartUrl(cfg.pid, cfg.apiKey, version, i));
-        if (!partRes.ok) throw new Error('Thiếu phần ' + (i + 1) + '/' + partCount + ' của bản lưu.');
-        const partData = await partRes.json();
-        const raw = fsStr(partData.fields && partData.fields.payload);
-        if (!raw) throw new Error('Phần ' + (i + 1) + ' của bản lưu bị trống.');
-        let parsed;
-        try { parsed = JSON.parse(raw); } catch (e) { throw new Error('Phần ' + (i + 1) + ' của bản lưu bị hỏng.'); }
-        partResults[i] = Array.isArray(parsed.chapters) ? parsed.chapters : [];
-      });
-      await runPool(tasks, 4, (done, total) => {
-        setSync('Đang tải phần ' + done + '/' + total + '…');
-      });
-      chapters = partResults.flat();
-    } else {
-      const legacy = fsStr(fields.payload);
-      if (!legacy) throw new Error('Bản lưu trên đám mây trống hoặc sai định dạng.');
-      let payload;
-      try { payload = JSON.parse(legacy); } catch (e) { throw new Error('Bản lưu trên đám mây bị hỏng.'); }
-      chapters = payload.chapters || [];
-      memory = payload.memory || [];
-      bible = payload.bible || '';
-    }
-
-    chapters = sanitizeChapters(chapters);
-    if (chapterCount > 0) chapters = chapters.slice(0, chapterCount);
+    const chapters = sanitizeChapters(data.chapters);
     if (!chapters.length) throw new Error('Bản lưu không có chương hợp lệ.');
-
-    if (version && partCount > 0) {
-      try { memory = JSON.parse(fsStr(fields.memory) || '[]'); } catch (e) { memory = []; }
-      bible = fsStr(fields.bible);
-    }
-    memory = sanitizeMemory(memory);
-
+    const memory = sanitizeMemory(data.memory);
+    const when = Number(data.updatedAt) || Date.now();
     if (!window.confirm('Tải bản lưu ' + chapters.length + ' chương (' + fmtDateTime(when) + ') và thay thế dữ liệu trên thiết bị?')) {
-      setSync('Đã huỷ kéo bản lưu.');
-      return;
+      setSync('Đã huỷ tải bản lưu.');
+      return false;
     }
     state.chapters = chapters;
     state.memory = memory;
-    if (typeof bible === 'string' && bible.trim()) state.settings.bible = bible;
+    if (typeof data.bible === 'string' && data.bible.trim()) state.settings.bible = data.bible;
+    applyReadingSettings(data.reading);
     state.ui.currentId = chapters[chapters.length - 1].id;
     state.ui.scrolls = {};
+    rememberSync(id, Date.now());
     saveChapters();
     saveMemory();
     saveSettings();
     saveUi();
+    applyType();
+    syncTypeUI();
     renderChapters();
     renderReader();
     renderStudio();
-    setSync('Đã kéo ' + chapters.length + ' chương về máy lúc ' + fmtDateTime(Date.now()) + '.', 'ok');
+    setSync('Đã tải ' + chapters.length + ' chương từ ID ' + id + ' lúc ' + fmtDateTime(Date.now()) + '.', 'ok');
     toast('Đã đồng bộ từ đám mây.', 'ok');
+    return true;
   } catch (err) {
-    setSync('Không kéo được: ' + (err.message || 'lỗi mạng.'), 'err');
+    setSync('Không tải được: ' + (err.message || 'lỗi mạng.'), 'err');
+    toast('Không tải được bản lưu.', 'err');
+    return false;
   } finally {
+    syncBusy = false;
+    el.btnCloudPush.disabled = false;
     el.btnCloudPull.disabled = false;
   }
+}
+function autoSyncCloud() {
+  if (!state.settings.autoSync) return;
+  const id = savedSyncId();
+  if (!id || id.length < 4) return;
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer = setTimeout(() => { pushCloud(true, id); }, 1200);
 }
 
 /* =========================================================
@@ -3085,15 +3018,21 @@ function bindEvents() {
   });
 
   /* sync modal */
-  [el.fbProject, el.fbKey, el.fbPin].forEach(input => {
-    input.addEventListener('change', () => {
-      state.settings.fbProject = el.fbProject.value.trim();
-      state.settings.fbKey = el.fbKey.value.trim();
-      state.settings.pin = el.fbPin.value.trim() || DEFAULT_PIN;
-      saveSettings();
-    });
+  el.syncId.addEventListener('change', () => {
+    const id = cleanSyncId(el.syncId.value) || DEFAULT_SYNC_ID;
+    el.syncId.value = id;
+    state.settings.syncId = id;
+    saveSettings();
+    setSync('ID đã lưu trên thiết bị. Nhấn “Lưu lên đám mây” hoặc “Tải về thiết bị này”.');
   });
-  el.btnCloudPush.addEventListener('click', pushCloud);
+  el.autoSync.addEventListener('change', () => {
+    state.settings.autoSync = el.autoSync.checked;
+    saveSettings();
+    toast(el.autoSync.checked
+      ? 'Tự động đồng bộ sau mỗi chương mới.'
+      : 'Đã tắt tự động đồng bộ.', 'ok');
+  });
+  el.btnCloudPush.addEventListener('click', () => pushCloud(false));
   el.btnCloudPull.addEventListener('click', pullCloud);
 
   /* data */
@@ -3194,7 +3133,7 @@ function init() {
 }
 function renderLibStatus() {
   const note = $('.rail__note');
-  if (note) note.innerHTML = 'Tự động lưu trên thiết bị · Firebase PIN Sync tùy chọn';
+  if (note) note.innerHTML = 'Tự động lưu trên thiết bị · Đồng bộ ID tùy chọn';
 }
 function setVH() {
   document.documentElement.style.setProperty('--vh', window.innerHeight + 'px');
