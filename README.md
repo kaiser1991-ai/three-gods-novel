@@ -13,7 +13,8 @@
 - **Bảng đạo diễn**: nhập chỉ đạo tình tiết, chọn gợi ý nhanh, viết tiếp chương mới hoặc viết lại chương hiện tại.
 - **Trí nhớ tự động**: sau mỗi chương mới, app lưu tóm tắt 4–5 dòng và đưa vào ngữ cảnh các chương sau.
 - **Đánh dấu tự động + thanh tiến độ**: dải vàng 2px ở mép trên, tự lưu chương và vị trí đọc lên máy lẫn Firebase, mở lại là đọc tiếp đúng chỗ.
-- **Minh họa cảnh AI**: một nút trong chương tạo tranh light novel điện ảnh từ chính nội dung cảnh, lưu ảnh vào chương để không mất khi tải lại.
+- **Minh họa theo cảnh cao trào**: nút **🎨 Minh họa cảnh này** xuất hiện ở `[CINEMA – MỞ ĐẦU]` và từng `[CHUYỂN CẢNH]`; ảnh được nén thành JPEG `960×540`, chất lượng `0.72`, lưu cùng cảnh và đồng bộ Firebase.
+- **Kho ảnh**: xem ảnh theo chương/cảnh, dung lượng từng ảnh và tổng dung lượng, tải về, xóa từng ảnh hoặc xóa tất cả để giải phóng `localStorage`.
 - **Nhạc tự đổi theo cảnh**: bật `🎭 Nhạc tự theo cảnh` để app chuyển giữa nhóm nhạc hành động và nhóm nhạc cảm xúc theo từ khóa chương.
 
 ## Trải nghiệm đọc Light Novel
@@ -28,15 +29,22 @@
 
 ### 2. Minh họa cảnh AI
 
-- Nút **🎨 Minh họa cảnh này** nằm ngay dưới tiêu đề chương, phía trên dải `[CINEMA – …]`.
-- App đọc nội dung chương, nhận diện nhân vật (Bảo áo đen – đoản đao, Lê Hoàng ánh sáng vàng, Kaien bóng tối, Hạ Nhi, Linh, Đức), bối cảnh (đấu trường trên trời, pháo đài đen, rừng cổ, hồi tưởng…) và ghép prompt **Dark Fantasy Anime Light Novel**.
+- Nút **🎨 Minh họa cảnh này** nằm tại từng mốc `[CINEMA – MỞ ĐẦU]` và `[CHUYỂN CẢNH]`; prompt được tạo từ nội dung riêng của cảnh đó, có nhận diện nhân vật và bối cảnh.
+- App nhận diện nhân vật (Bảo áo đen – đoản đao, Lê Hoàng ánh sáng vàng, Kaien bóng tối, Hạ Nhi, Linh, Đức), bối cảnh (đấu trường trên trời, pháo đài đen, rừng cổ, hồi tưởng…) và ghép prompt **Dark Fantasy Anime Light Novel**.
 - Ảnh lấy từ Pollinations keyless: `https://image.pollinations.ai/prompt/<prompt>?width=1024&height=576&nologo=true&seed=<random>`.
-- Ảnh sau khi tải được **kiểm tra và lưu thẳng vào chương dưới dạng JPEG data URL** (khoảng 40–150 KB mỗi tranh). Nhờ vậy tranh hiện tức thì, không gọi lại máy chủ mỗi lần mở, không bị thay bằng thẻ thông báo khi hết lượt, và đi theo bản đồng bộ sang iPhone.
-- Có nút **⬇️ Tải ảnh** (`three-gods-chuong-N-minh-hoa.jpg`) và **🔄 Vẽ lại**.
+- Ảnh sau khi tải được **kiểm tra rồi nén về JPEG `960×540`, chất lượng `0.72`** trước khi lưu vào mảng `scenes` của chương. Ảnh lưu cục bộ và đi theo bản đồng bộ sang iPhone; thẻ ảnh dùng `loading="lazy"` để giảm tải khi cuộn.
+- Có thể **vẽ lại cảnh**, tải ảnh ngay bên dưới cảnh hoặc mở **🖼️ Kho ảnh** để tải/xóa ảnh.
 - Pollinations miễn phí giới hạn **1 ảnh / 45 giây / IP**. Khi quá lượt, máy chủ trả `402`/`503` kèm `Retry-After`, hoặc trả về ảnh thẻ “Free limit reached” với HTTP 200 — app nhận diện cả hai (kiểm tra status + dò vùng nền sáng ở đáy ảnh) nên **không bao giờ lưu nhầm thẻ thông báo** và báo thời gian chờ thân thiện.
 - Tranh cũ vẫn được giữ nguyên nếu lần vẽ lại thất bại.
 
-### 3. Nhạc tự đổi theo cảnh
+### 3. Kho ảnh minh họa
+
+- Mở bằng nút **🖼️ Kho ảnh** trên thanh đầu trang hoặc trong AI Studio.
+- Danh sách hiển thị chương, cảnh và dung lượng từng ảnh; ảnh thu nhỏ chỉ tải khi cần.
+- Nút **⬇️ Tải về** tải ảnh riêng; **🗑️ Xóa** gỡ một ảnh; **Xóa tất cả ảnh** gỡ toàn bộ ảnh minh họa khỏi các chương, giải phóng `localStorage` và đẩy thay đổi lên Firebase.
+- Ảnh trong kho bao gồm cả ảnh cũ lưu ở trường `image` và ảnh theo cảnh trong `scenes`.
+
+### 4. Nhạc tự đổi theo cảnh
 
 - Nút **🎭 Nhạc tự theo cảnh** nằm ngay trên thanh phát nhạc. Mặc định tắt.
 - Hai nhóm nhạc:
@@ -64,7 +72,7 @@ three-gods-novel/
    └─ lac-troi.mp3
 ```
 
-Không đổi tên file MP3 và không đổi vị trí thư mục. App tự mã hoá khoảng trắng trong đường dẫn để Safari iOS 15 phát được.
+Không đổi tên file MP3 và không đổi vị trí thư mục. App dựng URL từ đúng tên từng file bằng `encodeURI`, mã hóa khoảng trắng và escape dấu ngoặc của `MONTAGEM CARBONICA (Slowed).mp3` để đường dẫn ổn định trên Safari iOS 15.
 
 ## Chạy trên máy
 
@@ -159,11 +167,11 @@ Các khoá `localStorage`:
 | Khoá | Nội dung |
 | --- | --- |
 | `tgss2.settings.v1` | API key, cỡ chữ, font, nhạc, Mã ID đồng bộ, Story Bible, `moodAuto` |
-| `tgss2.chapters.v1` | Danh sách chương, kèm ảnh minh họa (data URL) nếu có |
+| `tgss2.chapters.v1` | Danh sách chương, ảnh minh họa cũ và ảnh theo cảnh (`scenes`, JPEG data URL) nếu có |
 | `tgss2.memory.v1` | Tóm tắt cốt truyện |
 | `tgss2.ui.v1` | Chương đang đọc, vị trí cuộn từng chương, thời điểm bookmark |
 
-- Ảnh minh họa được lưu ngay trong chương nên làm tăng dung lượng `localStorage` và bản đồng bộ; mỗi tranh thường 40–150 KB (base64).
+- Ảnh minh họa được lưu ngay trong chương nên làm tăng dung lượng `localStorage` và bản đồng bộ. Mở Kho ảnh để theo dõi dung lượng, tải ảnh cần giữ và xóa từng ảnh hoặc tất cả ảnh khi cần giải phóng bộ nhớ.
 - `localStorage` có giới hạn dung lượng (thường 5–10 MB mỗi origin). Với truyện dài hoặc nhiều tranh, hãy xuất `.json` định kỳ.
 - File `.json` chứa chương, trí nhớ, Story Bible và tuỳ chọn đọc; **không** chứa Gemini API key hay Mã ID đồng bộ.
 - **Cài đặt → Xoá dữ liệu** đưa tủ truyện về Chương 24 và xoá trí nhớ; không thể hoàn tác.
@@ -237,7 +245,7 @@ Repo đích: `kaiser1991-ai/three-gods-novel`.
 - Chuyển động dùng `transform`/`opacity`; tôn trọng `prefers-reduced-motion`.
 - Không dùng `:has()`, `dvh` hay lookbehind regex để tương thích iOS 15.
 - Thanh tiến độ đọc chỉ đổi `transform: scaleX()`; bookmark và vị trí cuộn lưu cục bộ ngay, đẩy mây sau 5 giây ngừng cuộn — không chặn thao tác đọc.
-- Ảnh minh họa được xác thực bằng `fetch` (status, `Content-Type`, `Retry-After`) và phép dò vùng nền sáng ở đáy để loại thẻ thông báo của Pollinations trước khi lưu thành JPEG data URL.
+- Ảnh minh họa được xác thực bằng `fetch` (status, `Content-Type`, `Retry-After`) và phép dò vùng nền sáng ở đáy để loại thẻ thông báo của Pollinations trước khi lưu thành JPEG data URL `960×540` (quality `0.72`). Ảnh trong bài và Kho ảnh tải trễ bằng `loading="lazy"` để giảm tải bộ nhớ và giữ cuộn mượt trên iPhone 7 Plus.
 - Nhạc tự đổi chỉ đổi `audio.src` qua hai lần fade ngắn; không tạo thêm phần tử audio, không làm giật giao diện.
 
 ## Giấy phép

@@ -125,6 +125,7 @@ a{color:inherit}
 /* ===== LEFT RAIL ===== */
 .rail{
   min-height:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
   display:flex;flex-direction:column;
   padding:22px 16px 18px;
   background:#0D1320;
@@ -198,6 +199,7 @@ a{color:inherit}
 /* ===== READER ===== */
 .reader{
   min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
   position:relative;scroll-behavior:smooth;
   background:linear-gradient(180deg,rgba(255,255,255,.012),transparent 220px);
 }
@@ -315,6 +317,7 @@ a{color:inherit}
 /* ===== STUDIO ===== */
 .studio{
   min-height:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
   padding:22px 18px 24px;
   background:#0D1320;
   border-left:1px solid var(--line);
@@ -423,23 +426,27 @@ input[type=range]::-moz-range-progress{height:3px;border-radius:3px;background:v
 input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--gold-2)}
 
 /* ===== SCENE ILLUSTRATION / MOOD / RESUME ===== */
-.scene-bar{display:flex;align-items:center;gap:8px;margin-top:15px}
 .scene-btn{
-  height:30px;padding:0 13px;border-radius:999px;
+  height:32px;padding:0 13px;border-radius:999px;
   border:1px solid rgba(201,164,92,.34);background:rgba(201,164,92,.08);
   color:#E4D2A6;font:700 9.5px/1 var(--sans);letter-spacing:.05em;
   display:inline-flex;align-items:center;gap:6px;transition:background .18s,color .18s,border-color .18s;
 }
 .scene-btn:hover{background:rgba(201,164,92,.16);border-color:rgba(232,206,147,.55);color:var(--gold-2)}
 .scene-btn:disabled{opacity:.6;cursor:progress}
+.scene-block{margin:16px 0 4px}
+.scene-genbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px dashed rgba(201,164,92,.14)}
+.scene-tag{font:700 8.5px var(--sans);letter-spacing:.17em;text-transform:uppercase;color:rgba(201,164,92,.58);white-space:nowrap}
+.scene-section + .scene-section .cine{margin-top:34px}
 .scene-art{margin:2px 0 24px}
 .scene-art[hidden]{display:none}
-.scene-figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.26);background:#0B111C;box-shadow:0 20px 54px -26px rgba(0,0,0,.85)}
+.scene-figure{margin:0 0 20px;border-radius:14px;overflow:hidden;border:1px solid rgba(201,164,92,.26);background:#0B111C;box-shadow:0 20px 54px -26px rgba(0,0,0,.85);contain:layout paint}
 .scene-figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0B111C}
 .scene-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid var(--line);font:600 9px/1.4 var(--sans);letter-spacing:.05em;color:var(--muted)}
 .scene-links{display:flex;gap:4px;flex:0 0 auto}
-.scene-link{border:0;background:transparent;color:var(--gold-2);font:700 9px/1 var(--sans);letter-spacing:.04em;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.scene-link{border:0;background:transparent;color:var(--gold-2);font:700 9px/1 var(--sans);letter-spacing:.04em;padding:5px 7px;border-radius:6px;white-space:nowrap;min-height:28px;display:inline-flex;align-items:center}
 .scene-link:hover{background:rgba(201,164,92,.12)}
+.scene-link--danger{color:#E3A196}
 .scene-loading{aspect-ratio:16/9;display:grid;place-items:center;color:#6C7486;font:600 9.5px/1.6 var(--sans);letter-spacing:.1em;text-align:center;padding:0 18px;background:linear-gradient(110deg,#0B111C 20%,#101828 50%,#0B111C 80%);background-size:220% 100%;animation:sceneShimmer 1.5s linear infinite}
 @keyframes sceneShimmer{to{background-position:-220% 0}}
 .mood-toggle{
@@ -459,11 +466,44 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
   box-shadow:0 12px 30px -16px rgba(0,0,0,.95);
 }
 .resume-chip[hidden]{display:none}
+
+/* ===== IMAGE GALLERY ===== */
+.gallery-body{gap:12px}
+.gallery-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gallery-summary span{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--line-gold);background:rgba(201,164,92,.07);font:700 9.5px var(--sans);letter-spacing:.04em;color:var(--gold-2)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.gallery-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0A101B}
+.gallery-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#070B13;aspect-ratio:16/9;overflow:hidden}
+.gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery-thumb::after{content:"⤢";position:absolute;right:7px;bottom:7px;width:22px;height:22px;border-radius:6px;background:rgba(4,7,12,.72);color:#E4D2A6;font:700 11px/22px var(--sans);text-align:center;pointer-events:none}
+.gallery-info{display:flex;flex-direction:column;gap:2px;padding:8px 10px 6px;min-width:0}
+.gallery-info strong{font:600 10.5px/1.3 var(--sans);color:#E6E0D3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-info span{font:500 9px/1.4 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-actions{display:flex;gap:6px;padding:0 10px 10px;margin-top:auto}
+.gallery-actions .btn{flex:1;height:34px;font-size:9.5px;padding:0 5px}
+.gallery-empty{padding:34px 18px;text-align:center;color:var(--muted);font:500 11px/1.7 var(--sans);border:1px dashed var(--line);border-radius:12px}
+.gallery-view{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(4,7,12,.975);border-radius:20px}
+.gallery-view[hidden]{display:none}
+.gallery-view img{max-width:100%;max-height:calc(100% - 84px);object-fit:contain;border-radius:10px;background:#000}
+.gallery-view__x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#C9CEDA;font:600 15px/1 var(--sans)}
+.gallery-view__bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font:600 10px var(--sans);color:var(--muted)}
 @media (max-width:760px){
-  .mood-toggle{bottom:calc(74px + var(--safe-b));right:10px;height:26px;font-size:8.5px;padding:0 9px}
-  .resume-chip{bottom:calc(74px + var(--safe-b));left:10px;height:28px;font-size:9px;padding:0 10px;max-width:calc(100vw - 158px)}
-  .scene-bar{margin-top:12px}
-  .scene-figure figcaption{padding:8px 10px}
+  .mood-toggle{bottom:calc(84px + var(--safe-b));right:10px;height:44px;font-size:9.5px;padding:0 14px}
+  .resume-chip{bottom:calc(84px + var(--safe-b));left:10px;height:44px;font-size:9.5px;padding:0 13px;max-width:calc(100vw - 176px)}
+  .scene-btn{min-height:44px;padding:0 16px;font-size:10.5px}
+  .scene-genbar{padding:10px 0;gap:8px}
+  .scene-tag{font-size:9px}
+  .scene-figure figcaption{flex-wrap:wrap;gap:6px;padding:9px 10px}
+  .scene-links{width:100%;justify-content:flex-end}
+  .scene-link{min-height:44px;padding:0 12px;font-size:10px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery-actions .btn{height:44px;font-size:9px}
+  .gallery-info strong{font-size:10px}
+  .gallery-view{padding:12px}
+  .gallery-view__bar .btn{height:44px}
+}
+@media (max-width:359px){
+  .gallery-grid{grid-template-columns:1fr}
 }
 
 /* ===== SCRIM / DRAWERS ===== */
@@ -495,7 +535,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
   background:rgba(255,255,255,.025);color:#8A92A2;display:grid;place-items:center;
 }
 .xbtn:hover{color:var(--gold-2);border-color:var(--line-gold);background:rgba(201,164,92,.07)}
-.modal__body{padding:16px 22px 6px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.modal__body{padding:16px 22px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:14px}
 .modal__foot{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:15px 22px 21px;flex:none}
 .modal__foot .btn{min-width:96px}
 .lbl{display:flex;flex-direction:column;gap:7px;font:700 9.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#8F97A7}
@@ -677,7 +717,7 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
   .brand__text strong{font-size:10.5px;letter-spacing:.19em}
   .brand__text span{font-size:8.5px;letter-spacing:.08em;margin-top:3px}
   .topbar__actions .iconbtn span:not(.aa){display:none}
-  .iconbtn{height:36px;min-width:36px;padding:0 7px}
+  .iconbtn{height:40px;min-width:40px;padding:0 7px}
   .iconbtn .aa{font-size:16px}
   .reader__inner{padding:28px 20px 58px}
   .chapter-title{font-size:31px;margin-top:11px}
@@ -690,12 +730,12 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
   .director__head h3{font-size:20px}
   .director__actions{flex-direction:column}
   .director__actions .btn{width:100%;min-width:0}
-  .player{height:calc(64px + var(--safe-b));padding:0 10px var(--safe-b);gap:6px;grid-template-columns:minmax(0,1fr) auto auto}
-  .player__controls{gap:1px}
+  .player{height:calc(68px + var(--safe-b));padding:0 10px var(--safe-b);gap:6px;grid-template-columns:minmax(0,1fr) auto auto}
+  .player__controls{gap:2px}
   .player__meta{display:flex;gap:2px}
   #playerTime,.vol,#btnShuffle,#btnPrevTrack,#btnRepeat{display:none}
-  .pbtn--play{width:44px;height:44px;margin:0 2px}
-  .pbtn{width:36px;height:36px}
+  .pbtn--play{width:48px;height:48px;margin:0 2px}
+  .pbtn{width:44px;height:44px}
   .cover{width:38px;height:38px;border-radius:9px}
   .now strong{font-size:10.5px}
   .now span{font-size:8px}
@@ -707,7 +747,7 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
   .modal__head h2{font-size:24px}
   .modal__body{padding:14px 18px 4px}
   .modal__foot{padding:14px 18px calc(18px + var(--safe-b))}
-  .modal__foot .btn{flex:1;white-space:nowrap;font-size:10.5px}
+  .modal__foot .btn{flex:1;white-space:nowrap;font-size:10.5px;height:44px}
   .grid2{grid-template-columns:1fr}
   .toasts{bottom:calc(78px + var(--safe-b))}
   .type-preview{padding:16px 14px}
@@ -759,6 +799,7 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.1 4.1"/><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7a10.6 10.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15.5l-4.5-4.5L7 19.5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9.5 17H2.5L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
@@ -782,6 +823,9 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
       </button>
       <button class="iconbtn topbar__drawerbtn" id="btnStudio" aria-label="Mở AI Studio" aria-expanded="false">
         <svg class="i"><use href="#i-sparkles"></use></svg><span>AI Studio</span>
+      </button>
+      <button class="iconbtn" id="btnGallery" aria-label="Kho ảnh minh họa" title="Kho ảnh minh họa">
+        <svg class="i"><use href="#i-image"></use></svg><span>Kho ảnh</span>
       </button>
       <button class="iconbtn" id="btnSettings" aria-label="Cài đặt" title="Cài đặt">
         <svg class="i"><use href="#i-sliders"></use></svg>
@@ -824,9 +868,6 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
           <p class="chapter-kicker" id="chapterKicker">Chương 24 · Hồi tưởng</p>
           <h1 class="chapter-title" id="chapterTitle">Điểm Khởi Đầu</h1>
           <div class="chapter-meta" id="chapterMeta"></div>
-          <div class="scene-bar">
-            <button class="scene-btn" id="btnScene" type="button">🎨 Minh họa cảnh này</button>
-          </div>
         </header>
         <div class="head-rule"></div>
         <div class="scene-art" id="sceneArt" hidden></div>
@@ -912,6 +953,15 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
       <button class="btn btn--ghost btn--block" id="btnBible">
         <svg class="i i--sm"><use href="#i-pen"></use></svg>⚙️ Sửa Story Bible
       </button>
+
+      <section class="card">
+        <div class="card__head">
+          <h3>Kho ảnh minh họa</h3>
+          <span class="pill" id="galleryCountPill">0</span>
+        </div>
+        <button class="btn btn--ghost btn--block" id="btnGallery2" type="button">🖼️ Mở Kho ảnh</button>
+        <p class="hint" id="galleryStudioNote">Chưa có ảnh minh họa. Ảnh lưu trong chương và đồng bộ cùng truyện.</p>
+      </section>
 
       <section class="card">
         <div class="card__head">
@@ -1144,6 +1194,34 @@ kbd{font:600 9.5px var(--sans);color:var(--ink-dim);border:1px solid var(--line)
   </div>
 </div>
 
+<!-- GALLERY MODAL -->
+<div class="modal" id="galleryModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card modal__card--wide" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal__head">
+      <div>
+        <p class="eyebrow">Thư viện hình ảnh</p>
+        <h2 id="galleryTitle">Kho ảnh minh họa</h2>
+        <p>Xem, tải về hoặc xóa ảnh để giải phóng bộ nhớ máy và bản đồng bộ.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="Đóng"><svg class="i"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal__body gallery-body" id="galleryBody"></div>
+    <div class="modal__foot">
+      <button class="btn btn--danger" id="btnGalleryClear" style="margin-right:auto">🗑️ Xóa tất cả ảnh</button>
+      <button class="btn" data-close>Đóng</button>
+    </div>
+    <div class="gallery-view" id="galleryView" hidden>
+      <button class="gallery-view__x" id="galleryViewClose" type="button" aria-label="Đóng ảnh">✕</button>
+      <img id="galleryViewImg" alt="Ảnh minh họa">
+      <div class="gallery-view__bar">
+        <span id="galleryViewLabel"></span>
+        <button class="btn btn--gold btn--sm" id="galleryViewDownload" type="button">⬇️ Tải ảnh</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GENERATION OVERLAY -->
 <div class="overlay" id="genOverlay" hidden>
   <div class="overlay__bar overlay__bar--top"></div>
@@ -1222,14 +1300,14 @@ const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash',
 const RETRY_DELAY_MS = 1200;
 const MAX_OVERLOAD_RETRIES = 2;
 const TRACKS = [
-  { file: './file_mp3/MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed', mood: 'action' },
-  { file: './file_mp3/MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk', mood: 'action' },
-  { file: './file_mp3/judas-phonk.mp3', title: 'Judas Phonk', tag: 'Phonk', mood: 'action' },
-  { file: './file_mp3/tap-yeu-di.mp3', title: 'Tạp Yêu Đi', tag: 'Việt', mood: 'chill' },
-  { file: './file_mp3/mashup-khong-dau-nua-roi.mp3', title: 'Không Đâu Nữa Rồi', tag: 'Mashup', mood: 'chill' },
-  { file: './file_mp3/trang-non.mp3', title: 'Trăng Nôn', tag: 'Việt', mood: 'chill' },
-  { file: './file_mp3/thanh-do.mp3', title: 'Thánh Đồ', tag: 'Việt', mood: 'chill' },
-  { file: './file_mp3/lac-troi.mp3', title: 'Lạc Trôi', tag: 'Việt', mood: 'chill' }
+  { file: 'MONTAGEM CARBONICA (Slowed).mp3', title: 'MONTAGEM CARBONICA', tag: 'Slowed', mood: 'action' },
+  { file: 'MONTAGEM GLORIA.mp3', title: 'MONTAGEM GLORIA', tag: 'Phonk', mood: 'action' },
+  { file: 'judas-phonk.mp3', title: 'Judas Phonk', tag: 'Phonk', mood: 'action' },
+  { file: 'tap-yeu-di.mp3', title: 'Tạp Yêu Đi', tag: 'Việt', mood: 'chill' },
+  { file: 'mashup-khong-dau-nua-roi.mp3', title: 'Không Đâu Nữa Rồi', tag: 'Mashup', mood: 'chill' },
+  { file: 'trang-non.mp3', title: 'Trăng Nôn', tag: 'Việt', mood: 'chill' },
+  { file: 'thanh-do.mp3', title: 'Thánh Đồ', tag: 'Việt', mood: 'chill' },
+  { file: 'lac-troi.mp3', title: 'Lạc Trôi', tag: 'Việt', mood: 'chill' }
 ];
 
 const DEFAULT_BIBLE = `KINH THÁNH CỐT TRUYỆN — THREE GODS & THE GOD'S HEART (SEASON 2)
@@ -1416,7 +1494,7 @@ const store = {
     catch (e) {
       if (!storageWarned) {
         storageWarned = true;
-        toast('Bộ nhớ trình duyệt đã đầy. Hãy xuất .json để sao lưu.', 'err', 7000);
+        toast('Bộ nhớ trình duyệt đã đầy. Mở 🖼️ Kho ảnh để xóa ảnh hoặc xuất .json để sao lưu.', 'err', 7000);
       }
       return false;
     }
@@ -1433,19 +1511,40 @@ let ui = {};
 function makeSeedChapter() {
   return {
     id: 'seed-ch24', number: 24, title: 'Điểm Khởi Đầu', recap: true,
-    content: SEED_TEXT, createdAt: 0
+    content: SEED_TEXT, createdAt: 0, scenes: []
   };
 }
 
+const IMAGE_DATA_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+function sanitizeImage(value, cap) {
+  const raw = typeof value === 'string' ? value : '';
+  if (/^https:\/\//.test(raw)) return raw.slice(0, 4096);
+  if (IMAGE_DATA_RE.test(raw)) return raw.slice(0, cap || 500000);
+  return '';
+}
 function sanitizeChapters(arr) {
   if (!Array.isArray(arr)) return [];
   return arr.filter(c => c && typeof c === 'object' && typeof c.content === 'string' && Number.isFinite(Number(c.number)))
     .map(c => {
       const n = Math.max(1, Math.floor(Number(c.number)));
-      const rawImage = typeof c.image === 'string' ? c.image : '';
-      let image = '';
-      if (/^https:\/\//.test(rawImage)) image = rawImage.slice(0, 4096);
-      else if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(rawImage)) image = rawImage.slice(0, 1200000);
+      const image = sanitizeImage(c.image, 500000);
+      const seen = {};
+      const scenes = [];
+      (Array.isArray(c.scenes) ? c.scenes : []).slice(0, 20).forEach(s => {
+        if (!s || typeof s !== 'object') return;
+        const idx = Math.floor(Number(s.sceneIndex));
+        if (!Number.isFinite(idx) || idx < 0 || idx > 19 || seen[idx]) return;
+        const img = sanitizeImage(s.image, 500000);
+        if (!img) return;
+        seen[idx] = 1;
+        scenes.push({
+          id: String(s.id || ('sc-' + idx)).slice(0, 40),
+          sceneIndex: idx,
+          image: img,
+          createdAt: Number(s.createdAt) || 0
+        });
+      });
+      scenes.sort((a, b) => a.sceneIndex - b.sceneIndex);
       return {
         id: String(c.id || ('ch-' + n + '-' + Math.random().toString(36).slice(2, 7))),
         number: n,
@@ -1454,6 +1553,7 @@ function sanitizeChapters(arr) {
         recap: !!c.recap,
         image,
         imageAt: Number(c.imageAt) || 0,
+        scenes,
         createdAt: Number(c.createdAt) || 0,
         updatedAt: Number(c.updatedAt) || 0
       };
@@ -1520,7 +1620,7 @@ function loadState() {
 }
 
 function saveSettings() { store.set(LS.settings, state.settings); }
-function saveChapters() { store.set(LS.chapters, state.chapters); }
+function saveChapters() { return store.set(LS.chapters, state.chapters); }
 function saveMemory() { store.set(LS.memory, state.memory); }
 function saveUi() { store.set(LS.ui, state.ui); }
 
@@ -1536,7 +1636,9 @@ function scheduleSettingsSave() {
 function cacheEls() {
   const ids = [
     'reader', 'readingProgress', 'chapterKicker', 'chapterTitle', 'chapterMeta', 'article',
-    'btnScene', 'sceneArt', 'btnMood', 'resumeChip',
+    'sceneArt', 'btnMood', 'resumeChip',
+    'btnGallery', 'btnGallery2', 'galleryModal', 'galleryBody', 'galleryCountPill', 'galleryStudioNote',
+    'btnGalleryClear', 'galleryView', 'galleryViewImg', 'galleryViewClose', 'galleryViewLabel', 'galleryViewDownload',
     'navIndex', 'btnPrev', 'btnNext', 'chapterList', 'chapterCount', 'railHint',
     'directorNote', 'btnGenerate', 'btnRewrite', 'nextChapterPill', 'directorHint',
     'apiKey', 'keyState', 'keyStatus', 'btnSaveKey', 'memoryList', 'memoryCount',
@@ -1589,39 +1691,24 @@ function inlineMarkup(text) {
   s = s.replace(/\*\*([^*\n]{1,240})\*\*/g, '<strong>$1</strong>');
   return s;
 }
-function renderContent(text) {
-  const raw = String(text || '').replace(/\r\n?/g, '\n').trim();
-  if (!raw) return '<p class="p">Chưa có nội dung.</p>';
-  const lines = raw.split('\n');
+function paragraphsHTML(lines, counter) {
   const out = [];
   let buf = [];
-  let paragraphCount = 0;
-
   const flush = () => {
     if (!buf.length) return;
     const p = buf.join('\n').trim();
     buf = [];
     if (!p) return;
     const isDialogue = /^[—–-]\s?/.test(p);
-    const isLead = paragraphCount === 0 && !isDialogue;
-    paragraphCount++;
+    const isLead = counter.n === 0 && !isDialogue;
+    counter.n++;
     const cls = 'p' + (isLead ? ' lead' : '') + (isDialogue ? ' dialogue' : '');
     out.push('<p class="' + cls + '">' + inlineMarkup(p).replace(/\n/g, '<br>') + '</p>');
   };
-
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
     const t = rawLine.trim();
     if (!t) { flush(); continue; }
-
-    const cine = t.match(/^\[\s*(CINEMA[^\]]*?|CHUYỂN CẢNH)\s*\]$/i);
-    if (cine) {
-      flush();
-      const label = normalizeCinema(cine[1]);
-      const type = cinemaType(label);
-      out.push('<div class="cine cine--' + type + '"><span class="cine__line"></span><span class="cine__label">' + escapeHtml(label) + '</span><span class="cine__line"></span></div>');
-      continue;
-    }
     if (/^(?:\*{3,}|—{3,}|-{3,}|•{3,})$/.test(t)) {
       flush();
       out.push('<div class="scene-break" aria-hidden="true">✦ ✦ ✦</div>');
@@ -1631,6 +1718,74 @@ function renderContent(text) {
   }
   flush();
   return out.join('');
+}
+const SCENE_MARK_RE = /^\s*\[((?:CINEMA\s*[–—-]\s*[^\]\r\n]+)|CHUYỂN CẢNH)\]\s*$/i;
+function chapterSceneSegments(ch) {
+  const lines = String(ch && ch.content || '').replace(/\r\n?/g, '\n').trim().split('\n');
+  const segments = [];
+  let current = [];
+  lines.forEach(line => {
+    if (SCENE_MARK_RE.test(line.trim())) {
+      if (current.length) segments.push({ lines: current });
+      current = [line];
+    } else {
+      current.push(line);
+    }
+  });
+  if (current.length || !segments.length) segments.push({ lines: current });
+  return segments;
+}
+function canIllustrateScene(label) {
+  const value = String(label || '').toLowerCase();
+  return value.includes('chuyển cảnh') || (value.includes('cinema') && value.includes('mở'));
+}
+function sceneLabelForIndex(ch, sceneIndex) {
+  const segment = chapterSceneSegments(ch)[sceneIndex];
+  if (!segment) return '';
+  const match = (segment.lines[0] || '').trim().match(SCENE_MARK_RE);
+  return match ? normalizeCinema(match[1]) : '';
+}
+function findSceneImage(ch, sceneIndex) {
+  const scenes = Array.isArray(ch && ch.scenes) ? ch.scenes : [];
+  return scenes.find(scene => Number(scene.sceneIndex) === sceneIndex) || null;
+}
+function sceneBlockHTML(ch, sceneIndex, label) {
+  if (!canIllustrateScene(label)) return '';
+  const scene = findSceneImage(ch, sceneIndex);
+  const sceneTitle = label.indexOf('MỞ') >= 0 ? 'Cảnh mở đầu' : 'Cảnh chuyển ' + sceneIndex;
+  const image = scene
+    ? '<figure class="scene-figure"><img src="' + escapeHtml(scene.image) + '" alt="' + escapeHtml('Minh họa ' + sceneTitle + ' · Chương ' + ch.number) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+      + '<figcaption><span>🎨 ' + escapeHtml(sceneTitle) + ' · Chương ' + ch.number + '</span><span class="scene-links"><button class="scene-link" type="button" data-scene-download="' + sceneIndex + '">⬇️ Tải ảnh</button></span></figcaption></figure>'
+    : '';
+  return '<div class="scene-block" data-scene-block="' + sceneIndex + '" data-scene-label="' + escapeHtml(label) + '">'
+    + image
+    + '<div class="scene-genbar"><span class="scene-tag">' + escapeHtml(sceneTitle) + '</span>'
+    + '<button class="scene-btn" type="button" data-illustrate-scene="' + sceneIndex + '">🎨 Minh họa cảnh này' + (scene ? ' · Vẽ lại' : '') + '</button></div>'
+    + '</div>';
+}
+function cineHTML(label) {
+  return '<div class="cine cine--' + cinemaType(label) + '"><span class="cine__line"></span><span class="cine__label">' + escapeHtml(label) + '</span><span class="cine__line"></span></div>';
+}
+function renderContent(ch) {
+  const raw = String(ch && ch.content || '').replace(/\r\n?/g, '\n').trim();
+  if (!raw) return '<p class="p">Chưa có nội dung.</p>';
+  const segs = chapterSceneSegments(ch);
+  const counter = { n: 0 };
+  return segs.map((seg, i) => {
+    let lines = seg.lines.slice();
+    let marker = '';
+    const first = (lines[0] || '').trim();
+    const m = first.match(SCENE_MARK_RE);
+    if (m) {
+      marker = cineHTML(normalizeCinema(m[1]));
+      lines = lines.slice(1);
+    }
+    return '<section class="scene-section" data-scene-section="' + i + '">'
+      + marker
+      + sceneBlockHTML(ch, i, m ? normalizeCinema(m[1]) : '')
+      + paragraphsHTML(lines, counter)
+      + '</section>';
+  }).join('');
 }
 
 /* =========================================================
@@ -1687,9 +1842,9 @@ function renderReader() {
   el.chapterMeta.innerHTML = metaParts.map(p => '<span>' + escapeHtml(p) + '</span>').join('');
 
   el.article.classList.toggle('font-sans', state.settings.font === 'sans');
-  el.article.innerHTML = renderContent(ch.content);
-  el.btnScene.textContent = ch.image ? '🎨 Vẽ lại minh họa' : '🎨 Minh họa cảnh này';
+  el.article.innerHTML = renderContent(ch);
   renderSceneArt(ch);
+  renderGalleryMeta();
   moodHold = false;
   applyMoodForChapter(ch);
 
@@ -1739,8 +1894,9 @@ const SCENE_SETTINGS = [
   { re: /hồi tưởng|ký ức|quá khứ|mơ/gi, phrase: 'a hazy nostalgic memory bathed in soft warm light' },
   { re: /rừng|cây cổ thụ|linh châu/gi, phrase: 'an ancient forest with giant luminous trees and floating spirit lights' }
 ];
-function sceneTextOf(ch) {
-  const raw = String(ch.content || '');
+function sceneTextOf(ch, sceneIndex) {
+  const segment = chapterSceneSegments(ch)[sceneIndex];
+  const raw = segment ? segment.lines.join('\n') : String(ch.content || '');
   const parts = raw.split(/\n{2,}/).map(p => p.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim()).filter(p => p.length > 40);
   if (!parts.length) return raw.replace(/\s+/g, ' ').slice(0, 600);
   const actionRe = /giao chiến|quyết chiến|đao|kiếm|sát khí|ma lực|chém|tấn công|bùng nổ|gầm|nổ|vỡ/gi;
@@ -1752,8 +1908,9 @@ function sceneTextOf(ch) {
   });
   return best.slice(0, 700);
 }
-function buildScenePrompt(ch) {
-  const text = ch.title + '\n' + ch.content;
+function buildScenePrompt(ch, sceneIndex) {
+  const sceneText = sceneTextOf(ch, sceneIndex);
+  const text = ch.title + '\n' + sceneText;
   const chars = [];
   SCENE_CHARACTERS.forEach(c => {
     if (chars.length < 3 && c.re.test(text)) chars.push(c.phrase);
@@ -1766,7 +1923,7 @@ function buildScenePrompt(ch) {
   });
   const subject = chars.length ? chars.join('; ') : 'a lone masked warrior in a dark fantasy world';
   const setting = scenes.length ? scenes.join('; ') : 'a vast mystical battlefield under a broken golden sky';
-  return ('Cinematic light novel illustration of ' + subject + ', set in ' + setting + '. ' + SCENE_STYLE).slice(0, 430);
+  return ('Cinematic light novel illustration of ' + subject + ', depicting: ' + sceneText + '. Set in ' + setting + '. ' + SCENE_STYLE).slice(0, 900);
 }
 function sceneImageUrl(prompt) {
   const seed = Math.floor(Math.random() * 900000) + 1;
@@ -1787,10 +1944,9 @@ function renderSceneArt(ch, loading) {
     return;
   }
   box.innerHTML = '<figure class="scene-figure">'
-    + '<img id="sceneImg" src="' + escapeHtml(ch.image) + '" alt="' + escapeHtml('Minh họa AI cho Chương ' + ch.number + ': ' + ch.title) + '" decoding="async" referrerpolicy="no-referrer">'
+    + '<img id="sceneImg" src="' + escapeHtml(ch.image) + '" alt="' + escapeHtml('Minh họa AI cho Chương ' + ch.number + ': ' + ch.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
     + '<figcaption><span>🎨 Minh họa AI · Chương ' + ch.number + '</span><span class="scene-links">'
     + '<button class="scene-link" id="btnSceneDownload" type="button">⬇️ Tải ảnh</button>'
-    + '<button class="scene-link" id="btnSceneRedraw" type="button">🔄 Vẽ lại</button>'
     + '</span></figcaption></figure>';
   const img = box.querySelector('#sceneImg');
   const cap = box.querySelector('figcaption span');
@@ -1800,9 +1956,7 @@ function renderSceneArt(ch, loading) {
     });
   }
   const dl = box.querySelector('#btnSceneDownload');
-  const rd = box.querySelector('#btnSceneRedraw');
   if (dl) dl.addEventListener('click', downloadSceneImage);
-  if (rd) rd.addEventListener('click', illustrateScene);
 }
 function parseRetryAfter(value) {
   const n = Number(value);
@@ -1845,14 +1999,14 @@ function looksLikeLimitCard(img) {
   }
 }
 function sceneSnapshot(img) {
-  const w = 1024, h = 576;
+  const w = 960, h = 540;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   if (!ctx) return '';
   ctx.drawImage(img, 0, 0, w, h);
-  return canvas.toDataURL('image/jpeg', 0.82);
+  return canvas.toDataURL('image/jpeg', 0.72);
 }
 async function verifySceneImage(url) {
   let res;
@@ -1876,29 +2030,71 @@ async function verifySceneImage(url) {
   if (!/^data:image\/jpeg;base64,/.test(dataUrl)) throw new Error('not-image');
   return dataUrl;
 }
-let illustrating = false;
-async function illustrateScene() {
-  if (illustrating) return;
+let illustratingScene = false;
+function refreshSceneBlock(ch, sceneIndex) {
+  const active = currentChapter();
+  if (!ch || !active || active.id !== ch.id) return;
+  const block = el.article.querySelector('[data-scene-block="' + sceneIndex + '"]');
+  if (!block) return;
+  block.outerHTML = sceneBlockHTML(ch, sceneIndex, block.dataset.sceneLabel || '');
+}
+async function illustrateScene(sceneIndex, button) {
+  if (illustratingScene) return;
   const ch = currentChapter();
-  if (!ch) return;
-  illustrating = true;
-  el.btnScene.disabled = true;
-  el.btnScene.textContent = '🎨 Đang vẽ cảnh…';
-  renderSceneArt(ch, true);
-  const url = sceneImageUrl(buildScenePrompt(ch));
+  const index = Math.floor(Number(sceneIndex));
+  const label = sceneLabelForIndex(ch, index);
+  if (!ch || !Number.isFinite(index) || index < 0 || !canIllustrateScene(label)) return;
+  illustratingScene = true;
+  const block = button && button.closest('[data-scene-block]');
+  const loadingTarget = block && block.querySelector('.scene-figure');
+  const buttonLabel = button ? button.textContent : '';
+  if (button) {
+    button.disabled = true;
+    button.textContent = '🎨 Đang vẽ cảnh…';
+  }
+  if (loadingTarget) {
+    loadingTarget.innerHTML = '<div class="scene-loading">ĐANG VẼ MINH HỌA…<br>khoảng 10–25 giây</div>';
+  } else if (block) {
+    block.insertAdjacentHTML('afterbegin', '<div class="scene-figure"><div class="scene-loading">ĐANG VẼ MINH HỌA…<br>khoảng 10–25 giây</div></div>');
+  }
+  const url = sceneImageUrl(buildScenePrompt(ch, index));
+  let previousScene = null;
+  let insertedScene = false;
   try {
     const dataUrl = await verifySceneImage(url);
-    ch.image = dataUrl;
-    ch.imageAt = Date.now();
-    saveChapters();
-    renderSceneArt(ch);
-    el.btnScene.textContent = '🎨 Vẽ lại minh họa';
-    toast('Đã tạo minh họa cho Chương ' + ch.number + '.', 'ok');
+    if (!Array.isArray(ch.scenes)) ch.scenes = [];
+    const existing = findSceneImage(ch, index);
+    if (existing) {
+      previousScene = { image: existing.image, createdAt: existing.createdAt };
+      existing.image = dataUrl;
+      existing.createdAt = Date.now();
+    } else {
+      ch.scenes.push({ id: 'sc-' + index + '-' + Date.now().toString(36), sceneIndex: index, image: dataUrl, createdAt: Date.now() });
+      ch.scenes.sort((a, b) => a.sceneIndex - b.sceneIndex);
+      insertedScene = true;
+      previousScene = { sceneIndex: index };
+    }
+    if (!saveChapters()) {
+      if (insertedScene) ch.scenes = ch.scenes.filter(scene => Number(scene.sceneIndex) !== index);
+      else if (previousScene) {
+        const scene = findSceneImage(ch, index);
+        if (scene) {
+          scene.image = previousScene.image;
+          scene.createdAt = previousScene.createdAt;
+        }
+      }
+      throw new Error('storage');
+    }
+    refreshSceneBlock(ch, index);
+    renderGalleryMeta();
+    if (!el.galleryModal.hidden) renderGallery();
+    toast('Đã tạo minh họa cho ' + (label.indexOf('MỞ') >= 0 ? 'cảnh mở đầu' : 'cảnh chuyển') + ' Chương ' + ch.number + '.', 'ok');
     autoSyncCloud();
   } catch (e) {
-    renderSceneArt(ch);
-    el.btnScene.textContent = ch.image ? '🎨 Vẽ lại minh họa' : '🎨 Minh họa cảnh này';
-    if (e.message === 'busy') {
+    refreshSceneBlock(ch, index);
+    if (e.message === 'storage') {
+      toast('Không thể lưu ảnh vào bộ nhớ máy. Hãy giải phóng dung lượng trong Kho ảnh rồi thử lại.', 'err', 6500);
+    } else if (e.message === 'busy') {
       toast('Máy chủ ảnh miễn phí đang bận (1 ảnh mỗi 45 giây) — thử lại sau ~' + (e.retryAfter || 45) + ' giây.', 'err', 6500);
     } else if (e.message === 'limit-card') {
       toast('Pollinations đang giới hạn 1 ảnh/45 giây nên chưa có tranh mới. Thử lại sau ~45 giây.', 'err', 6500);
@@ -1908,8 +2104,11 @@ async function illustrateScene() {
       toast('Chưa tạo được minh họa. Kiểm tra mạng rồi thử lại.', 'err');
     }
   } finally {
-    illustrating = false;
-    el.btnScene.disabled = false;
+    illustratingScene = false;
+    if (button && button.isConnected) {
+      button.disabled = false;
+      button.textContent = buttonLabel;
+    }
   }
 }
 async function downloadSceneImage() {
@@ -1934,6 +2133,195 @@ async function downloadSceneImage() {
     window.open(ch.image, '_blank', 'noopener');
     toast('Trình duyệt chặn tải trực tiếp — đã mở ảnh ở tab mới.', '');
   }
+}
+
+/* =========================================================
+   ILLUSTRATION GALLERY
+   ========================================================= */
+let gallerySelectedKey = '';
+function illustrationRecords() {
+  const items = [];
+  state.chapters.forEach(ch => {
+    if (ch.image) {
+      items.push({
+        key: ch.id + '|legacy',
+        chapter: ch,
+        sceneIndex: null,
+        image: ch.image,
+        createdAt: ch.imageAt || 0,
+        label: 'Ảnh minh họa chương'
+      });
+    }
+    (Array.isArray(ch.scenes) ? ch.scenes : []).forEach(scene => {
+      const sceneIndex = Math.floor(Number(scene.sceneIndex));
+      const sceneLabel = sceneLabelForIndex(ch, sceneIndex);
+      items.push({
+        key: ch.id + '|scene|' + sceneIndex,
+        chapter: ch,
+        sceneIndex,
+        image: scene.image,
+        createdAt: scene.createdAt || 0,
+        label: sceneLabel.indexOf('MỞ') >= 0 ? 'Cảnh mở đầu' : 'Cảnh chuyển ' + sceneIndex
+      });
+    });
+  });
+  return items;
+}
+function imageDataBytes(dataUrl) {
+  if (typeof dataUrl !== 'string' || dataUrl.indexOf('base64,') < 0) return null;
+  const encoded = dataUrl.slice(dataUrl.indexOf('base64,') + 7);
+  const padding = (encoded.match(/=+$/) || [''])[0].length;
+  return Math.max(0, Math.floor(encoded.length * 3 / 4) - padding);
+}
+function formatImageSize(bytes) {
+  if (!Number.isFinite(bytes)) return 'Dung lượng không xác định';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+function renderGalleryMeta() {
+  if (!state || !el.galleryCountPill || !el.galleryStudioNote) return;
+  const items = illustrationRecords();
+  const total = items.reduce((sum, item) => sum + (imageDataBytes(item.image) || 0), 0);
+  el.galleryCountPill.textContent = String(items.length);
+  el.galleryStudioNote.textContent = items.length
+    ? items.length + ' ảnh minh họa · khoảng ' + formatImageSize(total) + ' dữ liệu ảnh đang lưu trong truyện.'
+    : 'Chưa có ảnh minh họa. Ảnh lưu trong chương và đồng bộ cùng truyện.';
+}
+function renderGallery() {
+  if (!el.galleryBody) return;
+  const items = illustrationRecords();
+  const totalBytes = items.reduce((sum, item) => sum + (imageDataBytes(item.image) || 0), 0);
+  el.btnGalleryClear.disabled = items.length === 0;
+  if (!items.length) {
+    el.galleryBody.innerHTML = '<div class="gallery-summary"><span>0 ảnh</span><span>Đã giải phóng dung lượng minh họa</span></div>'
+      + '<div class="gallery-empty">Chưa có ảnh minh họa. Mở một chương và chọn <strong>🎨 Minh họa cảnh này</strong> tại cảnh mở đầu hoặc cảnh chuyển.</div>';
+    return;
+  }
+  const cards = items.map(item => {
+    const ch = item.chapter;
+    const size = imageDataBytes(item.image);
+    const sceneName = item.label;
+    return '<article class="gallery-card" data-gallery-key="' + escapeHtml(item.key) + '">'
+      + '<button class="gallery-thumb" type="button" data-gallery-view aria-label="Xem ảnh ' + escapeHtml(sceneName) + ' · Chương ' + ch.number + '">'
+      + '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(sceneName + ' · ' + ch.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>'
+      + '<div class="gallery-info"><strong>Chương ' + ch.number + ' · ' + escapeHtml(ch.title) + '</strong>'
+      + '<span>' + escapeHtml(sceneName) + ' · ' + escapeHtml(formatImageSize(size)) + '</span></div>'
+      + '<div class="gallery-actions"><button class="btn btn--ghost" type="button" data-gallery-download>⬇️ Tải về</button>'
+      + '<button class="btn btn--danger" type="button" data-gallery-delete>🗑️ Xóa</button></div></article>';
+  }).join('');
+  el.galleryBody.innerHTML = '<div class="gallery-summary"><span>' + items.length + ' ảnh</span>'
+    + '<span>Tổng dung lượng ảnh: ' + formatImageSize(totalBytes) + '</span></div>'
+    + '<div class="gallery-grid">' + cards + '</div>';
+}
+function openGallery() {
+  renderGallery();
+  openModal('galleryModal');
+}
+function selectedGalleryRecord() {
+  return illustrationRecords().find(item => item.key === gallerySelectedKey) || null;
+}
+function showGalleryImage(key) {
+  const item = illustrationRecords().find(record => record.key === key);
+  if (!item) return;
+  gallerySelectedKey = item.key;
+  el.galleryViewImg.src = item.image;
+  el.galleryViewImg.alt = item.label + ' · Chương ' + item.chapter.number;
+  el.galleryViewLabel.textContent = 'Chương ' + item.chapter.number + ' · ' + item.label + ' · ' + formatImageSize(imageDataBytes(item.image));
+  el.galleryView.hidden = false;
+}
+function closeGalleryImage() {
+  el.galleryView.hidden = true;
+  el.galleryViewImg.removeAttribute('src');
+  gallerySelectedKey = '';
+}
+async function downloadImageData(image, filename) {
+  try {
+    const res = await fetch(image);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    toast('Đã tải ảnh về máy.', 'ok');
+  } catch (e) {
+    window.open(image, '_blank', 'noopener');
+    toast('Trình duyệt chặn tải trực tiếp — đã mở ảnh ở tab mới.', '');
+  }
+}
+async function downloadGalleryImage(key) {
+  const item = illustrationRecords().find(record => record.key === key);
+  if (!item) return;
+  const filename = 'three-gods-chuong-' + item.chapter.number
+    + (item.sceneIndex == null ? '-minh-hoa' : '-canh-' + item.sceneIndex) + '.jpg';
+  await downloadImageData(item.image, filename);
+}
+function removeGalleryImage(key) {
+  const item = illustrationRecords().find(record => record.key === key);
+  if (!item) return;
+  const ch = item.chapter;
+  let removedScene = null;
+  let previousImage = '';
+  let previousImageAt = 0;
+  if (item.sceneIndex == null) {
+    previousImage = ch.image;
+    previousImageAt = ch.imageAt || 0;
+    ch.image = '';
+    ch.imageAt = 0;
+  } else {
+    const sceneIndex = ch.scenes.findIndex(scene => Number(scene.sceneIndex) === item.sceneIndex);
+    if (sceneIndex < 0) return;
+    removedScene = ch.scenes.splice(sceneIndex, 1)[0];
+  }
+  if (!saveChapters()) {
+    if (item.sceneIndex == null) {
+      ch.image = previousImage;
+      ch.imageAt = previousImageAt;
+    } else {
+      ch.scenes.push(removedScene);
+      ch.scenes.sort((a, b) => a.sceneIndex - b.sceneIndex);
+    }
+    toast('Không thể cập nhật bộ nhớ ảnh. Hãy thử lại sau.', 'err');
+    return;
+  }
+  if (item.sceneIndex == null && currentChapter().id === ch.id) renderSceneArt(ch);
+  else if (item.sceneIndex != null) refreshSceneBlock(ch, item.sceneIndex);
+  renderGallery();
+  renderGalleryMeta();
+  autoSyncCloud();
+  toast('Đã xóa ảnh minh họa và cập nhật bản lưu.', 'ok');
+}
+function clearAllGalleryImages() {
+  const items = illustrationRecords();
+  if (!items.length) return;
+  if (!window.confirm('Xóa tất cả ' + items.length + ' ảnh minh họa khỏi thiết bị và bản đồng bộ?')) return;
+  const previous = state.chapters.map(ch => ({ chapter: ch, image: ch.image, imageAt: ch.imageAt, scenes: ch.scenes }));
+  state.chapters.forEach(ch => {
+    ch.image = '';
+    ch.imageAt = 0;
+    ch.scenes = [];
+  });
+  if (!saveChapters()) {
+    previous.forEach(entry => {
+      entry.chapter.image = entry.image;
+      entry.chapter.imageAt = entry.imageAt;
+      entry.chapter.scenes = entry.scenes;
+    });
+    toast('Không thể giải phóng bộ nhớ ảnh. Hãy thử lại sau.', 'err');
+    return;
+  }
+  closeGalleryImage();
+  renderGallery();
+  renderGalleryMeta();
+  renderReader();
+  autoSyncCloud();
+  toast('Đã xóa tất cả ảnh minh họa khỏi bộ nhớ máy.', 'ok');
 }
 
 /* =========================================================
@@ -2168,6 +2556,7 @@ function openModal(id) {
 function closeModal(id) {
   const modal = document.getElementById(id);
   if (!modal || modal.hidden) return;
+  if (id === 'galleryModal' && el.galleryView && !el.galleryView.hidden) closeGalleryImage();
   modal.hidden = true;
   if (lastFocused && document.contains(lastFocused)) {
     try { lastFocused.focus({ preventScroll: true }); } catch (e) {}
@@ -2205,7 +2594,9 @@ function currentTrack() {
   return TRACKS[state.settings.track] || TRACKS[0];
 }
 function trackSrc(t) {
-  return encodeURI(t.file);
+  return encodeURI('./file_mp3/' + t.file).replace(/[!'()*]/g, char =>
+    '%' + char.charCodeAt(0).toString(16).toUpperCase()
+  );
 }
 function initAudio() {
   lastVolume = state.settings.volume > 0 ? state.settings.volume : 0.7;
@@ -3631,7 +4022,33 @@ function bindEvents() {
   });
   el.btnMood.addEventListener('click', toggleMood);
   el.resumeChip.addEventListener('click', resumeToBookmark);
-  el.btnScene.addEventListener('click', illustrateScene);
+  el.btnGallery.addEventListener('click', openGallery);
+  el.btnGallery2.addEventListener('click', openGallery);
+  el.btnGalleryClear.addEventListener('click', clearAllGalleryImages);
+  el.galleryBody.addEventListener('click', e => {
+    const card = e.target.closest('.gallery-card');
+    if (!card) return;
+    const key = card.dataset.galleryKey;
+    if (e.target.closest('[data-gallery-view]')) showGalleryImage(key);
+    else if (e.target.closest('[data-gallery-download]')) downloadGalleryImage(key);
+    else if (e.target.closest('[data-gallery-delete]')) removeGalleryImage(key);
+  });
+  el.galleryViewClose.addEventListener('click', closeGalleryImage);
+  el.galleryViewDownload.addEventListener('click', () => {
+    const item = selectedGalleryRecord();
+    if (item) downloadGalleryImage(item.key);
+  });
+  el.article.addEventListener('click', e => {
+    const download = e.target.closest('[data-scene-download]');
+    if (download) {
+      const ch = currentChapter();
+      const scene = findSceneImage(ch, Number(download.dataset.sceneDownload));
+      if (scene) downloadImageData(scene.image, 'three-gods-chuong-' + ch.number + '-canh-' + download.dataset.sceneDownload + '.jpg');
+      return;
+    }
+    const button = e.target.closest('[data-illustrate-scene]');
+    if (button) illustrateScene(button.dataset.illustrateScene, button);
+  });
 
   /* modals close */
   document.addEventListener('click', e => {
